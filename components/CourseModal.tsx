@@ -366,15 +366,6 @@ export const CourseModal: React.FC<CourseModalProps> = ({ course, onClose, onEnr
 
               {/* Course Info BELOW Image on Mobile (order-2), Left Side on Desktop (lg:order-1) */}
               <div className="order-2 lg:order-1 lg:col-span-7 space-y-4">
-                {/* Breadcrumbs */}
-                <div className="text-xs text-slate-500 flex items-center gap-2">
-                  <span className="hover:text-[#EE2C3C] cursor-pointer transition-colors" onClick={onClose}>Home</span>
-                  <span>&gt;</span>
-                  <span className="uppercase font-semibold text-slate-600">{streamText} Courses</span>
-                  <span>&gt;</span>
-                  <span className="text-slate-900 font-semibold truncate">{course.title}</span>
-                </div>
-
                 {/* Main Program Title */}
                 <h1 className="text-2xl sm:text-3xl lg:text-[40px] font-extrabold text-slate-900 tracking-tight leading-snug">
                   {course.title} Course in Hyderabad
@@ -390,10 +381,7 @@ export const CourseModal: React.FC<CourseModalProps> = ({ course, onClose, onEnr
                 {/* Key Facts Row */}
                 <div className="flex flex-wrap items-center gap-x-6 gap-y-2 pt-2 text-xs sm:text-sm text-slate-600">
                   <div>
-                    Duration: <span className="text-slate-900 font-semibold">{course.duration || '8-10 Weeks'}</span> ({totalHours} Lab Hours)
-                  </div>
-                  <div>
-                    Mode: <span className="text-slate-900 font-semibold">{trainingMode}</span>
+                    Duration: <span className="text-slate-900 font-semibold">{course.duration || '8-10 Weeks'}</span>
                   </div>
                 </div>
 
