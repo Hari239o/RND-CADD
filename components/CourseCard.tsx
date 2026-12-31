@@ -107,61 +107,72 @@ export const CourseCard: React.FC<CourseCardProps> = ({ course, onOpenDetails, o
             loading="lazy"
           />
 
-          {/* Floating Badge */}
-          <div className="absolute bottom-3 right-3 h-7 px-2.5 rounded-full bg-white/95 shadow-md border border-slate-100 flex items-center justify-center z-10">
-            <span className="text-[9.5px] font-black text-[#131313] tracking-tight whitespace-nowrap">
-              {partnerInfo.logoText}
+          {/* Top-Left Stream Pill */}
+          <div className="absolute top-3 left-3 z-10">
+            <span className="px-2.5 py-1 rounded-full bg-white/95 border border-slate-200 text-[#131313] text-[10px] font-bold shadow-xs uppercase">
+              {course.stream || 'ENGINEERING'}
             </span>
           </div>
 
-          {/* Top-Left Category & Stream Pills */}
-          <div className="absolute top-3 left-3 flex items-center space-x-1.5">
-            <span className="px-2.5 py-0.5 rounded-full bg-white/95 border border-slate-200 text-[#131313] text-[9.5px] font-bold shadow-xs uppercase">
-              {course.stream || 'ENGINEERING'}
-            </span>
-            {course.fee && (
-              <span className="px-2.5 py-0.5 rounded-full bg-[#EE2C3C] text-white text-[9.5px] font-bold shadow-xs">
+          {/* Top-Right Course Price Pill */}
+          {course.fee && (
+            <div className="absolute top-3 right-3 z-10">
+              <span className="px-2.5 py-1 rounded-full bg-[#EE2C3C] text-white text-[10.5px] font-bold shadow-sm">
                 ₹{course.fee.toLocaleString('en-IN')}
               </span>
-            )}
+            </div>
+          )}
+
+          {/* Bottom-Left RND CADD Logo */}
+          <div className="absolute bottom-3 left-3 h-7 px-2 rounded-lg bg-white/95 shadow-sm border border-slate-100 flex items-center justify-center z-10">
+            <img
+              src="/logo_mark.png"
+              onError={(e) => {
+                (e.currentTarget as HTMLImageElement).src = '/logo.png';
+              }}
+              alt="RND CADD"
+              className="h-5 w-auto object-contain"
+            />
+          </div>
+
+          {/* Bottom-Right Duration Pill */}
+          <div className="absolute bottom-3 right-3 z-10">
+            <span className="inline-flex items-center gap-1 h-7 px-2.5 rounded-full bg-white/95 shadow-sm border border-slate-100 text-[10px] font-semibold text-slate-800 whitespace-nowrap">
+              <svg className="w-3 h-3 text-[#EE2C3C] shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                <path strokeLinecap="round" strokeLinejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+              </svg>
+              <span>{course.duration || '12 Weeks (120 Hours)'}</span>
+            </span>
           </div>
         </div>
 
         {/* Card Content Body */}
-        <div className="p-5 pt-4 space-y-2.5">
+        <div className="p-4 pb-3 space-y-1.5">
           {/* Sub-heading / Partner Info in Gray */}
-          <div className="text-[11px] font-bold text-slate-500 uppercase tracking-wide">
+          <div className="text-[11px] font-bold text-slate-500 uppercase tracking-wide truncate">
             {partnerInfo.partner}
           </div>
 
-          {/* Program Title */}
-          <h4 className="text-base sm:text-[17px] font-extrabold text-[#0F172A] leading-snug group-hover:text-[#EE2C3C] transition-colors line-clamp-2 min-h-[2.75rem]">
+          {/* Program Title (no forced blank height) */}
+          <h4 className="text-base sm:text-[17px] font-extrabold text-[#0F172A] leading-snug group-hover:text-[#EE2C3C] transition-colors line-clamp-2">
             {course.title}
           </h4>
 
-          {/* Key Specs with Clean Outlines (Matches Image 2) */}
-          <div className="space-y-1.5 pt-1 text-xs text-slate-600 font-medium">
-            <div className="flex items-center space-x-2">
-              <svg className="w-4 h-4 text-slate-400 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.75} d="M12 14l9-5-9-5-9 5 9 5z" />
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.75} d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z" />
-              </svg>
-              <span className="text-[#0F172A] font-semibold text-xs truncate">
-                {course.certification || course.level || 'Executive Diploma'}
-              </span>
-            </div>
-            <div className="flex items-center space-x-2">
-              <svg className="w-4 h-4 text-slate-400 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.75} d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
-              </svg>
-              <span className="text-xs text-slate-600 font-medium">{course.duration || '12 Weeks (120 Hours)'}</span>
-            </div>
+          {/* Certification Spec */}
+          <div className="flex items-center space-x-2 pt-0.5 text-xs text-slate-600 font-medium">
+            <svg className="w-4 h-4 text-slate-400 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.75} d="M12 14l9-5-9-5-9 5 9 5z" />
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.75} d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z" />
+            </svg>
+            <span className="text-[#0F172A] font-semibold text-xs truncate">
+              {course.certification || course.level || 'Executive Diploma'}
+            </span>
           </div>
         </div>
       </div>
 
       {/* Card Bottom Buttons Row: "View Program" & "Book / Enroll Now" */}
-      <div className="p-5 pt-0 flex items-center gap-2.5">
+      <div className="px-4 pb-4 pt-1 flex items-center gap-2.5">
         <button
           type="button"
           onClick={(e) => {
