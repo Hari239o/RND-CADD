@@ -388,48 +388,39 @@ export const CourseModal: React.FC<CourseModalProps> = ({ course, onClose, onEnr
 
               {/* Course Info BELOW Image on Mobile (order-2), Left Side on Desktop (lg:order-1) */}
               <div className="order-2 lg:order-1 lg:col-span-7 space-y-4">
-                {/* Main Program Title (Red Course Name Only) */}
-                <h1 className="text-2xl sm:text-3xl lg:text-[40px] font-extrabold text-[#EE2C3C] tracking-tight leading-snug">
-                  {course.title}
-                </h1>
+                {/* Main Program Title & Price Aligned Right */}
+                <div className="flex items-center justify-between gap-4">
+                  <h1 className="text-2xl sm:text-3xl lg:text-[40px] font-extrabold text-[#EE2C3C] tracking-tight leading-snug">
+                    {course.title}
+                  </h1>
+                  <span className="shrink-0 text-xl sm:text-2xl lg:text-3xl font-black text-[#EE2C3C]">
+                    ₹{feeAmount.toLocaleString('en-IN')}
+                  </span>
+                </div>
 
-                {/* Hero Tagline */}
-                {course.tagline && (
-                  <p className="text-sm sm:text-base text-slate-600 leading-relaxed max-w-2xl">
-                    {course.tagline}
-                  </p>
-                )}
+                {/* Inline Action Buttons */}
+                <div className="pt-2 flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-2.5">
+                  <button
+                    type="button"
+                    onClick={() => setIsRazorpayModalOpen(true)}
+                    className="px-5 py-3 bg-[#EE2C3C] hover:bg-[#D71E2E] active:scale-[0.98] text-white text-xs sm:text-sm font-bold rounded-xl transition-all cursor-pointer flex items-center justify-center gap-2"
+                  >
+                    <svg className="w-4 h-4 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
+                      <path strokeLinecap="round" strokeLinejoin="round" d="M13.5 10.5V6.75a4.5 4.5 0 119 0v3.75M3.75 21.75h16.5a2.25 2.25 0 002.25-2.25v-6.75a2.25 2.25 0 00-2.25-2.25H3.75a2.25 2.25 0 00-2.25 2.25v6.75a2.25 2.25 0 002.25 2.25z" />
+                    </svg>
+                    <span>Pay ₹{feeAmount.toLocaleString('en-IN')} Online</span>
+                  </button>
 
-                {/* Price & Inline Actions (No Card Wrapper) */}
-                <div className="pt-4 border-t border-slate-200/80 flex flex-col sm:flex-row sm:items-center gap-4">
-                  <div className="shrink-0">
-                    <span className="text-[10px] font-semibold text-slate-400 uppercase tracking-wider block">Standard Tuition Fee</span>
-                    <span className="text-2xl sm:text-3xl font-black text-[#EE2C3C]">₹{feeAmount.toLocaleString('en-IN')}</span>
-                  </div>
-
-                  <div className="flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-2.5 flex-1">
-                    <button
-                      type="button"
-                      onClick={() => setIsRazorpayModalOpen(true)}
-                      className="px-5 py-3 bg-[#EE2C3C] hover:bg-[#D71E2E] active:scale-[0.98] text-white text-xs sm:text-sm font-bold rounded-xl transition-all cursor-pointer flex items-center justify-center gap-2"
-                    >
-                      <svg className="w-4 h-4 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
-                        <path strokeLinecap="round" strokeLinejoin="round" d="M13.5 10.5V6.75a4.5 4.5 0 119 0v3.75M3.75 21.75h16.5a2.25 2.25 0 002.25-2.25v-6.75a2.25 2.25 0 00-2.25-2.25H3.75a2.25 2.25 0 00-2.25 2.25v6.75a2.25 2.25 0 002.25 2.25z" />
-                      </svg>
-                      <span>Pay ₹{feeAmount.toLocaleString('en-IN')} Online</span>
-                    </button>
-
-                    <button
-                      type="button"
-                      onClick={() => {
-                        onClose();
-                        onEnroll(course.title);
-                      }}
-                      className="px-5 py-3 bg-white hover:bg-slate-50 border border-slate-200 text-slate-800 text-xs sm:text-sm font-semibold rounded-xl transition-colors cursor-pointer"
-                    >
-                      Reserve Seat
-                    </button>
-                  </div>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      onClose();
+                      onEnroll(course.title);
+                    }}
+                    className="px-5 py-3 bg-white hover:bg-slate-50 border border-slate-200 text-slate-800 text-xs sm:text-sm font-semibold rounded-xl transition-colors cursor-pointer"
+                  >
+                    Reserve Seat
+                  </button>
                 </div>
               </div>
 
