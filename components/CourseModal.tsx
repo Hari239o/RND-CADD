@@ -343,85 +343,77 @@ export const CourseModal: React.FC<CourseModalProps> = ({ course, onClose, onEnr
       </header>
 
       {/* 2. FULL SCREEN SCROLLABLE CONTENT */}
-      <div ref={scrollContainerRef} className="flex-1 overflow-y-auto bg-[#F8FAFC] relative">
+      <div ref={scrollContainerRef} className="flex-1 overflow-y-auto bg-white relative">
         
-        {/* 3. HERO BANNER: EXPANDED WIDTH UTILIZING BOTH LEFT AND RIGHT SIDES PROPERLY */}
-        <div className="bg-[#15304C] text-white py-10 sm:py-12 border-b border-[#0F2038] relative overflow-hidden">
-          {/* Animated Ambient Engineering Background with Discipline Video Loop */}
-          <CourseHeroBackground stream={streamText} title={course.title} />
-
-          <div className="max-w-[1560px] mx-auto px-4 sm:px-6 lg:px-10 relative z-10">
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+        {/* 3. CLEAN WHITE HERO: IMAGE FIRST ON MOBILE, NO DARK BACKGROUND, NO BOXES */}
+        <div className="bg-white text-slate-900 py-6 sm:py-10 border-b border-slate-200">
+          <div className="max-w-[1560px] mx-auto px-4 sm:px-6 lg:px-10">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-12 items-center">
               
-              {/* Left Column: Course Identity, Badges & Highlights */}
-              <div className="lg:col-span-8 space-y-4">
+              {/* Image Preview FIRST on Mobile (order-1), Right Side on Desktop (lg:order-2) */}
+              <div className="order-1 lg:order-2 lg:col-span-5">
+                <div className="relative h-56 sm:h-72 lg:h-80 w-full rounded-2xl overflow-hidden bg-slate-100 group">
+                  <CourseSafeImage
+                    primary={verifiedImages.primary}
+                    secondary={verifiedImages.secondary}
+                    title={course.title}
+                    tag={verifiedImages.tag || mainTool}
+                    alt={course.title}
+                    className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                  />
+                </div>
+              </div>
+
+              {/* Course Info BELOW Image on Mobile (order-2), Left Side on Desktop (lg:order-1) */}
+              <div className="order-2 lg:order-1 lg:col-span-7 space-y-4">
                 {/* Breadcrumbs */}
-                <div className="text-xs text-slate-300 flex items-center gap-2">
-                  <span className="hover:underline cursor-pointer" onClick={onClose}>Home</span>
+                <div className="text-xs text-slate-500 flex items-center gap-2">
+                  <span className="hover:text-[#EE2C3C] cursor-pointer transition-colors" onClick={onClose}>Home</span>
                   <span>&gt;</span>
-                  <span className="uppercase text-slate-200 font-bold">{streamText} Courses</span>
+                  <span className="uppercase font-semibold text-slate-600">{streamText} Courses</span>
                   <span>&gt;</span>
-                  <span className="text-white font-bold truncate">{course.title}</span>
+                  <span className="text-slate-900 font-semibold truncate">{course.title}</span>
                 </div>
 
-                {/* Main Program Title (Pleasant Modern Typography, No Clunky All-Caps) */}
-                <h1 className="text-2xl sm:text-3xl lg:text-[40px] font-extrabold text-white tracking-tight leading-snug">
+                {/* Main Program Title */}
+                <h1 className="text-2xl sm:text-3xl lg:text-[40px] font-extrabold text-slate-900 tracking-tight leading-snug">
                   {course.title} Course in Hyderabad
                 </h1>
 
-                {/* Hero Tagline / Subtitle from Admin Course Management */}
+                {/* Hero Tagline */}
                 {course.tagline && (
-                  <p className="text-sm sm:text-base text-slate-200 font-medium leading-relaxed max-w-3xl">
+                  <p className="text-sm sm:text-base text-slate-600 leading-relaxed max-w-2xl">
                     {course.tagline}
                   </p>
                 )}
 
                 {/* Key Facts Row */}
-                <div className="flex flex-wrap items-center gap-6 pt-4 text-xs sm:text-sm text-slate-200 border-t border-white/15">
+                <div className="flex flex-wrap items-center gap-x-6 gap-y-2 pt-2 text-xs sm:text-sm text-slate-600">
                   <div>
-                    Duration: <span className="text-white font-bold">{course.duration || '8-10 Weeks'}</span> ({totalHours} Lab Hours)
+                    Duration: <span className="text-slate-900 font-semibold">{course.duration || '8-10 Weeks'}</span> ({totalHours} Lab Hours)
                   </div>
                   <div>
-                    Mode: <span className="text-white font-bold">{trainingMode}</span>
+                    Mode: <span className="text-slate-900 font-semibold">{trainingMode}</span>
                   </div>
                 </div>
-              </div>
 
-              {/* Right Column: Course Image Preview Card with Instant CTA */}
-              <div className="lg:col-span-4">
-                <div className="bg-white rounded-3xl border border-slate-200 shadow-xl overflow-hidden p-5 text-slate-800 space-y-4">
-                  {/* Clean High-Resolution Course Software Preview with Guaranteed Fail-Safe Fallback */}
-                  <div className="relative h-52 sm:h-56 w-full rounded-2xl overflow-hidden bg-slate-900 border border-slate-200/80 shadow-inner group">
-                    <CourseSafeImage
-                      primary={verifiedImages.primary}
-                      secondary={verifiedImages.secondary}
-                      title={course.title}
-                      tag={verifiedImages.tag || mainTool}
-                      alt={course.title}
-                      className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-black/20 pointer-events-none" />
+                {/* Price & Inline Actions (No Card Wrapper) */}
+                <div className="pt-4 border-t border-slate-200/80 flex flex-col sm:flex-row sm:items-center gap-4">
+                  <div className="shrink-0">
+                    <span className="text-[10px] font-semibold text-slate-400 uppercase tracking-wider block">Standard Tuition Fee</span>
+                    <span className="text-2xl sm:text-3xl font-black text-[#EE2C3C]">₹{feeAmount.toLocaleString('en-IN')}</span>
                   </div>
 
-                  {/* Fee & Batch Info */}
-                  <div className="flex items-baseline justify-between border-b border-slate-100 pb-3">
-                    <div>
-                      <span className="text-[11px] font-semibold text-slate-500 uppercase block">Standard Tuition Fee</span>
-                      <span className="text-2xl font-black text-[#EE2C3C]">₹{feeAmount.toLocaleString('en-IN')}</span>
-                    </div>
-                  </div>
-
-                  {/* CTAs */}
-                  <div className="space-y-2">
+                  <div className="flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-2.5 flex-1">
                     <button
                       type="button"
                       onClick={() => setIsRazorpayModalOpen(true)}
-                      className="w-full py-3.5 bg-[#EE2C3C] hover:bg-[#D71E2E] active:scale-98 text-white text-xs sm:text-sm font-bold uppercase tracking-wider rounded-xl transition-all shadow-md cursor-pointer flex items-center justify-center gap-2"
+                      className="px-5 py-3 bg-[#EE2C3C] hover:bg-[#D71E2E] active:scale-[0.98] text-white text-xs sm:text-sm font-bold rounded-xl transition-all cursor-pointer flex items-center justify-center gap-2"
                     >
                       <svg className="w-4 h-4 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
                         <path strokeLinecap="round" strokeLinejoin="round" d="M13.5 10.5V6.75a4.5 4.5 0 119 0v3.75M3.75 21.75h16.5a2.25 2.25 0 002.25-2.25v-6.75a2.25 2.25 0 00-2.25-2.25H3.75a2.25 2.25 0 00-2.25 2.25v6.75a2.25 2.25 0 002.25 2.25z" />
                       </svg>
-                      <span>Pay ₹{feeAmount.toLocaleString('en-IN')} Online (Razorpay) &rarr;</span>
+                      <span>Pay ₹{feeAmount.toLocaleString('en-IN')} Online</span>
                     </button>
 
                     <button
@@ -430,23 +422,19 @@ export const CourseModal: React.FC<CourseModalProps> = ({ course, onClose, onEnr
                         onClose();
                         onEnroll(course.title);
                       }}
-                      className="w-full py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold rounded-xl transition-all cursor-pointer flex items-center justify-center gap-1.5"
+                      className="px-5 py-3 bg-white hover:bg-slate-50 border border-slate-200 text-slate-800 text-xs sm:text-sm font-semibold rounded-xl transition-colors cursor-pointer"
                     >
-                      <span>Reserve Seat &bull; Pay at Campus &rarr;</span>
+                      Reserve Seat
                     </button>
-                    
+
                     <button
                       type="button"
                       onClick={() => setIsEnquiryModalOpen(true)}
-                      className="w-full py-2.5 bg-white hover:bg-slate-50 text-slate-700 text-xs font-semibold rounded-xl border border-slate-300 hover:border-slate-400 transition-all cursor-pointer"
+                      className="px-4 py-2.5 text-slate-600 hover:text-[#EE2C3C] text-xs font-semibold transition-colors cursor-pointer text-center"
                     >
-                      Enquire for Free Demo Class &rarr;
+                      Free Demo Class &rarr;
                     </button>
                   </div>
-
-                  <p className="text-[11px] text-center text-slate-500 pt-1">
-                    ✓ Next Batch Starts Monday &bull; 1:1 RTX GPU Rig Included
-                  </p>
                 </div>
               </div>
 
@@ -467,37 +455,37 @@ export const CourseModal: React.FC<CourseModalProps> = ({ course, onClose, onEnr
                   initial={{ opacity: 0, y: 16 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.3 }}
-                  className="bg-white border border-slate-200/80 rounded-3xl p-7 sm:p-8 shadow-sm space-y-3"
+                  className="pb-8 border-b border-slate-200/80 space-y-3"
                 >
-                  <div className="flex items-center gap-3 border-b border-slate-100 pb-3">
-                    <span className="w-2.5 h-6 bg-[#EE2C3C] rounded-full inline-block"></span>
+                  <div className="flex items-center gap-3 pb-1">
+                    <span className="w-1.5 h-5 bg-[#EE2C3C] rounded-full inline-block"></span>
                     <h3 className="text-xl sm:text-2xl font-bold text-slate-900 tracking-normal">
                       Course Overview &amp; Learning Objectives
                     </h3>
                   </div>
-                  <p className="text-sm sm:text-base text-slate-700 leading-relaxed font-medium">
+                  <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
                     {course.overview}
                   </p>
                 </motion.section>
               )}
 
-              {/* SECTION A: Key Course Metrics (Open Seamless 4-Pillar Layout, Absolutely No Nested Inner Box Cards) */}
+              {/* SECTION A: Key Course Metrics (Open Seamless 4-Pillar Layout) */}
               {!hiddenSections.includes("sec-2") && (
               <motion.section
                 initial={{ opacity: 0, y: 16 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.4 }}
-                className="bg-white border border-slate-200/80 rounded-3xl p-7 sm:p-8 shadow-sm"
+                className="pb-8 border-b border-slate-200/80"
               >
-                <div className="border-b border-slate-100 pb-4 mb-6 flex items-center justify-between">
+                <div className="pb-5 flex items-center justify-between">
                   <div className="flex items-center gap-3">
-                    <span className="w-2.5 h-6 bg-[#EE2C3C] rounded-full inline-block"></span>
+                    <span className="w-1.5 h-5 bg-[#EE2C3C] rounded-full inline-block"></span>
                     <h3 className="text-xl sm:text-2xl font-bold text-slate-900 tracking-normal">
                       Course Academic Facts &amp; Eligibility
                     </h3>
                   </div>
-                  <span className="hidden sm:inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-50 text-emerald-700 text-xs font-bold border border-emerald-200/80">
-                    <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                  <span className="hidden sm:inline-flex items-center gap-2 text-emerald-700 text-xs font-semibold">
+                    <span className="w-2 h-2 rounded-full bg-emerald-500"></span>
                     <span>Admissions Open</span>
                   </span>
                 </div>
@@ -546,47 +534,46 @@ export const CourseModal: React.FC<CourseModalProps> = ({ course, onClose, onEnr
               </motion.section>
               )}
 
-              {/* SECTION B: TRAINING HIGHLIGHTS (CLEAN 6-BOX GRID, NO CEMENT GREY, FRAMER MOTION HOVER) */}
+              {/* SECTION B: TRAINING HIGHLIGHTS (Clean Box-Free Grid) */}
               {!hiddenSections.includes("sec-4") && (
-              <section className="space-y-4">
-                <div className="border-b border-slate-200/80 pb-3 flex items-center gap-3">
-                  <span className="w-2.5 h-6 bg-[#EE2C3C] rounded-full inline-block"></span>
+              <section className="pb-8 border-b border-slate-200/80 space-y-5">
+                <div className="flex items-center gap-3">
+                  <span className="w-1.5 h-5 bg-[#EE2C3C] rounded-full inline-block"></span>
                   <h2 className="text-xl sm:text-2xl font-bold text-slate-900 tracking-normal">
                     Training <span className="text-[#EE2C3C]">Highlights</span>
                   </h2>
                 </div>
 
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                   {trainingHighlights.map((item, idx) => (
-                    <motion.div
+                    <div
                       key={idx}
-                      whileHover={{ y: -4, transition: { duration: 0.2 } }}
-                      className="bg-white border border-slate-200/80 rounded-2xl p-6 hover:border-[#EE2C3C] hover:shadow-lg transition-all space-y-3 flex flex-col justify-between"
+                      className="space-y-2"
                     >
-                      <div className="flex items-center space-x-3.5">
-                        <div className="w-12 h-12 rounded-xl bg-red-50 text-[#EE2C3C] border border-red-100/80 flex items-center justify-center flex-shrink-0 shadow-2xs">
+                      <div className="flex items-center space-x-3">
+                        <div className="w-9 h-9 rounded-lg bg-rose-50 text-[#EE2C3C] flex items-center justify-center flex-shrink-0">
                           {item.icon}
                         </div>
-                        <h4 className="font-bold text-base text-slate-900 leading-snug">
+                        <h4 className="font-bold text-sm sm:text-base text-slate-900 leading-snug">
                           {item.title}
                         </h4>
                       </div>
-                      <p className="text-sm text-slate-600 leading-relaxed pt-1">
+                      <p className="text-sm text-slate-600 leading-relaxed pl-12">
                         {item.desc}
                       </p>
-                    </motion.div>
+                    </div>
                   ))}
                 </div>
               </section>
               )}
 
-              {/* SECTION C: COURSE HIGHLIGHTS (SPLIT BANNER WITH SOFTWARE-ACCURATE IMAGE) */}
+              {/* SECTION C: COURSE HIGHLIGHTS (Clean Box-Free Split Layout) */}
               {!hiddenSections.includes("sec-5") && (
-              <section className="bg-white border border-slate-200/80 rounded-3xl overflow-hidden shadow-sm">
-                <div className="grid grid-cols-1 md:grid-cols-12 items-stretch">
+              <section className="pb-8 border-b border-slate-200/80">
+                <div className="grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
                   
-                  {/* Left: Dynamic Course Image with Fail-Safe Multi-Tier Fallback */}
-                  <div className="md:col-span-5 relative min-h-[280px] bg-slate-900 overflow-hidden">
+                  {/* Left: Dynamic Course Image */}
+                  <div className="md:col-span-5 relative h-56 sm:h-64 rounded-2xl overflow-hidden bg-slate-100">
                     <img
                       src={(course as any).labImage || dynamicImage}
                       alt={course.title}
@@ -597,29 +584,26 @@ export const CourseModal: React.FC<CourseModalProps> = ({ course, onClose, onEnr
                           target.src = verified.secondary;
                         }
                       }}
-                      className="w-full h-full object-cover transition-transform duration-700 hover:scale-105"
+                      className="w-full h-full object-cover"
                     />
-                    <div className="absolute bottom-3 left-3 bg-[#15304C]/95 backdrop-blur-xs text-white px-3 py-1.5 rounded-lg text-xs font-bold shadow-md">
-                      Ameerpet Workstation Lab
-                    </div>
                   </div>
 
                   {/* Right: Checklist Items */}
-                  <div className="md:col-span-7 p-7 sm:p-8 flex flex-col justify-center space-y-4">
+                  <div className="md:col-span-7 space-y-4">
                     <h3 className="text-xl sm:text-2xl font-bold text-slate-900 tracking-normal">
                       Course Highlights &amp; Core Competencies
                     </h3>
 
-                    <div className="space-y-3 pt-1">
+                    <div className="space-y-2.5">
                       {((Array.isArray((course as any).highlights) && (course as any).highlights.length > 0)
                         ? (course as any).highlights
                         : courseHighlights
                       ).map((item: string, idx: number) => (
-                        <div key={idx} className="flex items-start space-x-3">
-                          <span className="w-5 h-5 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center flex-shrink-0 font-bold text-xs mt-0.5">
+                        <div key={idx} className="flex items-start space-x-2.5">
+                          <span className="text-emerald-600 font-bold text-sm mt-0.5 flex-shrink-0">
                             ✓
                           </span>
-                          <span className="text-sm sm:text-base font-semibold text-slate-800 leading-snug">
+                          <span className="text-sm sm:text-base text-slate-700 leading-snug">
                             {item}
                           </span>
                         </div>
@@ -631,12 +615,12 @@ export const CourseModal: React.FC<CourseModalProps> = ({ course, onClose, onEnr
               </section>
               )}
 
-              {/* SECTION D: INTERACTIVE SYLLABUS & ROADMAP (ACCORDIONS) */}
+              {/* SECTION D: INTERACTIVE SYLLABUS & ROADMAP (Clean Box-Free Accordions) */}
               {!hiddenSections.includes("sec-6") && (
-              <section className="bg-white border border-slate-200/80 rounded-2xl sm:rounded-3xl p-4 sm:p-7 lg:p-8 shadow-sm space-y-5 sm:space-y-6">
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-100 pb-4">
+              <section className="pb-8 border-b border-slate-200/80 space-y-5">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-2">
                   <div className="flex items-center gap-3">
-                    <span className="w-2.5 h-6 bg-[#EE2C3C] rounded-full inline-block"></span>
+                    <span className="w-1.5 h-5 bg-[#EE2C3C] rounded-full inline-block"></span>
                     <h2 className="text-lg sm:text-2xl font-bold text-slate-900 tracking-normal">
                       Course Contents &amp; Units Breakdown
                     </h2>
@@ -732,14 +716,12 @@ export const CourseModal: React.FC<CourseModalProps> = ({ course, onClose, onEnr
 
               {/* SECTION G: DUAL CERTIFICATION & CAPSTONE PROJECT */}
               {!hiddenSections.includes("sec-9") && (
-              <section className="bg-white border border-slate-200/80 rounded-3xl p-7 sm:p-8 shadow-sm space-y-6">
-                <div className="border-b border-slate-100 pb-3 flex items-center justify-between">
-                  <div className="flex items-center gap-3">
-                    <span className="w-2.5 h-6 bg-[#EE2C3C] rounded-full inline-block"></span>
-                    <h2 className="text-xl sm:text-2xl font-bold text-slate-900 tracking-normal">
-                      Dual Certification &amp; Industry Capstone Project
-                    </h2>
-                  </div>
+              <section className="pb-8 border-b border-slate-200/80 space-y-5">
+                <div className="flex items-center gap-3">
+                  <span className="w-1.5 h-5 bg-[#EE2C3C] rounded-full inline-block"></span>
+                  <h2 className="text-xl sm:text-2xl font-bold text-slate-900 tracking-normal">
+                    Dual Certification &amp; Industry Capstone Project
+                  </h2>
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 pt-2">
@@ -791,15 +773,15 @@ export const CourseModal: React.FC<CourseModalProps> = ({ course, onClose, onEnr
 
               {/* SECTION F: FREQUENTLY ASKED QUESTIONS */}
               {!hiddenSections.includes("sec-10") && (
-              <section className="bg-white border border-slate-200/80 rounded-3xl p-7 sm:p-8 shadow-sm space-y-4">
+              <section className="space-y-4">
                 <div className="flex items-center gap-3 mb-2">
-                  <span className="w-2.5 h-6 bg-[#EE2C3C] rounded-full inline-block"></span>
+                  <span className="w-1.5 h-5 bg-[#EE2C3C] rounded-full inline-block"></span>
                   <h2 className="text-xl sm:text-2xl font-bold text-slate-900 tracking-normal">
                     Frequently Asked Questions (FAQ)
                   </h2>
                 </div>
 
-                <div className="space-y-3">
+                <div className="divide-y divide-slate-200 border-t border-b border-slate-200">
                   {((Array.isArray((course as any).faqs) && (course as any).faqs.length > 0)
                     ? (course as any).faqs.map((f: any) => ({
                         q: f.question || f.q || '',
@@ -809,21 +791,21 @@ export const CourseModal: React.FC<CourseModalProps> = ({ course, onClose, onEnr
                   ).map((faq: { q: string; a: string }, idx: number) => {
                     const isFaqOpen = expandedFaq === idx;
                     return (
-                      <div key={idx} className="border border-slate-200/80 rounded-2xl overflow-hidden">
+                      <div key={idx}>
                         <button
                           type="button"
                           onClick={() => setExpandedFaq(isFaqOpen ? null : idx)}
-                          className="w-full p-4 sm:p-5 text-left font-bold text-sm sm:text-base text-slate-900 flex items-center justify-between hover:bg-slate-50/50 transition-colors cursor-pointer bg-white"
+                          className="w-full py-4 text-left font-semibold text-sm sm:text-base text-slate-900 flex items-center justify-between hover:text-[#EE2C3C] transition-colors cursor-pointer bg-white"
                         >
                           <span className="pr-4">{faq.q}</span>
                           <span className={`w-6 h-6 rounded-full flex items-center justify-center font-bold text-xs flex-shrink-0 ${
-                            isFaqOpen ? 'bg-red-50 text-[#EE2C3C]' : 'bg-slate-100 text-slate-600'
+                            isFaqOpen ? 'bg-rose-50 text-[#EE2C3C]' : 'bg-slate-100 text-slate-600'
                           }`}>
                             {isFaqOpen ? '−' : '+'}
                           </span>
                         </button>
                         {isFaqOpen && (
-                          <div className="px-5 pb-5 pt-1 text-sm text-slate-600 bg-white border-t border-slate-100 leading-relaxed">
+                          <div className="pb-4 text-sm text-slate-600 leading-relaxed">
                             {faq.a}
                           </div>
                         )}
@@ -837,18 +819,18 @@ export const CourseModal: React.FC<CourseModalProps> = ({ course, onClose, onEnr
             </div>
 
             {/* RIGHT SIDEBAR (4 COLS): Sticky Admission & Consultation Console */}
-            <aside className="lg:col-span-4 space-y-6 lg:sticky lg:top-6">
+            <aside className="lg:col-span-4 space-y-6 lg:sticky lg:top-6 lg:border-l lg:border-slate-200 lg:pl-8">
               
-              {/* Card 1: Fast Enquiry & Free Demo Form */}
-              <div id="enquiry-form-card" className="bg-white border border-slate-200/80 rounded-3xl p-6 sm:p-7 shadow-sm space-y-4">
-                <div className="border-b border-slate-100 pb-3">
-                  <span className="text-xs font-black uppercase tracking-wider text-[#EE2C3C] bg-red-50 border border-red-100 px-2.5 py-1 rounded-md">
-                    ADMISSIONS OPEN
+              {/* Fast Enquiry & Free Demo Form (Clean Box-Free) */}
+              <div id="enquiry-form-card" className="space-y-4">
+                <div className="border-b border-slate-200 pb-3">
+                  <span className="text-[11px] font-bold uppercase tracking-wider text-[#EE2C3C]">
+                    Admissions Open
                   </span>
-                  <h3 className="text-xl font-bold text-slate-900 mt-2">
+                  <h3 className="text-xl font-bold text-slate-900 mt-1">
                     Book A Free Demo Class
                   </h3>
-                  <p className="text-xs sm:text-sm text-slate-500 mt-1">
+                  <p className="text-xs sm:text-sm text-slate-500 mt-0.5">
                     Speak with a senior engineering counselor today.
                   </p>
                 </div>
