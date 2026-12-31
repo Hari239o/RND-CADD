@@ -373,26 +373,6 @@ export const CareerInfographic: React.FC<CareerInfographicProps> = ({ course }) 
         </div>
       </div>
 
-      {/* 3. CORPORATE RECRUITERS RIBBON WITH REAL LOGOS */}
-      <div className="pt-5 border-t border-slate-100">
-        <span className="text-xs font-black text-slate-500 uppercase tracking-wider block mb-3.5">
-          Our Alumni Are Hired At Top MNC Firms:
-        </span>
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2 sm:gap-2.5">
-          {HIRING_CONGLOMERATES.map((partner) => (
-            <div
-              key={partner.id}
-              className="flex items-center gap-2 bg-slate-50/90 hover:bg-white p-2 sm:px-3 sm:py-2.5 rounded-xl border border-slate-200 hover:border-slate-300 hover:shadow-xs transition-all cursor-default select-none shadow-2xs group min-h-[44px]"
-            >
-              <div className="shrink-0">{partner.renderLogo()}</div>
-              <span className="text-[11px] sm:text-xs font-bold text-slate-800 group-hover:text-slate-900 transition-colors truncate">
-                {partner.name}
-              </span>
-            </div>
-          ))}
-        </div>
-      </div>
-
     </section>
   );
 };

@@ -364,19 +364,6 @@ export const CourseModal: React.FC<CourseModalProps> = ({ course, onClose, onEnr
                   <span className="text-white font-bold truncate">{course.title}</span>
                 </div>
 
-                {/* Badges */}
-                <div className="flex flex-wrap items-center gap-2 pt-1">
-                  <span className="px-3 py-1 rounded-md bg-[#EE2C3C] text-white font-bold uppercase text-[11px] tracking-wider">
-                    {streamText}
-                  </span>
-                  <span className="px-3 py-1 rounded-md bg-white/15 text-white font-bold uppercase text-[11px] border border-white/20">
-                    {categoryText}
-                  </span>
-                  <span className="px-3 py-1 rounded-md bg-emerald-500/20 text-emerald-300 border border-emerald-400/40 text-[11px] font-bold">
-                    ★ ISO 9001:2015 CERTIFIED TRAINING
-                  </span>
-                </div>
-
                 {/* Main Program Title (Pleasant Modern Typography, No Clunky All-Caps) */}
                 <h1 className="text-2xl sm:text-3xl lg:text-[40px] font-extrabold text-white tracking-tight leading-snug">
                   {course.title} Course in Hyderabad
@@ -414,9 +401,6 @@ export const CourseModal: React.FC<CourseModalProps> = ({ course, onClose, onEnr
                       className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-black/20 pointer-events-none" />
-                    <div className="absolute top-3 left-3 bg-[#15304C]/95 backdrop-blur-sm text-white text-[11px] font-bold px-3 py-1 rounded-md shadow-md border border-white/20">
-                      {verifiedImages.tag || mainTool}
-                    </div>
                   </div>
 
                   {/* Fee & Batch Info */}
@@ -425,9 +409,6 @@ export const CourseModal: React.FC<CourseModalProps> = ({ course, onClose, onEnr
                       <span className="text-[11px] font-semibold text-slate-500 uppercase block">Standard Tuition Fee</span>
                       <span className="text-2xl font-black text-[#EE2C3C]">₹{feeAmount.toLocaleString('en-IN')}</span>
                     </div>
-                    <span className="text-[11px] font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2.5 py-1 rounded-full">
-                      Zero Reservation Fee
-                    </span>
                   </div>
 
                   {/* CTAs */}
@@ -759,42 +740,6 @@ export const CourseModal: React.FC<CourseModalProps> = ({ course, onClose, onEnr
                       Dual Certification &amp; Industry Capstone Project
                     </h2>
                   </div>
-                  <span className="text-xs font-bold text-[#EE2C3C] bg-red-50 border border-red-100 px-3 py-1 rounded-full">
-                    Mandatory Portfolio
-                  </span>
-                </div>
-
-                {/* Real Capstone Project Details from Admin Course Management */}
-                <div className="p-5 sm:p-6 rounded-2xl bg-slate-50 border border-slate-200/90 space-y-3">
-                  <div className="flex items-center justify-between flex-wrap gap-2">
-                    <span className="text-xs font-bold text-[#EE2C3C] uppercase tracking-wider">
-                      Industry Capstone Project Blueprint
-                    </span>
-                    <span className="text-xs font-bold text-emerald-700 bg-emerald-100/70 px-2.5 py-0.5 rounded-full">
-                      Live Industry Deliverable
-                    </span>
-                  </div>
-                  <h3 className="text-lg sm:text-xl font-bold text-slate-900">
-                    {course.capstoneProject?.title || `${course.title} Live Industry Project`}
-                  </h3>
-                  <p className="text-sm text-slate-600 leading-relaxed">
-                    {course.capstoneProject?.description || 'Real-world industrial drafting, modeling, and validation project with detailed engineering dossier.'}
-                  </p>
-
-                  {course.capstoneProject?.deliverables && course.capstoneProject.deliverables.length > 0 && (
-                    <div className="pt-2">
-                      <span className="text-xs font-bold text-slate-500 uppercase tracking-wider block mb-2">
-                        Verified Deliverables Submitted:
-                      </span>
-                      <div className="flex flex-wrap gap-2">
-                        {course.capstoneProject.deliverables.map((del, dIdx) => (
-                          <span key={dIdx} className="px-3 py-1 rounded-lg bg-white border border-slate-300 text-xs font-semibold text-slate-800 shadow-2xs">
-                            ✓ {del}
-                          </span>
-                        ))}
-                      </div>
-                    </div>
-                  )}
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 pt-2">
@@ -1087,24 +1032,6 @@ export const CourseModal: React.FC<CourseModalProps> = ({ course, onClose, onEnr
                   </a>
                 </div>
               </div>
-
-              {/* Card 2: Workstation Lab & Batch Status */}
-              {!hiddenSections.includes("sec-5") && (
-              <div className="bg-white border border-slate-200/80 rounded-3xl p-6 sm:p-7 shadow-sm space-y-3.5 text-sm">
-                <h4 className="font-bold text-slate-900 uppercase tracking-wide flex items-center gap-2">
-                  <span className="w-2 h-2 rounded-full bg-emerald-500"></span>
-                  Lab &amp; Workstation Guarantee
-                </h4>
-                <div className="space-y-2.5 text-slate-700 font-medium">
-                  {labGuarantees.map((guarantee: string, gIdx: number) => (
-                    <div key={gIdx} className="flex items-center space-x-2.5">
-                      <span className="text-emerald-600 font-bold text-base flex-shrink-0">✓</span>
-                      <span>{guarantee}</span>
-                    </div>
-                  ))}
-                </div>
-              </div>
-              )}
 
             </aside>
 
