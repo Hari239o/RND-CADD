@@ -433,40 +433,78 @@ export const UpgradProgramsShowcase: React.FC<UpgradProgramsShowcaseProps> = ({
           )}
         </div>
 
-        {/* MOBILE & TABLET SWIPEABLE DOMAIN SELECTOR (< lg) */}
-        <div className="relative w-full lg:hidden mb-3">
-          <div
-            ref={mobileNavContainerRef}
-            className="flex relative items-center gap-2 overflow-x-auto no-scrollbar pb-3 pt-1 w-full -mx-4 px-4 sm:mx-0 sm:px-0 scroll-smooth select-none"
-            style={{
-              WebkitOverflowScrolling: 'touch',
-              scrollbarWidth: 'none',
-              msOverflowStyle: 'none',
-            }}
-          >
+        {/* MOBILE & TABLET ATTRACTIVE COURSE TRACK CARDS (< lg) */}
+        <div className="block lg:hidden space-y-3.5">
+          <div className="flex items-end justify-between gap-2 pb-1">
+            <div>
+              <span className="text-[10px] font-bold text-[#EE2C3C] tracking-wider uppercase block">
+                {content?.badge || 'Global Certified Programs'}
+              </span>
+              <h2 className="text-lg font-extrabold text-slate-900 tracking-tight leading-snug mt-0.5">
+                {content?.heading || 'Explore Programs By Domain'}
+              </h2>
+            </div>
+            <button
+              type="button"
+              onClick={() => {
+                onSelectStream('all');
+                const el = document.getElementById('revealed-courses');
+                if (el) el.scrollIntoView({ behavior: 'smooth' });
+              }}
+              className="shrink-0 text-[11px] font-semibold text-[#EE2C3C] hover:underline cursor-pointer pb-0.5"
+            >
+              All ({allCourses.filter((c) => (c as any).status !== 'Inactive').length}) &rarr;
+            </button>
+          </div>
+
+          <div className="grid grid-cols-2 gap-3">
             {folders.map((folder) => {
-              const isSelected = folder.id === selectedFolderId;
               const count = getFolderCourses(folder.id).length;
               return (
                 <button
-                  key={folder.id}
-                  data-folder-id={folder.id}
+                  key={`mobile-card-${folder.id}`}
                   type="button"
-                  onClick={() => handleFolderActivate(folder.id, folder.stream)}
-                  className={`shrink-0 px-4 py-2.5 rounded-full text-xs font-black transition-all duration-300 ease-out flex items-center gap-2 cursor-pointer whitespace-nowrap transform active:scale-95 ${
-                    isSelected
-                      ? 'bg-[#EE2C3C] text-white shadow-lg shadow-red-500/25 scale-[1.03] ring-2 ring-red-400/40 z-10'
-                      : 'bg-white text-slate-700 border border-slate-200 hover:border-slate-300 hover:bg-slate-50'
-                  }`}
+                  onClick={() => {
+                    setSelectedFolderId(folder.id);
+                    onSelectStream(count > 0 ? folder.stream : 'all');
+                    const el = document.getElementById('revealed-courses');
+                    if (el) el.scrollIntoView({ behavior: 'smooth' });
+                  }}
+                  className="bg-white rounded-2xl border border-slate-200/90 shadow-[0_2px_10px_-3px_rgba(15,23,42,0.06)] hover:shadow-md hover:border-rose-200 active:scale-[0.98] transition-all duration-200 overflow-hidden text-left flex flex-col justify-between cursor-pointer group"
                 >
-                  <span>{folder.name}</span>
-                  <span
-                    className={`text-[10px] px-1.5 py-0.5 rounded-full font-black transition-colors duration-300 ${
-                      isSelected ? 'bg-white/25 text-white' : 'bg-slate-100 text-slate-600'
-                    }`}
-                  >
-                    {count}
-                  </span>
+                  {/* Top Photo Strip */}
+                  <div className="relative w-full h-24 overflow-hidden bg-slate-100">
+                    <img
+                      src={folder.image}
+                      alt={folder.name}
+                      onError={(e) => {
+                        (e.currentTarget as HTMLImageElement).src =
+                          'https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=800&q=80';
+                      }}
+                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-slate-900/25 via-transparent to-transparent" />
+                    <span className="absolute top-2 right-2 px-2 py-0.5 rounded-full bg-white/95 text-[10px] font-semibold text-slate-700 shadow-2xs">
+                      {count > 0 ? `${count} ${count === 1 ? 'Course' : 'Courses'}` : folder.partnerMonogram}
+                    </span>
+                  </div>
+
+                  {/* Card Body */}
+                  <div className="p-3 flex-1 flex flex-col justify-between">
+                    <div>
+                      <h3 className="text-[13px] font-bold text-slate-900 group-hover:text-[#EE2C3C] transition-colors leading-snug">
+                        {folder.name}
+                      </h3>
+                      <p className="text-[11px] text-slate-500 line-clamp-2 mt-1 leading-snug">
+                        {folder.headline}
+                      </p>
+                    </div>
+
+                    <div className="mt-2.5 pt-2 border-t border-slate-100 flex items-center justify-between text-[11px] font-semibold text-[#EE2C3C]">
+                      <span>View Courses</span>
+                      <span className="group-hover:translate-x-0.5 transition-transform">&rarr;</span>
+                    </div>
+                  </div>
                 </button>
               );
             })}
@@ -474,9 +512,9 @@ export const UpgradProgramsShowcase: React.FC<UpgradProgramsShowcaseProps> = ({
         </div>
 
         {/* ========================================================================= */}
-        {/* IN-PLACE ACCORDION: EACH SECTION EXPANDS RIGHT THERE WHERE IT SITS         */}
+        {/* DESKTOP IN-PLACE ACCORDION (Hidden on Mobile, Visible on Desktop lg:)     */}
         {/* ========================================================================= */}
-        <div className="flex flex-col lg:flex-row gap-2.5 sm:gap-3 items-stretch w-full min-h-0 lg:min-h-[500px]">
+        <div className="hidden lg:flex flex-row gap-3 items-stretch w-full min-h-[500px]">
           {folders.map((folder) => {
             const isSelected = folder.id === selectedFolderId;
             const coursesInFolder = getFolderCourses(folder.id);
