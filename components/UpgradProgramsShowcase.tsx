@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState, useEffect, useRef } from 'react';
+import { useRouter } from 'next/navigation';
 import type { Course } from '@/lib/courses-data';
 import { COURSES } from '@/lib/courses-data';
 import type { ProgramsSectionContent } from '@/lib/site-content';
@@ -28,6 +29,7 @@ export const UpgradProgramsShowcase: React.FC<UpgradProgramsShowcaseProps> = ({
   onOpenCourseModal,
   content,
 }) => {
+  const router = useRouter();
   const [selectedFolderId, setSelectedFolderId] = useState<string>('civil');
   const [activeCourseIndex, setActiveCourseIndex] = useState<number>(0);
   const [allCourses, setAllCourses] = useState<Course[]>([]);
@@ -188,7 +190,7 @@ export const UpgradProgramsShowcase: React.FC<UpgradProgramsShowcaseProps> = ({
       id: 'interior',
       name: 'INTERIOR',
       stream: 'interior',
-      image: 'https://images.unsplash.com/photo-1556911220-e15b29be8c8f?auto=format&fit=crop&w=800&q=80',
+      image: 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=800&q=80',
       bgImage: 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1600&q=80',
       headline: 'Chaos Group & 3ds Max Architectural Studio',
       partnerMonogram: '3DS',
@@ -197,7 +199,7 @@ export const UpgradProgramsShowcase: React.FC<UpgradProgramsShowcaseProps> = ({
       id: 'piping',
       name: 'PIPING',
       stream: 'piping',
-      image: 'https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=800&q=80',
+      image: 'https://images.unsplash.com/photo-1581094794329-c8112a89af12?auto=format&fit=crop&w=800&q=80',
       bgImage: 'https://images.unsplash.com/photo-1581094794329-c8112a89af12?auto=format&fit=crop&w=1600&q=80',
       headline: 'Process Plant Engineering & SP3D Simulation Lab',
       partnerMonogram: 'PIPE',
@@ -221,11 +223,14 @@ export const UpgradProgramsShowcase: React.FC<UpgradProgramsShowcaseProps> = ({
         d.name.toLowerCase().includes(def.id.toLowerCase())
     );
     if (!matched) return def;
+    const isOffBrandStock =
+      matched.image &&
+      (matched.image.includes('1556911220') || matched.image.includes('1518709268805'));
     return {
       ...def,
       name: matched.name || def.name,
       headline: matched.headline || def.headline,
-      image: matched.image || def.image,
+      image: matched.image && !isOffBrandStock ? matched.image : def.image,
       bgImage: matched.bgImage || def.bgImage,
     };
   });
@@ -435,23 +440,14 @@ export const UpgradProgramsShowcase: React.FC<UpgradProgramsShowcaseProps> = ({
 
         {/* MOBILE & TABLET ATTRACTIVE COURSE TRACK CARDS (< lg) */}
         <div className="block lg:hidden space-y-3.5">
-          <div className="flex items-end justify-between gap-2 pb-1">
-            <div>
-              <span className="text-[10px] font-bold text-[#EE2C3C] tracking-wider uppercase block">
-                {content?.badge || 'Global Certified Programs'}
-              </span>
-              <h2 className="text-lg font-extrabold text-slate-900 tracking-tight leading-snug mt-0.5">
-                {content?.heading || 'Explore Programs By Domain'}
-              </h2>
-            </div>
+          <div className="flex items-center justify-between gap-2 pb-1">
+            <h2 className="text-lg font-extrabold text-slate-900 tracking-tight leading-snug">
+              {content?.heading || 'Explore Programs By Domain'}
+            </h2>
             <button
               type="button"
-              onClick={() => {
-                onSelectStream('all');
-                const el = document.getElementById('revealed-courses');
-                if (el) el.scrollIntoView({ behavior: 'smooth' });
-              }}
-              className="shrink-0 text-[11px] font-semibold text-[#EE2C3C] hover:underline cursor-pointer pb-0.5"
+              onClick={() => router.push('/courses/all')}
+              className="shrink-0 text-[11px] font-semibold text-[#EE2C3C] hover:underline cursor-pointer"
             >
               All ({allCourses.filter((c) => (c as any).status !== 'Inactive').length}) &rarr;
             </button>
@@ -464,16 +460,11 @@ export const UpgradProgramsShowcase: React.FC<UpgradProgramsShowcaseProps> = ({
                 <button
                   key={`mobile-card-${folder.id}`}
                   type="button"
-                  onClick={() => {
-                    setSelectedFolderId(folder.id);
-                    onSelectStream(count > 0 ? folder.stream : 'all');
-                    const el = document.getElementById('revealed-courses');
-                    if (el) el.scrollIntoView({ behavior: 'smooth' });
-                  }}
-                  className="bg-white rounded-2xl border border-slate-200/90 shadow-[0_2px_10px_-3px_rgba(15,23,42,0.06)] hover:shadow-md hover:border-rose-200 active:scale-[0.98] transition-all duration-200 overflow-hidden text-left flex flex-col justify-between cursor-pointer group"
+                  onClick={() => router.push(`/courses/${folder.stream}`)}
+                  className="bg-white rounded-2xl border border-slate-200/80 shadow-[0_6px_18px_-6px_rgba(15,23,42,0.08)] hover:shadow-md hover:border-rose-200 active:scale-[0.98] transition-all duration-200 overflow-hidden text-left flex flex-col justify-between cursor-pointer group"
                 >
                   {/* Top Photo Strip */}
-                  <div className="relative w-full h-24 overflow-hidden bg-slate-100">
+                  <div className="relative w-full h-28 overflow-hidden bg-slate-100">
                     <img
                       src={folder.image}
                       alt={folder.name}
@@ -483,26 +474,22 @@ export const UpgradProgramsShowcase: React.FC<UpgradProgramsShowcaseProps> = ({
                       }}
                       className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                     />
-                    <div className="absolute inset-0 bg-gradient-to-t from-slate-900/25 via-transparent to-transparent" />
-                    <span className="absolute top-2 right-2 px-2 py-0.5 rounded-full bg-white/95 text-[10px] font-semibold text-slate-700 shadow-2xs">
+                    <span className="absolute top-2.5 right-2.5 px-2.5 py-0.5 rounded-full bg-white/95 backdrop-blur-xs text-[10px] font-bold text-slate-800 shadow-xs border border-slate-100">
                       {count > 0 ? `${count} ${count === 1 ? 'Course' : 'Courses'}` : folder.partnerMonogram}
                     </span>
                   </div>
 
-                  {/* Card Body */}
-                  <div className="p-3 flex-1 flex flex-col justify-between">
-                    <div>
-                      <h3 className="text-[13px] font-bold text-slate-900 group-hover:text-[#EE2C3C] transition-colors leading-snug">
-                        {folder.name}
-                      </h3>
-                      <p className="text-[11px] text-slate-500 line-clamp-2 mt-1 leading-snug">
-                        {folder.headline}
-                      </p>
-                    </div>
+                  {/* Clean White Card Body */}
+                  <div className="p-3 flex flex-col justify-between bg-white">
+                    <h3 className="text-[13.5px] font-bold text-slate-900 group-hover:text-[#EE2C3C] transition-colors leading-snug truncate">
+                      {folder.name}
+                    </h3>
 
-                    <div className="mt-2.5 pt-2 border-t border-slate-100 flex items-center justify-between text-[11px] font-semibold text-[#EE2C3C]">
+                    <div className="mt-2.5 px-3 py-2 rounded-xl bg-rose-50/90 group-hover:bg-[#EE2C3C] text-[#EE2C3C] group-hover:text-white flex items-center justify-between text-[11px] font-bold transition-colors">
                       <span>View Courses</span>
-                      <span className="group-hover:translate-x-0.5 transition-transform">&rarr;</span>
+                      <svg className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
+                        <path strokeLinecap="round" strokeLinejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+                      </svg>
                     </div>
                   </div>
                 </button>
