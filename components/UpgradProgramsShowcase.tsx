@@ -110,6 +110,10 @@ export const UpgradProgramsShowcase: React.FC<UpgradProgramsShowcaseProps> = ({
                   ? sc.image
                   : auth?.image || 'https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=800&q=80',
               overview: sc.overview || auth?.overview || '',
+              objectives: Array.isArray(sc.objectives) ? sc.objectives : undefined,
+              skills: Array.isArray(sc.skills) ? sc.skills : undefined,
+              awardedCredential: sc.awardedCredential || undefined,
+              mode: sc.mode || undefined,
               certification: sc.certification || auth?.certification || 'Autodesk & Dassault Certificate',
               careerRoles: sc.careerRoles || auth?.careerRoles || ['CAD Design Engineer'],
               prerequisites: sc.prerequisites || auth?.prerequisites || 'Diploma / B.Tech',

@@ -230,6 +230,8 @@ interface CourseItem {
   certificateImage?: string;
   tagline?: string;
   overview?: string;
+  objectives?: string[];
+  skills?: string[];
   prerequisites?: string;
   certification?: string;
   awardedCredential?: string;
@@ -934,6 +936,7 @@ export default function AdminPortalPage() {
     certificateImage: '',
     tagline: 'Comprehensive Industry CAD/BIM Program with 4D Scheduling & Portfolios',
     overview: 'Comprehensive industry CAD program with live labs, capstone project, and portfolio preparation.',
+    skills: [] as string[],
     prerequisites: 'Diploma / B.Tech / Working Professional',
     certification: 'Autodesk & Dassault Certificate',
     awardedCredential: 'Autodesk Certified Professional: Revit Architecture & BIM Specialist',
@@ -2777,6 +2780,7 @@ export default function AdminPortalPage() {
       hiddenSections: newCourse.hiddenSections || [],
       tagline: newCourse.tagline || newCourse.overview || 'Comprehensive engineering CAD curriculum with live lab exercises.',
       overview: newCourse.overview || 'Comprehensive engineering CAD curriculum with live lab exercises.',
+      skills: newCourse.skills || [],
       prerequisites: newCourse.prerequisites || 'Diploma / B.Tech / Working Professional',
       certification: newCourse.certification || 'Autodesk & Dassault Certificate',
       awardedCredential: newCourse.awardedCredential || newCourse.certification || 'Autodesk Certified Professional: Revit Architecture & BIM Specialist',
@@ -2904,6 +2908,7 @@ export default function AdminPortalPage() {
             ? 'eee'
             : 'civil',
         tools,
+        skills: editingCourse.skills || [],
         trainingHighlights: editingCourse.trainingHighlights || [],
         labGuarantees: editingCourse.labGuarantees || [],
         modules,
@@ -10427,57 +10432,55 @@ export default function AdminPortalPage() {
                     onToggleHide={handleSectionToggleHide}
                   />
 
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-                    <div>
-                      <label className="block text-sm sm:text-base font-bold text-slate-800 mb-1.5">
-                        Pillar 1: Eligibility &amp; Prerequisites
-                      </label>
-                      <input
-                        type="text"
-                        value={newCourse.prerequisites || ''}
-                        onChange={(e) => setNewCourse({ ...newCourse, prerequisites: e.target.value })}
-                        placeholder="e.g. Basic understanding of architectural floor plans and building layouts"
-                        className="w-full p-3.5 rounded-xl border-2 border-slate-300 font-semibold text-sm sm:text-base text-slate-900 bg-white shadow-2xs"
-                      />
+                  <div className="space-y-4">
+                    <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-2 border-b border-slate-200 gap-3">
+                      <div>
+                        <span className="text-sm sm:text-base font-bold text-slate-800 block">
+                          Skills Students Gain ({newCourse.skills?.length || 0} Points)
+                        </span>
+                        <p className="text-xs text-slate-500">
+                          Leave blank to auto-derive skills from software tools and syllabus modules, or add custom bullet points.
+                        </p>
+                      </div>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          const cur = newCourse.skills || [];
+                          setNewCourse({ ...newCourse, skills: [...cur, ''] });
+                        }}
+                        className="px-4 py-2 rounded-lg bg-[#EE2C3C] hover:bg-[#d62433] text-white text-xs sm:text-sm font-semibold transition-colors cursor-pointer whitespace-nowrap"
+                      >
+                        + Add Skill
+                      </button>
                     </div>
 
-                    <div>
-                      <label className="block text-sm sm:text-base font-bold text-slate-800 mb-1.5">
-                        Pillar 2: Awarded Credential Title
-                      </label>
-                      <input
-                        type="text"
-                        value={newCourse.awardedCredential || newCourse.certification || ''}
-                        onChange={(e) => setNewCourse({ ...newCourse, awardedCredential: e.target.value })}
-                        placeholder="e.g. Autodesk Certified Professional: Revit Architecture (ACP)"
-                        className="w-full p-3.5 rounded-xl border-2 border-slate-300 font-bold text-sm sm:text-base text-slate-900 bg-white shadow-2xs"
-                      />
-                    </div>
-
-                    <div>
-                      <label className="block text-sm sm:text-base font-bold text-slate-800 mb-1.5">
-                        Pillar 3: Training Mode &amp; Lab Access
-                      </label>
-                      <input
-                        type="text"
-                        value={newCourse.mode || ''}
-                        onChange={(e) => setNewCourse({ ...newCourse, mode: e.target.value })}
-                        placeholder="e.g. Classroom & Dedicated CAD Workstation Lab"
-                        className="w-full p-3.5 rounded-xl border-2 border-slate-300 font-semibold text-sm sm:text-base text-slate-900 bg-white shadow-2xs"
-                      />
-                    </div>
-
-                    <div>
-                      <label className="block text-sm sm:text-base font-bold text-slate-800 mb-1.5">
-                        Pillar 4: Software Tools &amp; Authorized Toolchain
-                      </label>
-                      <input
-                        type="text"
-                        value={newCourse.software}
-                        onChange={(e) => setNewCourse({ ...newCourse, software: e.target.value })}
-                        placeholder="e.g. Autodesk Revit 2026, Navisworks Manage, BIM 360, Enscape"
-                        className="w-full p-3.5 rounded-xl border-2 border-slate-300 font-semibold text-sm sm:text-base text-slate-900 bg-white shadow-2xs"
-                      />
+                    <div className="space-y-2.5">
+                      {(newCourse.skills || []).map((skill, sIdx) => (
+                        <div key={sIdx} className="flex items-center gap-3">
+                          <span className="text-emerald-600 font-bold text-sm flex-shrink-0">✓</span>
+                          <input
+                            type="text"
+                            value={skill}
+                            onChange={(e) => {
+                              const list = [...(newCourse.skills || [])];
+                              list[sIdx] = e.target.value;
+                              setNewCourse({ ...newCourse, skills: list });
+                            }}
+                            placeholder="e.g. Hands-on proficiency in AutoCAD Electrical"
+                            className="flex-1 p-2.5 sm:p-3 text-sm sm:text-base text-slate-900 bg-white rounded-xl border border-slate-300 focus:outline-none focus:border-[#EE2C3C]"
+                          />
+                          <button
+                            type="button"
+                            onClick={() => {
+                              const list = (newCourse.skills || []).filter((_, i) => i !== sIdx);
+                              setNewCourse({ ...newCourse, skills: list });
+                            }}
+                            className="text-xs font-semibold text-rose-600 hover:bg-rose-50 px-3 py-2 rounded-lg cursor-pointer transition-colors whitespace-nowrap"
+                          >
+                            Remove
+                          </button>
+                        </div>
+                      ))}
                     </div>
                   </div>
                 </div>
@@ -10696,64 +10699,6 @@ export default function AdminPortalPage() {
                         </div>
                       </div>
                     )}
-                  </div>
-
-                  {/* Part B: Lab & Workstation Guarantee (Sidebar 4 Key Points) */}
-                  <div className="p-5 bg-emerald-50/50 rounded-2xl border-2 border-emerald-200 space-y-4">
-                    <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-2 border-b border-emerald-200 gap-3">
-                      <div>
-                        <span className="text-sm sm:text-base font-bold text-emerald-900 flex items-center gap-2">
-                          <span className="w-2.5 h-2.5 rounded-full bg-emerald-600"></span>
-                          Lab &amp; Workstation Guarantee ({newCourse.labGuarantees?.length || 0} Checkpoints)
-                        </span>
-                        <p className="text-xs text-emerald-700">
-                          These items render in the &ldquo;Lab &amp; Workstation Guarantee&rdquo; card on the live website sidebar.
-                        </p>
-                      </div>
-                      <button
-                        type="button"
-                        onClick={() => {
-                          const cur = newCourse.labGuarantees || [];
-                          setNewCourse({
-                            ...newCourse,
-                            labGuarantees: [...cur, 'Dedicated RTX Workstation & High-Speed Internet'],
-                          });
-                        }}
-                        className="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-bold uppercase transition-all shadow-sm cursor-pointer whitespace-nowrap"
-                      >
-                        + Add Guarantee Point
-                      </button>
-                    </div>
-
-                    <div className="space-y-3">
-                      {(newCourse.labGuarantees || []).map((guarantee, gIdx) => (
-                        <div key={gIdx} className="flex items-center space-x-3 bg-white p-3 rounded-xl border border-emerald-200">
-                          <span className="w-7 h-7 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center font-black text-sm flex-shrink-0">
-                            ✓
-                          </span>
-                          <input
-                            type="text"
-                            value={guarantee}
-                            onChange={(e) => {
-                              const list = [...(newCourse.labGuarantees || [])];
-                              list[gIdx] = e.target.value;
-                              setNewCourse({ ...newCourse, labGuarantees: list });
-                            }}
-                            className="flex-1 p-2.5 sm:p-3 text-sm sm:text-base font-bold text-slate-900 bg-white rounded-xl border border-slate-300 focus:outline-none focus:border-emerald-600 shadow-2xs"
-                          />
-                          <button
-                            type="button"
-                            onClick={() => {
-                              const list = (newCourse.labGuarantees || []).filter((_, i) => i !== gIdx);
-                              setNewCourse({ ...newCourse, labGuarantees: list });
-                            }}
-                            className="text-sm font-bold text-rose-600 hover:text-rose-800 hover:bg-rose-50 px-3 py-2 rounded-lg cursor-pointer transition-colors whitespace-nowrap"
-                          >
-                            Remove
-                          </button>
-                        </div>
-                      ))}
-                    </div>
                   </div>
 
                   {/* Part C: Core Competencies Checklist Builder */}
@@ -11141,43 +11086,58 @@ export default function AdminPortalPage() {
                     onToggleHide={handleSectionToggleHide}
                   />
 
-                  <div>
-                    <label className="block text-sm sm:text-base font-bold text-slate-800 mb-1.5">
-                      Portfolio Project Title
-                    </label>
-                    <input
-                      type="text"
-                      value={newCourse.capstoneTitle || ''}
-                      onChange={(e) => setNewCourse({ ...newCourse, capstoneTitle: e.target.value })}
-                      placeholder="e.g. Commercial Complex 5-Story BIM Model with Multi-Trade Clash Report"
-                      className="w-full p-3.5 rounded-xl border-2 border-slate-300 font-bold text-base text-slate-900 bg-white"
-                    />
-                  </div>
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+                    <div>
+                      <label className="block text-sm sm:text-base font-bold text-slate-800 mb-1.5">
+                        Pillar 1: Eligibility &amp; Prerequisites
+                      </label>
+                      <input
+                        type="text"
+                        value={newCourse.prerequisites || ''}
+                        onChange={(e) => setNewCourse({ ...newCourse, prerequisites: e.target.value })}
+                        placeholder="e.g. Diploma / B.Tech / Working Professional"
+                        className="w-full p-3.5 rounded-xl border border-slate-300 font-medium text-sm sm:text-base text-slate-900 bg-white"
+                      />
+                    </div>
 
-                  <div>
-                    <label className="block text-sm sm:text-base font-bold text-slate-800 mb-1.5">
-                      Project Description
-                    </label>
-                    <textarea
-                      rows={3}
-                      value={newCourse.capstoneDescription || ''}
-                      onChange={(e) => setNewCourse({ ...newCourse, capstoneDescription: e.target.value })}
-                      placeholder="Detailed project requirements, scope of work, and engineering criteria."
-                      className="w-full p-3.5 rounded-xl border-2 border-slate-300 font-medium text-base text-slate-900 bg-white leading-relaxed"
-                    />
-                  </div>
+                    <div>
+                      <label className="block text-sm sm:text-base font-bold text-slate-800 mb-1.5">
+                        Pillar 2: Awarded Credential Title
+                      </label>
+                      <input
+                        type="text"
+                        value={newCourse.awardedCredential || newCourse.certification || ''}
+                        onChange={(e) => setNewCourse({ ...newCourse, awardedCredential: e.target.value })}
+                        placeholder="e.g. Autodesk Certified Professional"
+                        className="w-full p-3.5 rounded-xl border border-slate-300 font-medium text-sm sm:text-base text-slate-900 bg-white"
+                      />
+                    </div>
 
-                  <div>
-                    <label className="block text-sm sm:text-base font-bold text-slate-800 mb-1.5">
-                      Verified Deliverables (Comma Separated)
-                    </label>
-                    <input
-                      type="text"
-                      value={newCourse.capstoneDeliverablesText || ''}
-                      onChange={(e) => setNewCourse({ ...newCourse, capstoneDeliverablesText: e.target.value })}
-                      placeholder="e.g. Central BIM Model (.rvt), Automated Bill of Quantities, Navisworks Clash Matrix"
-                      className="w-full p-3.5 rounded-xl border-2 border-slate-300 font-semibold text-sm sm:text-base text-slate-900 bg-white"
-                    />
+                    <div>
+                      <label className="block text-sm sm:text-base font-bold text-slate-800 mb-1.5">
+                        Pillar 3: Training Mode &amp; Lab Access
+                      </label>
+                      <input
+                        type="text"
+                        value={newCourse.mode || ''}
+                        onChange={(e) => setNewCourse({ ...newCourse, mode: e.target.value })}
+                        placeholder="e.g. Classroom & Dedicated CAD Workstation Lab"
+                        className="w-full p-3.5 rounded-xl border border-slate-300 font-medium text-sm sm:text-base text-slate-900 bg-white"
+                      />
+                    </div>
+
+                    <div>
+                      <label className="block text-sm sm:text-base font-bold text-slate-800 mb-1.5">
+                        Pillar 4: Software Tools &amp; Authorized Toolchain
+                      </label>
+                      <input
+                        type="text"
+                        value={newCourse.software}
+                        onChange={(e) => setNewCourse({ ...newCourse, software: e.target.value })}
+                        placeholder="e.g. Autodesk Revit 2026, Navisworks Manage, Enscape"
+                        className="w-full p-3.5 rounded-xl border border-slate-300 font-medium text-sm sm:text-base text-slate-900 bg-white"
+                      />
+                    </div>
                   </div>
                 </div>
 
@@ -11619,57 +11579,55 @@ export default function AdminPortalPage() {
                     onToggleHide={handleSectionToggleHide}
                   />
 
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-                    <div>
-                      <label className="block text-sm sm:text-base font-bold text-slate-800 mb-1.5">
-                        Pillar 1: Eligibility &amp; Prerequisites
-                      </label>
-                      <input
-                        type="text"
-                        value={editingCourse.prerequisites || ''}
-                        onChange={(e) => setEditingCourse({ ...editingCourse, prerequisites: e.target.value })}
-                        placeholder="e.g. Basic understanding of architectural floor plans and building layouts"
-                        className="w-full p-3.5 rounded-xl border-2 border-slate-300 font-semibold text-sm sm:text-base text-slate-900 bg-white shadow-2xs"
-                      />
+                  <div className="space-y-4">
+                    <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-2 border-b border-slate-200 gap-3">
+                      <div>
+                        <span className="text-sm sm:text-base font-bold text-slate-800 block">
+                          Skills Students Gain ({editingCourse.skills?.length || 0} Points)
+                        </span>
+                        <p className="text-xs text-slate-500">
+                          Leave blank to auto-derive skills from software tools and syllabus modules, or add custom bullet points.
+                        </p>
+                      </div>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          const cur = editingCourse.skills || [];
+                          setEditingCourse({ ...editingCourse, skills: [...cur, ''] });
+                        }}
+                        className="px-4 py-2 rounded-lg bg-[#EE2C3C] hover:bg-[#d62433] text-white text-xs sm:text-sm font-semibold transition-colors cursor-pointer whitespace-nowrap"
+                      >
+                        + Add Skill
+                      </button>
                     </div>
 
-                    <div>
-                      <label className="block text-sm sm:text-base font-bold text-slate-800 mb-1.5">
-                        Pillar 2: Awarded Credential Title
-                      </label>
-                      <input
-                        type="text"
-                        value={editingCourse.awardedCredential || editingCourse.certification || ''}
-                        onChange={(e) => setEditingCourse({ ...editingCourse, awardedCredential: e.target.value })}
-                        placeholder="e.g. Autodesk Certified Professional: Revit Architecture (ACP)"
-                        className="w-full p-3.5 rounded-xl border-2 border-slate-300 font-bold text-sm sm:text-base text-slate-900 bg-white shadow-2xs"
-                      />
-                    </div>
-
-                    <div>
-                      <label className="block text-sm sm:text-base font-bold text-slate-800 mb-1.5">
-                        Pillar 3: Training Mode &amp; Lab Access
-                      </label>
-                      <input
-                        type="text"
-                        value={editingCourse.mode || ''}
-                        onChange={(e) => setEditingCourse({ ...editingCourse, mode: e.target.value })}
-                        placeholder="e.g. Classroom & Dedicated CAD Workstation Lab"
-                        className="w-full p-3.5 rounded-xl border-2 border-slate-300 font-semibold text-sm sm:text-base text-slate-900 bg-white shadow-2xs"
-                      />
-                    </div>
-
-                    <div>
-                      <label className="block text-sm sm:text-base font-bold text-slate-800 mb-1.5">
-                        Pillar 4: Software Tools &amp; Authorized Toolchain
-                      </label>
-                      <input
-                        type="text"
-                        value={editingCourse.software}
-                        onChange={(e) => setEditingCourse({ ...editingCourse, software: e.target.value })}
-                        placeholder="e.g. Autodesk Revit 2026, Navisworks Manage, BIM 360, Enscape"
-                        className="w-full p-3.5 rounded-xl border-2 border-slate-300 font-semibold text-sm sm:text-base text-slate-900 bg-white shadow-2xs"
-                      />
+                    <div className="space-y-2.5">
+                      {(editingCourse.skills || []).map((skill, sIdx) => (
+                        <div key={sIdx} className="flex items-center gap-3">
+                          <span className="text-emerald-600 font-bold text-sm flex-shrink-0">✓</span>
+                          <input
+                            type="text"
+                            value={skill}
+                            onChange={(e) => {
+                              const list = [...(editingCourse.skills || [])];
+                              list[sIdx] = e.target.value;
+                              setEditingCourse({ ...editingCourse, skills: list });
+                            }}
+                            placeholder="e.g. Hands-on proficiency in AutoCAD Electrical"
+                            className="flex-1 p-2.5 sm:p-3 text-sm sm:text-base text-slate-900 bg-white rounded-xl border border-slate-300 focus:outline-none focus:border-[#EE2C3C]"
+                          />
+                          <button
+                            type="button"
+                            onClick={() => {
+                              const list = (editingCourse.skills || []).filter((_, i) => i !== sIdx);
+                              setEditingCourse({ ...editingCourse, skills: list });
+                            }}
+                            className="text-xs font-semibold text-rose-600 hover:bg-rose-50 px-3 py-2 rounded-lg cursor-pointer transition-colors whitespace-nowrap"
+                          >
+                            Remove
+                          </button>
+                        </div>
+                      ))}
                     </div>
                   </div>
                 </div>
@@ -11888,64 +11846,6 @@ export default function AdminPortalPage() {
                         </div>
                       </div>
                     )}
-                  </div>
-
-                  {/* Part B: Lab & Workstation Guarantee (Sidebar 4 Key Points) */}
-                  <div className="p-5 bg-emerald-50/50 rounded-2xl border-2 border-emerald-200 space-y-4">
-                    <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-2 border-b border-emerald-200 gap-3">
-                      <div>
-                        <span className="text-sm sm:text-base font-bold text-emerald-900 flex items-center gap-2">
-                          <span className="w-2.5 h-2.5 rounded-full bg-emerald-600"></span>
-                          Lab &amp; Workstation Guarantee ({editingCourse.labGuarantees?.length || 0} Checkpoints)
-                        </span>
-                        <p className="text-xs text-emerald-700">
-                          These items render in the &ldquo;Lab &amp; Workstation Guarantee&rdquo; card on the live website sidebar.
-                        </p>
-                      </div>
-                      <button
-                        type="button"
-                        onClick={() => {
-                          const cur = editingCourse.labGuarantees || [];
-                          setEditingCourse({
-                            ...editingCourse,
-                            labGuarantees: [...cur, 'Dedicated RTX Workstation & High-Speed Internet'],
-                          });
-                        }}
-                        className="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-bold uppercase transition-all shadow-sm cursor-pointer whitespace-nowrap"
-                      >
-                        + Add Guarantee Point
-                      </button>
-                    </div>
-
-                    <div className="space-y-3">
-                      {(editingCourse.labGuarantees || []).map((guarantee, gIdx) => (
-                        <div key={gIdx} className="flex items-center space-x-3 bg-white p-3 rounded-xl border border-emerald-200">
-                          <span className="w-7 h-7 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center font-black text-sm flex-shrink-0">
-                            ✓
-                          </span>
-                          <input
-                            type="text"
-                            value={guarantee}
-                            onChange={(e) => {
-                              const list = [...(editingCourse.labGuarantees || [])];
-                              list[gIdx] = e.target.value;
-                              setEditingCourse({ ...editingCourse, labGuarantees: list });
-                            }}
-                            className="flex-1 p-2.5 sm:p-3 text-sm sm:text-base font-bold text-slate-900 bg-white rounded-xl border border-slate-300 focus:outline-none focus:border-emerald-600 shadow-2xs"
-                          />
-                          <button
-                            type="button"
-                            onClick={() => {
-                              const list = (editingCourse.labGuarantees || []).filter((_, i) => i !== gIdx);
-                              setEditingCourse({ ...editingCourse, labGuarantees: list });
-                            }}
-                            className="text-sm font-bold text-rose-600 hover:text-rose-800 hover:bg-rose-50 px-3 py-2 rounded-lg cursor-pointer transition-colors whitespace-nowrap"
-                          >
-                            Remove
-                          </button>
-                        </div>
-                      ))}
-                    </div>
                   </div>
 
                   {/* Part C: Core Competencies Checklist Builder */}
@@ -12333,77 +12233,58 @@ export default function AdminPortalPage() {
                     onToggleHide={handleSectionToggleHide}
                   />
 
-                  <div>
-                    <label className="block text-sm sm:text-base font-bold text-slate-800 mb-1.5">
-                      Portfolio Project Title
-                    </label>
-                    <input
-                      type="text"
-                      value={editingCourse.capstoneProject?.title || ''}
-                      onChange={(e) =>
-                        setEditingCourse({
-                          ...editingCourse,
-                          capstoneProject: {
-                            ...(editingCourse.capstoneProject || {
-                              description: 'Real-world industrial drafting, modeling, and validation project.',
-                              deliverables: ['Design Drawings', '3D CAD Model', 'Project Dossier'],
-                            }),
-                            title: e.target.value,
-                          },
-                        })
-                      }
-                      placeholder="e.g. Commercial Complex 5-Story BIM Model with Multi-Trade Clash Report"
-                      className="w-full p-3.5 rounded-xl border-2 border-slate-300 font-bold text-base text-slate-900 bg-white"
-                    />
-                  </div>
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+                    <div>
+                      <label className="block text-sm sm:text-base font-bold text-slate-800 mb-1.5">
+                        Pillar 1: Eligibility &amp; Prerequisites
+                      </label>
+                      <input
+                        type="text"
+                        value={editingCourse.prerequisites || ''}
+                        onChange={(e) => setEditingCourse({ ...editingCourse, prerequisites: e.target.value })}
+                        placeholder="e.g. Diploma / B.Tech / Working Professional"
+                        className="w-full p-3.5 rounded-xl border border-slate-300 font-medium text-sm sm:text-base text-slate-900 bg-white"
+                      />
+                    </div>
 
-                  <div>
-                    <label className="block text-sm sm:text-base font-bold text-slate-800 mb-1.5">
-                      Project Description
-                    </label>
-                    <textarea
-                      rows={3}
-                      value={editingCourse.capstoneProject?.description || ''}
-                      onChange={(e) =>
-                        setEditingCourse({
-                          ...editingCourse,
-                          capstoneProject: {
-                            ...(editingCourse.capstoneProject || {
-                              title: `${editingCourse.title} Live Industry Project`,
-                              deliverables: ['Design Drawings', '3D CAD Model', 'Project Dossier'],
-                            }),
-                            description: e.target.value,
-                          },
-                        })
-                      }
-                      placeholder="Detailed project requirements, scope of work, and engineering criteria."
-                      className="w-full p-3.5 rounded-xl border-2 border-slate-300 font-medium text-base text-slate-900 bg-white leading-relaxed"
-                    />
-                  </div>
+                    <div>
+                      <label className="block text-sm sm:text-base font-bold text-slate-800 mb-1.5">
+                        Pillar 2: Awarded Credential Title
+                      </label>
+                      <input
+                        type="text"
+                        value={editingCourse.awardedCredential || editingCourse.certification || ''}
+                        onChange={(e) => setEditingCourse({ ...editingCourse, awardedCredential: e.target.value })}
+                        placeholder="e.g. Autodesk Certified Professional"
+                        className="w-full p-3.5 rounded-xl border border-slate-300 font-medium text-sm sm:text-base text-slate-900 bg-white"
+                      />
+                    </div>
 
-                  <div>
-                    <label className="block text-sm sm:text-base font-bold text-slate-800 mb-1.5">
-                      Verified Deliverables (Comma Separated)
-                    </label>
-                    <input
-                      type="text"
-                      value={editingCourse.capstoneProject?.deliverables?.join(', ') || ''}
-                      onChange={(e) => {
-                        const list = e.target.value.split(',').map((s) => s.trim()).filter(Boolean);
-                        setEditingCourse({
-                          ...editingCourse,
-                          capstoneProject: {
-                            ...(editingCourse.capstoneProject || {
-                              title: `${editingCourse.title} Live Industry Project`,
-                              description: 'Real-world industrial drafting, modeling, and validation project.',
-                            }),
-                            deliverables: list,
-                          },
-                        });
-                      }}
-                      placeholder="e.g. Central BIM Model (.rvt), Automated Bill of Quantities, Navisworks Clash Matrix"
-                      className="w-full p-3.5 rounded-xl border-2 border-slate-300 font-semibold text-sm sm:text-base text-slate-900 bg-white"
-                    />
+                    <div>
+                      <label className="block text-sm sm:text-base font-bold text-slate-800 mb-1.5">
+                        Pillar 3: Training Mode &amp; Lab Access
+                      </label>
+                      <input
+                        type="text"
+                        value={editingCourse.mode || ''}
+                        onChange={(e) => setEditingCourse({ ...editingCourse, mode: e.target.value })}
+                        placeholder="e.g. Classroom & Dedicated CAD Workstation Lab"
+                        className="w-full p-3.5 rounded-xl border border-slate-300 font-medium text-sm sm:text-base text-slate-900 bg-white"
+                      />
+                    </div>
+
+                    <div>
+                      <label className="block text-sm sm:text-base font-bold text-slate-800 mb-1.5">
+                        Pillar 4: Software Tools &amp; Authorized Toolchain
+                      </label>
+                      <input
+                        type="text"
+                        value={editingCourse.software}
+                        onChange={(e) => setEditingCourse({ ...editingCourse, software: e.target.value })}
+                        placeholder="e.g. Autodesk Revit 2026, Navisworks Manage, Enscape"
+                        className="w-full p-3.5 rounded-xl border border-slate-300 font-medium text-sm sm:text-base text-slate-900 bg-white"
+                      />
+                    </div>
                   </div>
                 </div>
 
