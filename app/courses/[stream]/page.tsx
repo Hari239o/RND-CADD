@@ -3,6 +3,7 @@
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { useParams, useRouter } from 'next/navigation';
+import { AnimatePresence, motion } from 'framer-motion';
 import type { Course } from '@/lib/courses-data';
 import { COURSES } from '@/lib/courses-data';
 import { Header } from '@/components/Header';
@@ -23,6 +24,15 @@ const DOMAIN_TABS = [
   { id: 'ppm', label: 'PPM', title: 'Construction & EPC Project Management' },
 ];
 
+const SEARCH_ROTATING_TERMS = [
+  'Electrical',
+  'Civil',
+  'Mechanical',
+  'Interior',
+  'Piping',
+  'PPM',
+];
+
 function normalizeStream(raw: string): string {
   const s = (raw || 'all').toLowerCase().trim();
   if (s === 'electrical') return 'eee';
@@ -39,7 +49,15 @@ export default function StreamCoursesPage() {
   const [coursesList, setCoursesList] = useState<Course[]>([]);
   const [isLoading, setIsLoading] = useState(true);
   const [searchQuery, setSearchQuery] = useState('');
+  const [searchTermIdx, setSearchTermIdx] = useState(0);
   const [selectedCourse, setSelectedCourse] = useState<Course | null>(null);
+
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setSearchTermIdx((prev) => (prev + 1) % SEARCH_ROTATING_TERMS.length);
+    }, 2200);
+    return () => clearInterval(timer);
+  }, []);
   const [razorpayCourse, setRazorpayCourse] = useState<any | null>(null);
   const [isEnquiryModalOpen, setIsEnquiryModalOpen] = useState(false);
   const [enquiryInitialCourse, setEnquiryInitialCourse] = useState('');
@@ -245,11 +263,11 @@ export default function StreamCoursesPage() {
               {currentDomainMeta.title}
             </h1>
 
-            {/* Advanced Pleasant Search Bar */}
+            {/* Advanced Pleasant Search Bar with Fixed "Search" & Rotating Domains */}
             <div className="w-full md:w-96 group">
-              <div className="flex items-center gap-2.5 px-4 py-2.5 bg-white rounded-2xl border border-slate-200/90 shadow-[0_4px_16px_-4px_rgba(15,23,42,0.08)] group-focus-within:border-[#EE2C3C] group-focus-within:ring-4 group-focus-within:ring-rose-500/10 transition-all">
+              <div className="flex items-center gap-2.5 px-3.5 py-2.5 bg-white rounded-2xl border border-slate-200/90 shadow-[0_4px_16px_-4px_rgba(15,23,42,0.08)] group-focus-within:border-[#EE2C3C] group-focus-within:ring-4 group-focus-within:ring-rose-500/10 transition-all">
                 <svg
-                  className="w-4 h-4 text-slate-400 group-focus-within:text-[#EE2C3C] shrink-0 transition-colors"
+                  className="w-3.5 h-3.5 text-slate-400 group-focus-within:text-[#EE2C3C] shrink-0 transition-colors"
                   fill="none"
                   viewBox="0 0 24 24"
                   stroke="currentColor"
@@ -257,13 +275,32 @@ export default function StreamCoursesPage() {
                 >
                   <path strokeLinecap="round" strokeLinejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z" />
                 </svg>
-                <input
-                  type="text"
-                  value={searchQuery}
-                  onChange={(e) => setSearchQuery(e.target.value)}
-                  placeholder="Search courses, AutoCAD, Revit, EPLAN..."
-                  className="flex-1 min-w-0 bg-transparent text-xs sm:text-sm text-slate-900 placeholder-slate-400 focus:outline-none"
-                />
+                <div className="relative flex-1 min-w-0 flex items-center">
+                  {!searchQuery && (
+                    <div className="pointer-events-none absolute inset-0 flex items-center gap-1 text-xs text-slate-400 overflow-hidden select-none">
+                      <span className="shrink-0">Search</span>
+                      <AnimatePresence mode="wait">
+                        <motion.span
+                          key={SEARCH_ROTATING_TERMS[searchTermIdx]}
+                          initial={{ opacity: 0, y: 8 }}
+                          animate={{ opacity: 1, y: 0 }}
+                          exit={{ opacity: 0, y: -8 }}
+                          transition={{ duration: 0.28, ease: 'easeOut' }}
+                          className="text-slate-600 font-medium truncate"
+                        >
+                          {SEARCH_ROTATING_TERMS[searchTermIdx]}
+                        </motion.span>
+                      </AnimatePresence>
+                    </div>
+                  )}
+                  <input
+                    type="text"
+                    value={searchQuery}
+                    onChange={(e) => setSearchQuery(e.target.value)}
+                    aria-label="Search courses"
+                    className="relative z-10 w-full min-w-0 bg-transparent text-xs text-slate-900 focus:outline-none"
+                  />
+                </div>
                 {searchQuery ? (
                   <button
                     type="button"

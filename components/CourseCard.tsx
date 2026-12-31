@@ -107,11 +107,11 @@ export const CourseCard: React.FC<CourseCardProps> = ({ course, onOpenDetails, o
             loading="lazy"
           />
 
-          {/* Floating Circular Badge */}
-          <div className="absolute bottom-3 right-3 w-10 h-10 rounded-full bg-white shadow-md border border-slate-100 flex items-center justify-center p-0.5 z-10">
-            <div className="w-full h-full rounded-full bg-slate-50 flex items-center justify-center text-[10px] font-black text-[#131313] tracking-tighter">
+          {/* Floating Badge */}
+          <div className="absolute bottom-3 right-3 h-7 px-2.5 rounded-full bg-white/95 shadow-md border border-slate-100 flex items-center justify-center z-10">
+            <span className="text-[9.5px] font-black text-[#131313] tracking-tight whitespace-nowrap">
               {partnerInfo.logoText}
-            </div>
+            </span>
           </div>
 
           {/* Top-Left Category & Stream Pills */}
