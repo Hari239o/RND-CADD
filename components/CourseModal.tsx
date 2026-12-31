@@ -617,69 +617,41 @@ export const CourseModal: React.FC<CourseModalProps> = ({ course, onClose, onEnr
 
               {/* SECTION D: INTERACTIVE SYLLABUS & ROADMAP (Clean Box-Free Accordions) */}
               {!hiddenSections.includes("sec-6") && (
-              <section className="pb-8 border-b border-slate-200/80 space-y-5">
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-2">
-                  <div className="flex items-center gap-3">
-                    <span className="w-1.5 h-5 bg-[#EE2C3C] rounded-full inline-block"></span>
-                    <h2 className="text-lg sm:text-2xl font-bold text-slate-900 tracking-normal">
-                      Course Contents &amp; Units Breakdown
-                    </h2>
-                  </div>
-                  
-                  <div className="flex items-center space-x-2 text-xs">
-                    <button
-                      type="button"
-                      onClick={() => {
-                        const allOpen: { [k: string]: boolean } = {};
-                        modulesList.forEach((m) => { allOpen[m.number] = true; });
-                        setExpandedModules(allOpen);
-                      }}
-                      className="px-3.5 py-2 rounded-xl border border-slate-300 text-slate-800 hover:border-[#EE2C3C] hover:text-[#EE2C3C] bg-white font-bold cursor-pointer transition-colors"
-                    >
-                      Expand All
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => setExpandedModules({})}
-                      className="px-3.5 py-2 rounded-xl border border-slate-300 text-slate-800 hover:border-[#EE2C3C] hover:text-[#EE2C3C] bg-white font-bold cursor-pointer transition-colors"
-                    >
-                      Collapse All
-                    </button>
-                  </div>
+              <section className="pb-8 border-b border-slate-200/80 space-y-4">
+                <div className="flex items-center gap-3 pb-1">
+                  <span className="w-1.5 h-5 bg-[#EE2C3C] rounded-full inline-block"></span>
+                  <h2 className="text-lg sm:text-2xl font-bold text-slate-900 tracking-normal">
+                    Course Contents &amp; Units Breakdown
+                  </h2>
                 </div>
 
-                <div className="space-y-3.5">
+                <div className="divide-y divide-slate-200 border-t border-b border-slate-200">
                   {modulesList.map((mod) => {
                     const isOpen = !!expandedModules[mod.number];
                     return (
-                      <div
-                        key={mod.number}
-                        className={`border rounded-2xl overflow-hidden transition-all ${
-                          isOpen ? 'border-[#EE2C3C]/40 shadow-sm' : 'border-slate-200/80 hover:border-slate-300'
-                        }`}
-                      >
+                      <div key={mod.number}>
                         <button
                           type="button"
                           onClick={() => toggleModule(mod.number)}
-                          className="w-full p-4 sm:p-5 text-left flex items-center justify-between transition-colors cursor-pointer bg-white"
+                          className="w-full py-4 sm:py-5 text-left flex items-center justify-between gap-3 transition-colors cursor-pointer bg-white hover:bg-slate-50/50"
                         >
-                          <div className="flex items-center space-x-3.5 pr-4">
-                            <span className={`w-9 h-9 rounded-xl flex items-center justify-center font-mono font-bold text-sm flex-shrink-0 transition-colors ${
-                              isOpen ? 'bg-[#EE2C3C] text-white' : 'bg-[#15304C] text-white'
+                          <div className="flex items-center gap-3.5 min-w-0">
+                            <span className={`w-9 h-9 rounded-full flex items-center justify-center font-mono font-bold text-xs flex-shrink-0 transition-colors ${
+                              isOpen ? 'bg-[#EE2C3C] text-white' : 'bg-rose-50 text-[#EE2C3C]'
                             }`}>
                               {mod.number}
                             </span>
-                            <span className="font-bold text-base sm:text-lg text-slate-900 leading-snug">
+                            <span className="font-semibold text-sm sm:text-base text-slate-900 leading-snug">
                               {mod.title}
                             </span>
                           </div>
 
-                          <div className="flex items-center space-x-3 flex-shrink-0">
-                            <span className="text-xs font-bold text-slate-600 bg-white border border-slate-200 px-3 py-1 rounded-lg hidden sm:inline-block">
+                          <div className="flex items-center gap-3 flex-shrink-0">
+                            <span className="text-xs font-medium text-slate-400 hidden sm:inline">
                               {mod.hours} Lab Hours
                             </span>
-                            <span className={`w-7 h-7 rounded-full flex items-center justify-center font-bold text-sm transition-colors ${
-                              isOpen ? 'bg-red-50 text-[#EE2C3C]' : 'bg-slate-100 text-slate-600'
+                            <span className={`w-7 h-7 rounded-full flex items-center justify-center font-bold text-sm transition-colors flex-shrink-0 ${
+                              isOpen ? 'bg-rose-50 text-[#EE2C3C]' : 'bg-slate-100 text-slate-500'
                             }`}>
                               {isOpen ? '−' : '+'}
                             </span>
@@ -687,14 +659,14 @@ export const CourseModal: React.FC<CourseModalProps> = ({ course, onClose, onEnr
                         </button>
 
                         {isOpen && (
-                          <div className="px-5 pb-5 pt-1 bg-white border-t border-slate-100 space-y-3">
-                            <span className="text-xs font-bold text-slate-400 uppercase tracking-wider block">
-                              Topics Covered:
+                          <div className="pl-12 pr-2 pb-5 pt-1 bg-white space-y-2.5">
+                            <span className="text-[11px] font-semibold text-slate-400 uppercase tracking-wider block">
+                              Topics Covered
                             </span>
-                            <ul className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm text-slate-700 font-medium">
+                            <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-sm text-slate-600">
                               {mod.topics.map((topic: string, tIdx: number) => (
-                                <li key={tIdx} className="flex items-start space-x-2.5">
-                                  <span className="text-[#EE2C3C] font-bold text-base leading-none mt-0.5">&bull;</span>
+                                <li key={tIdx} className="flex items-start gap-2">
+                                  <span className="text-[#EE2C3C] font-bold leading-none mt-1">&bull;</span>
                                   <span className="leading-snug">{topic}</span>
                                 </li>
                               ))}

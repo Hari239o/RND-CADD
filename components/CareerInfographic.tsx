@@ -305,74 +305,63 @@ export const CareerInfographic: React.FC<CareerInfographicProps> = ({ course }) 
   const pathways = getCourseCareerPathways(course);
 
   return (
-    <section className="bg-white border border-slate-200/90 rounded-3xl p-6 sm:p-8 shadow-sm space-y-6">
-      
-      {/* 1. CLEAN DIRECT HEADER - NO SUBTITLES, NO SUB-HEADERS */}
-      <div className="flex items-center justify-between pb-4 border-b border-slate-100">
-        <div className="flex items-center gap-3">
-          <span className="w-2.5 h-6 bg-[#EE2C3C] rounded-full inline-block" />
-          <h3 className="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight">
-            Career Progression Path
-          </h3>
-        </div>
+    <section className="pb-8 border-b border-slate-200/80 space-y-5">
+      {/* Clean Header */}
+      <div className="flex items-center gap-3">
+        <span className="w-1.5 h-5 bg-[#EE2C3C] rounded-full inline-block" />
+        <h3 className="text-lg sm:text-2xl font-bold text-slate-900 tracking-tight">
+          Career Progression Path
+        </h3>
       </div>
 
-      {/* 2. SLEEK FLOWING ROADMAP PATTERN - NO BOX-IN-BOX, NO CLUTTER */}
-      <div className="relative py-2">
-        {/* Continuous Flow Rail on Desktop */}
-        <div className="hidden lg:block absolute top-[28px] left-[7%] right-[7%] h-[3px] bg-slate-300 rounded-full z-0 opacity-80" />
+      {/* Pleasant Box-Free Responsive Timeline: Vertical on Mobile, Horizontal Steps on Desktop */}
+      <div className="relative">
+        {/* Continuous Horizontal Rail (Desktop) */}
+        <div className="hidden lg:block absolute top-4 left-4 right-4 h-px bg-slate-200 z-0" />
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 relative z-10">
+        <div className="flex flex-col divide-y divide-slate-100 lg:divide-y-0 lg:grid lg:grid-cols-5 lg:gap-5 relative z-10">
           {pathways.map((item, idx) => {
             const isLast = idx === pathways.length - 1;
 
             return (
-              <motion.div
+              <div
                 key={item.id}
-                whileHover={{ y: -5, transition: { duration: 0.2 } }}
-                className={`relative rounded-2xl p-5 transition-all cursor-default flex flex-col justify-between ${
-                  isLast
-                    ? 'bg-white border-2 border-[#EE2C3C] shadow-md'
-                    : 'bg-white border border-slate-200 hover:border-blue-400 hover:shadow-md shadow-xs'
-                }`}
+                className="py-4 first:pt-1 last:pb-1 lg:py-0 flex lg:flex-col items-center lg:items-start justify-between gap-3"
               >
-                {/* Node Milestone & Experience */}
-                <div className="flex items-center justify-between mb-3.5">
+                <div className="flex items-center lg:flex-col lg:items-start gap-3.5 min-w-0">
                   <span
-                    className={`w-9 h-9 rounded-full flex items-center justify-center font-black text-xs shadow-xs ${
+                    className={`w-8 h-8 rounded-full flex items-center justify-center font-mono font-bold text-xs flex-shrink-0 ${
                       isLast
-                        ? 'bg-[#EE2C3C] text-white shadow-red-500/30 ring-4 ring-red-100'
-                        : 'bg-[#15304C] text-white ring-4 ring-blue-50'
+                        ? 'bg-[#EE2C3C] text-white'
+                        : 'bg-rose-50 text-[#EE2C3C] ring-4 ring-white'
                     }`}
                   >
                     {item.step}
                   </span>
-                  <span className="text-[11px] font-bold text-slate-700 bg-slate-100 px-2.5 py-1 rounded-full border border-slate-200">
-                    {item.experience}
+
+                  <div className="min-w-0">
+                    <span className="text-[11px] font-medium text-slate-400 block">
+                      {item.experience}
+                    </span>
+                    <h4 className="text-sm sm:text-[15px] font-semibold text-slate-900 leading-snug">
+                      {item.role}
+                    </h4>
+                  </div>
+                </div>
+
+                <div className="text-right lg:text-left shrink-0 lg:pt-1">
+                  <span className="text-[10px] font-medium text-slate-400 uppercase tracking-wider block lg:hidden">
+                    CTC
+                  </span>
+                  <span className={`text-xs sm:text-sm font-bold whitespace-nowrap ${isLast ? 'text-[#EE2C3C]' : 'text-emerald-700'}`}>
+                    {item.ctc}
                   </span>
                 </div>
-
-                {/* Role Designation */}
-                <h4 className="text-sm sm:text-[15px] font-bold text-slate-900 leading-snug mb-4 min-h-[2.5rem]">
-                  {item.role}
-                </h4>
-
-                {/* Package (CTC) Benchmark */}
-                <div className="pt-3 border-t border-slate-100 flex items-center justify-between">
-                  <div>
-                    <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider block">Compensation</span>
-                    <span className={`text-xs font-black ${isLast ? 'text-[#EE2C3C]' : 'text-emerald-700'}`}>
-                      {item.ctc}
-                    </span>
-                  </div>
-                  <span className="text-slate-400 font-bold text-xs">↗</span>
-                </div>
-              </motion.div>
+              </div>
             );
           })}
         </div>
       </div>
-
     </section>
   );
 };
