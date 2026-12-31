@@ -39,6 +39,20 @@ const readCachedContent = (): SiteContent => {
               : DEFAULT_SITE_CONTENT.partners.partners,
           },
           enrollment: { ...DEFAULT_SITE_CONTENT.enrollment, ...parsed.enrollment },
+          studentProjects: {
+            ...DEFAULT_SITE_CONTENT.studentProjects,
+            ...parsed.studentProjects,
+            projects: Array.isArray(parsed.studentProjects?.projects)
+              ? parsed.studentProjects.projects
+              : DEFAULT_SITE_CONTENT.studentProjects.projects,
+          },
+          placedStudents: {
+            ...DEFAULT_SITE_CONTENT.placedStudents,
+            ...parsed.placedStudents,
+            students: Array.isArray(parsed.placedStudents?.students)
+              ? parsed.placedStudents.students
+              : DEFAULT_SITE_CONTENT.placedStudents.students,
+          },
           footer: {
             ...DEFAULT_SITE_CONTENT.footer,
             ...parsed.footer,
@@ -91,6 +105,20 @@ export async function GET() {
               : DEFAULT_SITE_CONTENT.partners.partners,
           },
           enrollment: { ...DEFAULT_SITE_CONTENT.enrollment, ...doc.content.enrollment },
+          studentProjects: {
+            ...DEFAULT_SITE_CONTENT.studentProjects,
+            ...doc.content.studentProjects,
+            projects: Array.isArray(doc.content.studentProjects?.projects)
+              ? doc.content.studentProjects.projects
+              : DEFAULT_SITE_CONTENT.studentProjects.projects,
+          },
+          placedStudents: {
+            ...DEFAULT_SITE_CONTENT.placedStudents,
+            ...doc.content.placedStudents,
+            students: Array.isArray(doc.content.placedStudents?.students)
+              ? doc.content.placedStudents.students
+              : DEFAULT_SITE_CONTENT.placedStudents.students,
+          },
           footer: {
             ...DEFAULT_SITE_CONTENT.footer,
             ...doc.content.footer,
@@ -143,15 +171,17 @@ export async function POST(request: NextRequest) {
         current.updatedAt = new Date().toISOString();
       }
     } else if (action === 'toggle_visibility' && section) {
-      if (section in current) {
-        const nextHidden = typeof hidden === 'boolean' ? hidden : !(current as any)[section].hidden;
-        (current as any)[section].hidden = nextHidden;
+      if (section in current || section in DEFAULT_SITE_CONTENT) {
+        const base = (current as any)[section] || (DEFAULT_SITE_CONTENT as any)[section];
+        const nextHidden = typeof hidden === 'boolean' ? hidden : !base.hidden;
+        (current as any)[section] = { ...base, hidden: nextHidden };
         current.updatedAt = new Date().toISOString();
       }
     } else if (action === 'update_section' && section && data) {
-      if (section in current) {
+      if (section in current || section in DEFAULT_SITE_CONTENT) {
+        const base = (current as any)[section] || (DEFAULT_SITE_CONTENT as any)[section];
         (current as any)[section] = {
-          ...(current as any)[section],
+          ...base,
           ...data,
         };
         current.updatedAt = new Date().toISOString();

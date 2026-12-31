@@ -667,7 +667,7 @@ export default function AdminPortalPage() {
 
   // Website CMS Live Editor State
   const [siteContent, setSiteContent] = useState<SiteContent>(DEFAULT_SITE_CONTENT);
-  const [cmsActiveSection, setCmsActiveSection] = useState<'hero' | 'programs' | 'catalog' | 'partners' | 'enrollment' | 'footer'>('hero');
+  const [cmsActiveSection, setCmsActiveSection] = useState<'hero' | 'programs' | 'catalog' | 'partners' | 'studentProjects' | 'placedStudents' | 'enrollment' | 'footer'>('hero');
   const [cmsSaving, setCmsSaving] = useState<boolean>(false);
   const [cmsNotification, setCmsNotification] = useState<{ text: string; type: 'success' | 'error' } | null>(null);
   const [isUploadingImage, setIsUploadingImage] = useState<boolean>(false);
@@ -705,7 +705,7 @@ export default function AdminPortalPage() {
     loadSiteContent();
   }, []);
 
-  const handleSaveCmsSection = async (sectionKey: 'hero' | 'programs' | 'catalog' | 'partners' | 'enrollment' | 'footer') => {
+  const handleSaveCmsSection = async (sectionKey: 'hero' | 'programs' | 'catalog' | 'partners' | 'studentProjects' | 'placedStudents' | 'enrollment' | 'footer') => {
     setCmsSaving(true);
     setCmsNotification(null);
     try {
@@ -737,7 +737,7 @@ export default function AdminPortalPage() {
     }
   };
 
-  const handleToggleSectionVisibility = async (sectionKey: 'hero' | 'programs' | 'catalog' | 'partners' | 'enrollment' | 'footer') => {
+  const handleToggleSectionVisibility = async (sectionKey: 'hero' | 'programs' | 'catalog' | 'partners' | 'studentProjects' | 'placedStudents' | 'enrollment' | 'footer') => {
     setCmsSaving(true);
     setCmsNotification(null);
     try {
@@ -770,7 +770,7 @@ export default function AdminPortalPage() {
     }
   };
 
-  const handleResetCmsSection = async (sectionKey: 'hero' | 'programs' | 'catalog' | 'partners' | 'enrollment' | 'footer') => {
+  const handleResetCmsSection = async (sectionKey: 'hero' | 'programs' | 'catalog' | 'partners' | 'studentProjects' | 'placedStudents' | 'enrollment' | 'footer') => {
     if (!confirm(`Are you sure you want to reset "${sectionKey.toUpperCase()}" back to default content? All custom edits will be reverted.`)) {
       return;
     }
@@ -7807,8 +7807,9 @@ export default function AdminPortalPage() {
                     { id: 'programs', label: '2. Explore Programs By Domain', isHidden: siteContent.programs.hidden },
                     { id: 'catalog', label: '3. Course Catalog', isHidden: siteContent.catalog.hidden },
                     { id: 'partners', label: '4. Hiring Partners', isHidden: siteContent.partners.hidden },
-                    { id: 'enrollment', label: '5. Workstation Booking', isHidden: siteContent.enrollment.hidden },
-                    { id: 'footer', label: '6. Footer & Contact', isHidden: siteContent.footer.hidden },
+                    { id: 'studentProjects', label: '5. Student Projects', isHidden: siteContent.studentProjects?.hidden },
+                    { id: 'placedStudents', label: '6. Placed Students', isHidden: siteContent.placedStudents?.hidden },
+                    { id: 'footer', label: '7. Footer & Contact', isHidden: siteContent.footer.hidden },
                   ].map((tab) => {
                     const isActive = cmsActiveSection === tab.id;
                     return (
@@ -8655,6 +8656,362 @@ export default function AdminPortalPage() {
                           >
                             Remove
                           </button>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+              )}
+
+              {/* SECTION 5: PROJECTS DESIGNED BY OUR STUDENTS */}
+              {cmsActiveSection === 'studentProjects' && (
+                <div className="bg-white border border-slate-200 rounded-xl p-5 sm:p-6 space-y-6">
+                  <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-4 border-b border-slate-200 gap-4">
+                    <div>
+                      <h3 className="text-lg font-semibold text-slate-900">
+                        Projects Designed By Our Students
+                      </h3>
+                      <p className="text-xs text-slate-500 mt-0.5">
+                        Upload CAD/BIM/3D project images shown in the 2&times;2 gallery on mobile and laptop.
+                      </p>
+                    </div>
+
+                    <div className="flex flex-wrap items-center gap-2">
+                      <button
+                        type="button"
+                        onClick={() => handleToggleSectionVisibility('studentProjects')}
+                        disabled={cmsSaving}
+                        className={`px-3.5 py-2 rounded-lg text-xs font-medium transition-colors cursor-pointer border ${
+                          siteContent.studentProjects?.hidden
+                            ? 'bg-emerald-600 hover:bg-emerald-700 text-white border-emerald-600'
+                            : 'bg-white hover:bg-slate-50 text-slate-700 border-slate-200'
+                        }`}
+                      >
+                        {siteContent.studentProjects?.hidden ? 'Show on Website' : 'Hide from Website'}
+                      </button>
+
+                      <button
+                        type="button"
+                        onClick={() => handleResetCmsSection('studentProjects')}
+                        disabled={cmsSaving}
+                        className="px-3.5 py-2 rounded-lg text-xs font-medium bg-white text-rose-600 border border-rose-200 hover:bg-rose-50 transition-colors cursor-pointer"
+                      >
+                        Reset to Default
+                      </button>
+
+                      <button
+                        type="button"
+                        onClick={() => handleSaveCmsSection('studentProjects')}
+                        disabled={cmsSaving}
+                        className="px-5 py-2 rounded-lg text-xs font-semibold bg-[#EE2C3C] text-white hover:bg-[#D71E2E] transition-colors cursor-pointer"
+                      >
+                        {cmsSaving ? 'Publishing...' : 'Save & Publish'}
+                      </button>
+                    </div>
+                  </div>
+
+                  <div>
+                    <label className="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1.5">
+                      Section Heading
+                    </label>
+                    <input
+                      type="text"
+                      value={siteContent.studentProjects?.heading || ''}
+                      onChange={(e) =>
+                        setSiteContent({
+                          ...siteContent,
+                          studentProjects: {
+                            ...(siteContent.studentProjects || { hidden: false, projects: [] }),
+                            heading: e.target.value,
+                          },
+                        })
+                      }
+                      className="w-full px-3.5 py-2 rounded-lg border border-slate-200 text-sm text-slate-900"
+                    />
+                  </div>
+
+                  <div className="space-y-4">
+                    <div className="flex flex-wrap items-center justify-between gap-3">
+                      <span className="text-xs font-semibold text-slate-700 uppercase tracking-wider">
+                        Project Images ({siteContent.studentProjects?.projects?.length || 0})
+                      </span>
+                      <div>
+                        <input
+                          type="file"
+                          accept="image/*"
+                          id="cms-add-student-project"
+                          className="hidden"
+                          onChange={(e) =>
+                            handleCmsFileUpload(e, (url) => {
+                              const current = siteContent.studentProjects?.projects || [];
+                              setSiteContent((prev) => ({
+                                ...prev,
+                                studentProjects: {
+                                  ...(prev.studentProjects || { hidden: false, heading: 'Projects Designed By Our Students' }),
+                                  projects: [
+                                    ...current,
+                                    { id: `proj-${Date.now()}`, title: '', imageUrl: url },
+                                  ],
+                                },
+                              }));
+                            })
+                          }
+                        />
+                        <label
+                          htmlFor="cms-add-student-project"
+                          className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[#EE2C3C] hover:bg-[#d62433] text-white text-xs font-semibold cursor-pointer transition-colors"
+                        >
+                          <span>{isUploadingImage ? 'Uploading...' : '+ Upload Project Image'}</span>
+                        </label>
+                      </div>
+                    </div>
+
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                      {(siteContent.studentProjects?.projects || []).map((proj, pIdx) => (
+                        <div key={proj.id || pIdx} className="border border-slate-200 rounded-xl overflow-hidden bg-white flex flex-col">
+                          <div className="relative aspect-[16/10] bg-slate-100">
+                            <img src={proj.imageUrl} alt={proj.title || 'Project'} className="w-full h-full object-cover" />
+                          </div>
+                          <div className="p-3 space-y-2">
+                            <input
+                              type="text"
+                              value={proj.title}
+                              onChange={(e) => {
+                                const updated = [...(siteContent.studentProjects?.projects || [])];
+                                updated[pIdx] = { ...updated[pIdx], title: e.target.value };
+                                setSiteContent({
+                                  ...siteContent,
+                                  studentProjects: { ...siteContent.studentProjects, projects: updated },
+                                });
+                              }}
+                              placeholder="Optional project title..."
+                              className="w-full px-3 py-1.5 rounded-lg border border-slate-200 text-xs text-slate-900"
+                            />
+                            <div className="flex items-center justify-between gap-2">
+                              <input
+                                type="file"
+                                accept="image/*"
+                                id={`cms-replace-proj-${pIdx}`}
+                                className="hidden"
+                                onChange={(e) =>
+                                  handleCmsFileUpload(e, (url) => {
+                                    const updated = [...(siteContent.studentProjects?.projects || [])];
+                                    updated[pIdx] = { ...updated[pIdx], imageUrl: url };
+                                    setSiteContent((prev) => ({
+                                      ...prev,
+                                      studentProjects: { ...prev.studentProjects, projects: updated },
+                                    }));
+                                  })
+                                }
+                              />
+                              <label
+                                htmlFor={`cms-replace-proj-${pIdx}`}
+                                className="text-xs font-medium text-slate-700 hover:text-[#EE2C3C] cursor-pointer"
+                              >
+                                Replace Image
+                              </label>
+                              <button
+                                type="button"
+                                onClick={() => {
+                                  const updated = (siteContent.studentProjects?.projects || []).filter((_, i) => i !== pIdx);
+                                  setSiteContent({
+                                    ...siteContent,
+                                    studentProjects: { ...siteContent.studentProjects, projects: updated },
+                                  });
+                                }}
+                                className="text-xs font-medium text-rose-600 hover:underline cursor-pointer"
+                              >
+                                Remove
+                              </button>
+                            </div>
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+              )}
+
+              {/* SECTION 6: OUR PLACED STUDENTS */}
+              {cmsActiveSection === 'placedStudents' && (
+                <div className="bg-white border border-slate-200 rounded-xl p-5 sm:p-6 space-y-6">
+                  <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-4 border-b border-slate-200 gap-4">
+                    <div>
+                      <h3 className="text-lg font-semibold text-slate-900">
+                        Our Placed Students
+                      </h3>
+                      <p className="text-xs text-slate-500 mt-0.5">
+                        Upload placed student congratulation posters shown in the carousel on mobile and laptop.
+                      </p>
+                    </div>
+
+                    <div className="flex flex-wrap items-center gap-2">
+                      <button
+                        type="button"
+                        onClick={() => handleToggleSectionVisibility('placedStudents')}
+                        disabled={cmsSaving}
+                        className={`px-3.5 py-2 rounded-lg text-xs font-medium transition-colors cursor-pointer border ${
+                          siteContent.placedStudents?.hidden
+                            ? 'bg-emerald-600 hover:bg-emerald-700 text-white border-emerald-600'
+                            : 'bg-white hover:bg-slate-50 text-slate-700 border-slate-200'
+                        }`}
+                      >
+                        {siteContent.placedStudents?.hidden ? 'Show on Website' : 'Hide from Website'}
+                      </button>
+
+                      <button
+                        type="button"
+                        onClick={() => handleResetCmsSection('placedStudents')}
+                        disabled={cmsSaving}
+                        className="px-3.5 py-2 rounded-lg text-xs font-medium bg-white text-rose-600 border border-rose-200 hover:bg-rose-50 transition-colors cursor-pointer"
+                      >
+                        Reset to Default
+                      </button>
+
+                      <button
+                        type="button"
+                        onClick={() => handleSaveCmsSection('placedStudents')}
+                        disabled={cmsSaving}
+                        className="px-5 py-2 rounded-lg text-xs font-semibold bg-[#EE2C3C] text-white hover:bg-[#D71E2E] transition-colors cursor-pointer"
+                      >
+                        {cmsSaving ? 'Publishing...' : 'Save & Publish'}
+                      </button>
+                    </div>
+                  </div>
+
+                  <div>
+                    <label className="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1.5">
+                      Section Heading
+                    </label>
+                    <input
+                      type="text"
+                      value={siteContent.placedStudents?.heading || ''}
+                      onChange={(e) =>
+                        setSiteContent({
+                          ...siteContent,
+                          placedStudents: {
+                            ...(siteContent.placedStudents || { hidden: false, students: [] }),
+                            heading: e.target.value,
+                          },
+                        })
+                      }
+                      className="w-full px-3.5 py-2 rounded-lg border border-slate-200 text-sm text-slate-900"
+                    />
+                  </div>
+
+                  <div className="space-y-4">
+                    <div className="flex flex-wrap items-center justify-between gap-3">
+                      <span className="text-xs font-semibold text-slate-700 uppercase tracking-wider">
+                        Placed Student Posters ({siteContent.placedStudents?.students?.length || 0})
+                      </span>
+                      <div>
+                        <input
+                          type="file"
+                          accept="image/*"
+                          id="cms-add-placed-student"
+                          className="hidden"
+                          onChange={(e) =>
+                            handleCmsFileUpload(e, (url) => {
+                              const current = siteContent.placedStudents?.students || [];
+                              setSiteContent((prev) => ({
+                                ...prev,
+                                placedStudents: {
+                                  ...(prev.placedStudents || { hidden: false, heading: 'Our Placed Students' }),
+                                  students: [
+                                    ...current,
+                                    { id: `stu-${Date.now()}`, name: '', company: '', imageUrl: url },
+                                  ],
+                                },
+                              }));
+                            })
+                          }
+                        />
+                        <label
+                          htmlFor="cms-add-placed-student"
+                          className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[#EE2C3C] hover:bg-[#d62433] text-white text-xs font-semibold cursor-pointer transition-colors"
+                        >
+                          <span>{isUploadingImage ? 'Uploading...' : '+ Upload Student Poster'}</span>
+                        </label>
+                      </div>
+                    </div>
+
+                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                      {(siteContent.placedStudents?.students || []).map((stu, sIdx) => (
+                        <div key={stu.id || sIdx} className="border border-slate-200 rounded-xl overflow-hidden bg-white flex flex-col">
+                          <div className="relative aspect-[4/5] bg-slate-100">
+                            {stu.imageUrl ? (
+                              <img src={stu.imageUrl} alt={stu.name || 'Placed Student'} className="w-full h-full object-cover" />
+                            ) : (
+                              <div className="w-full h-full flex items-center justify-center text-xs text-slate-400">No Image</div>
+                            )}
+                          </div>
+                          <div className="p-3 space-y-2">
+                            <input
+                              type="text"
+                              value={stu.name}
+                              onChange={(e) => {
+                                const updated = [...(siteContent.placedStudents?.students || [])];
+                                updated[sIdx] = { ...updated[sIdx], name: e.target.value };
+                                setSiteContent({
+                                  ...siteContent,
+                                  placedStudents: { ...siteContent.placedStudents, students: updated },
+                                });
+                              }}
+                              placeholder="Student Name (optional)"
+                              className="w-full px-3 py-1.5 rounded-lg border border-slate-200 text-xs text-slate-900"
+                            />
+                            <input
+                              type="text"
+                              value={stu.company}
+                              onChange={(e) => {
+                                const updated = [...(siteContent.placedStudents?.students || [])];
+                                updated[sIdx] = { ...updated[sIdx], company: e.target.value };
+                                setSiteContent({
+                                  ...siteContent,
+                                  placedStudents: { ...siteContent.placedStudents, students: updated },
+                                });
+                              }}
+                              placeholder="Company Name (optional)"
+                              className="w-full px-3 py-1.5 rounded-lg border border-slate-200 text-xs text-slate-900"
+                            />
+                            <div className="flex items-center justify-between gap-2 pt-0.5">
+                              <input
+                                type="file"
+                                accept="image/*"
+                                id={`cms-replace-stu-${sIdx}`}
+                                className="hidden"
+                                onChange={(e) =>
+                                  handleCmsFileUpload(e, (url) => {
+                                    const updated = [...(siteContent.placedStudents?.students || [])];
+                                    updated[sIdx] = { ...updated[sIdx], imageUrl: url };
+                                    setSiteContent((prev) => ({
+                                      ...prev,
+                                      placedStudents: { ...prev.placedStudents, students: updated },
+                                    }));
+                                  })
+                                }
+                              />
+                              <label
+                                htmlFor={`cms-replace-stu-${sIdx}`}
+                                className="text-xs font-medium text-slate-700 hover:text-[#EE2C3C] cursor-pointer"
+                              >
+                                Replace Image
+                              </label>
+                              <button
+                                type="button"
+                                onClick={() => {
+                                  const updated = (siteContent.placedStudents?.students || []).filter((_, i) => i !== sIdx);
+                                  setSiteContent({
+                                    ...siteContent,
+                                    placedStudents: { ...siteContent.placedStudents, students: updated },
+                                  });
+                                }}
+                                className="text-xs font-medium text-rose-600 hover:underline cursor-pointer"
+                              >
+                                Remove
+                              </button>
+                            </div>
+                          </div>
                         </div>
                       ))}
                     </div>

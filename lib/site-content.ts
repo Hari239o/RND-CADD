@@ -66,12 +66,39 @@ export interface FooterSectionContent {
   accreditations: string[];
 }
 
+export interface StudentProjectItem {
+  id: string;
+  title: string;
+  imageUrl: string;
+}
+
+export interface StudentProjectsContent {
+  hidden: boolean;
+  heading: string;
+  projects: StudentProjectItem[];
+}
+
+export interface PlacedStudentItem {
+  id: string;
+  name: string;
+  company: string;
+  imageUrl: string;
+}
+
+export interface PlacedStudentsContent {
+  hidden: boolean;
+  heading: string;
+  students: PlacedStudentItem[];
+}
+
 export interface SiteContent {
   hero: HeroSectionContent;
   programs: ProgramsSectionContent;
   catalog: CatalogSectionContent;
   partners: PartnersSectionContent;
   enrollment: EnrollmentSectionContent;
+  studentProjects: StudentProjectsContent;
+  placedStudents: PlacedStudentsContent;
   footer: FooterSectionContent;
   updatedAt?: string;
 }
@@ -171,6 +198,37 @@ export const DEFAULT_SITE_CONTENT: SiteContent = {
     helplinePhone: '+91 99081 23456',
     labHours: '7:00 AM – 9:30 PM (7 Days)',
     guaranteeBadge: 'Zero Reservation Fee',
+  },
+  studentProjects: {
+    hidden: false,
+    heading: 'Projects Designed By Our Students',
+    projects: [
+      {
+        id: 'proj-1',
+        title: 'Modern Interior Space Modeling',
+        imageUrl: 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1000&q=80',
+      },
+      {
+        id: 'proj-2',
+        title: 'Architectural Elevation & Render',
+        imageUrl: 'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1000&q=80',
+      },
+      {
+        id: 'proj-3',
+        title: '3D Mechanical Component Design',
+        imageUrl: 'https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=1000&q=80',
+      },
+      {
+        id: 'proj-4',
+        title: 'Structural CAD Blueprint Detailing',
+        imageUrl: 'https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=1000&q=80',
+      },
+    ],
+  },
+  placedStudents: {
+    hidden: false,
+    heading: 'Our Placed Students',
+    students: [],
   },
   footer: {
     hidden: false,

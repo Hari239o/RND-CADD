@@ -8,7 +8,7 @@ import { UpgradProgramsShowcase } from '@/components/UpgradProgramsShowcase';
 import { SoftwarePartnersMarquee } from '@/components/SoftwarePartnersMarquee';
 import { DisciplineCourseHub } from '@/components/DisciplineCourseHub';
 import { PartnerTicker } from '@/components/PartnerTicker';
-import { EnrollmentSection } from '@/components/EnrollmentSection';
+import { StudentShowcaseSection } from '@/components/StudentShowcaseSection';
 import { CourseModal } from '@/components/CourseModal';
 import { EnquiryModal, FloatingEnquiryButton } from '@/components/EnquiryModal';
 import { ScrollToTopProgress } from '@/components/ScrollToTopProgress';
@@ -218,11 +218,10 @@ export default function HomePage() {
         {/* Top Hiring EPC Partners Infinite Marquee */}
         <PartnerTicker content={siteContent.partners} />
 
-        {/* Stage 6: Admissions & Workstation Reservation (Students Enroll in Course) */}
-        <EnrollmentSection
-          content={siteContent.enrollment}
-          preselectedCourse={enrollCourseTitle}
-          onEnrollSuccess={handleEnrollSuccess}
+        {/* Stage 6: Projects Designed By Our Students & Our Placed Students */}
+        <StudentShowcaseSection
+          studentProjects={siteContent.studentProjects}
+          placedStudents={siteContent.placedStudents}
         />
       </main>
 
