@@ -361,14 +361,36 @@ export const CourseModal: React.FC<CourseModalProps> = ({ course, onClose, onEnr
                     alt={course.title}
                     className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                   />
+
+                  {/* Top-Left RND CADD Logo */}
+                  <div className="absolute top-3 left-3 h-7 px-2 rounded-lg bg-white/95 shadow-sm border border-slate-100 flex items-center justify-center z-10">
+                    <img
+                      src="/logo_mark.png"
+                      onError={(e) => {
+                        (e.currentTarget as HTMLImageElement).src = '/logo.png';
+                      }}
+                      alt="RND CADD"
+                      className="h-5 w-auto object-contain"
+                    />
+                  </div>
+
+                  {/* Bottom-Right Duration Pill */}
+                  <div className="absolute bottom-3 right-3 z-10">
+                    <span className="inline-flex items-center gap-1 h-7 px-2.5 rounded-full bg-white/95 shadow-sm border border-slate-100 text-[10.5px] font-semibold text-slate-800 whitespace-nowrap">
+                      <svg className="w-3 h-3 text-[#EE2C3C] shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                        <path strokeLinecap="round" strokeLinejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                      </svg>
+                      <span>{course.duration || '8-10 Weeks'}</span>
+                    </span>
+                  </div>
                 </div>
               </div>
 
               {/* Course Info BELOW Image on Mobile (order-2), Left Side on Desktop (lg:order-1) */}
               <div className="order-2 lg:order-1 lg:col-span-7 space-y-4">
-                {/* Main Program Title */}
-                <h1 className="text-2xl sm:text-3xl lg:text-[40px] font-extrabold text-slate-900 tracking-tight leading-snug">
-                  {course.title} Course in Hyderabad
+                {/* Main Program Title (Red Course Name Only) */}
+                <h1 className="text-2xl sm:text-3xl lg:text-[40px] font-extrabold text-[#EE2C3C] tracking-tight leading-snug">
+                  {course.title}
                 </h1>
 
                 {/* Hero Tagline */}
@@ -377,13 +399,6 @@ export const CourseModal: React.FC<CourseModalProps> = ({ course, onClose, onEnr
                     {course.tagline}
                   </p>
                 )}
-
-                {/* Key Facts Row */}
-                <div className="flex flex-wrap items-center gap-x-6 gap-y-2 pt-2 text-xs sm:text-sm text-slate-600">
-                  <div>
-                    Duration: <span className="text-slate-900 font-semibold">{course.duration || '8-10 Weeks'}</span>
-                  </div>
-                </div>
 
                 {/* Price & Inline Actions (No Card Wrapper) */}
                 <div className="pt-4 border-t border-slate-200/80 flex flex-col sm:flex-row sm:items-center gap-4">
@@ -413,14 +428,6 @@ export const CourseModal: React.FC<CourseModalProps> = ({ course, onClose, onEnr
                       className="px-5 py-3 bg-white hover:bg-slate-50 border border-slate-200 text-slate-800 text-xs sm:text-sm font-semibold rounded-xl transition-colors cursor-pointer"
                     >
                       Reserve Seat
-                    </button>
-
-                    <button
-                      type="button"
-                      onClick={() => setIsEnquiryModalOpen(true)}
-                      className="px-4 py-2.5 text-slate-600 hover:text-[#EE2C3C] text-xs font-semibold transition-colors cursor-pointer text-center"
-                    >
-                      Free Demo Class &rarr;
                     </button>
                   </div>
                 </div>
