@@ -2557,54 +2557,44 @@ export default function StudentPortalPage() {
     },
   ];
 
-  // MNC Dashboard Menu Helpers for Student Portal
+  // Clean minimal inline menu count indicators (no boxed pills)
   const getStudentNavBadge = (id: string, isActive: boolean) => {
-    const badgeClass = (colorClass: string) =>
-      `text-xs font-mono font-bold px-2.5 py-0.5 rounded-full ${
-        isActive ? 'bg-slate-900 text-white shadow-2xs' : colorClass
-      }`;
+    const cls = `text-xs font-medium ${isActive ? 'text-[#EE2C3C]' : 'text-slate-400'}`;
 
     switch (id) {
       case 'Home':
-        return <span className={badgeClass('bg-slate-100 text-slate-800')}>{studentUser.assignedCourses?.length || 0}</span>;
+        return <span className={cls}>{studentUser.assignedCourses?.length || 0}</span>;
       case 'Profile':
-        return <span className={badgeClass('bg-emerald-50 text-emerald-700')}>Active</span>;
+        return null;
       case 'Jobs':
-        return <span className={badgeClass('bg-slate-100 text-slate-800')}>{studentJobs.filter((j) => j.status === 'Active').length}</span>;
+        return <span className={cls}>{studentJobs.filter((j) => j.status === 'Active').length}</span>;
       case 'Certificates':
-        return <span className={badgeClass('bg-slate-100 text-slate-800')}>{studentCertificates.length}</span>;
+        return <span className={cls}>{studentCertificates.length}</span>;
       case 'Assignments':
-        return <span className={badgeClass('bg-slate-100 text-slate-800')}>{studentAssignments.length}</span>;
+        return <span className={cls}>{studentAssignments.length}</span>;
       case 'E-Books':
-        return <span className={badgeClass('bg-slate-100 text-slate-800')}>{studentEbooks.length}</span>;
+        return <span className={cls}>{studentEbooks.length}</span>;
       case 'Live':
-        return (
-          <span className={`text-xs font-bold px-2.5 py-0.5 rounded-full flex items-center gap-1 ${
-            liveClass?.status === 'Live Now' && liveClass?.isLive
-              ? 'bg-emerald-500 text-white animate-pulse'
-              : isActive
-              ? 'bg-slate-900 text-white shadow-2xs'
-              : 'bg-slate-100 text-slate-700'
-          }`}>
-            {liveClass?.status === 'Live Now' && liveClass?.isLive && <span className="w-1.5 h-1.5 rounded-full bg-white animate-ping" />}
-            {liveClass?.status === 'Live Now' && liveClass?.isLive ? 'LIVE' : 'Online'}
-          </span>
-        );
+        if (liveClass?.status === 'Live Now' && liveClass?.isLive) {
+          return (
+            <span className="text-[11px] font-bold text-emerald-600 flex items-center gap-1">
+              <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-ping" />
+              LIVE
+            </span>
+          );
+        }
+        return null;
       case 'Chat': {
         const openTickets = studentTickets.filter((t) => t.status !== 'Resolved').length;
-        return <span className={badgeClass('bg-slate-100 text-slate-800')}>{openTickets}</span>;
+        return openTickets > 0 ? <span className={cls}>{openTickets}</span> : null;
       }
-      case 'Refer & Earn':
-        return <span className={badgeClass('bg-slate-100 text-slate-800')}>Offers</span>;
-      case 'Rate':
-        return <span className={badgeClass('bg-slate-100 text-slate-800')}>★</span>;
       default:
         return null;
     }
   };
 
   const getStudentIconBg = (id: string, isActive: boolean) => {
-    return 'w-6 h-6 flex items-center justify-center shrink-0 text-slate-900';
+    return `w-5 h-5 flex items-center justify-center shrink-0 ${isActive ? 'text-[#EE2C3C]' : 'text-slate-500'}`;
   };
 
   // Grouped Navigation Sections for Student Portal
@@ -2679,24 +2669,24 @@ export default function StudentPortalPage() {
         <div className="flex items-center gap-2">
           <Link
             href="/"
-            className="px-3 py-1.5 text-[11px] font-bold text-slate-700 bg-slate-100 hover:bg-slate-200 rounded-xl transition-colors shadow-2xs"
+            className="px-3 py-1.5 text-xs font-medium text-slate-700 bg-white border border-slate-200 hover:bg-slate-50 rounded-lg transition-colors"
           >
             Home
           </Link>
           <button
             type="button"
             onClick={() => setIsMobileNavOpen(!isMobileNavOpen)}
-            className="w-10 h-10 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 flex items-center justify-center cursor-pointer shadow-2xs active:scale-95 transition-all"
+            className="w-9 h-9 rounded-lg bg-white border border-slate-200 hover:bg-slate-50 text-slate-700 flex items-center justify-center cursor-pointer active:scale-95 transition-all"
             aria-label={isMobileNavOpen ? 'Close Navigation Menu' : 'Open Navigation Menu'}
             aria-expanded={isMobileNavOpen}
           >
-            <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.2}>
+            <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
               {isMobileNavOpen ? (
                 <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
               ) : (
                 <>
-                  <rect x="3" y="3" width="18" height="18" rx="3" stroke="currentColor" strokeWidth={2.2} />
-                  <path strokeLinecap="round" strokeLinejoin="round" d="M15 3v18" stroke="currentColor" strokeWidth={2.2} />
+                  <rect x="3" y="3" width="18" height="18" rx="3" stroke="currentColor" strokeWidth={2} />
+                  <path strokeLinecap="round" strokeLinejoin="round" d="M15 3v18" stroke="currentColor" strokeWidth={2} />
                 </>
               )}
             </svg>
@@ -2704,35 +2694,34 @@ export default function StudentPortalPage() {
         </div>
       </div>
 
-      {/* MOBILE DRAWER (< md) - MNC Executive Student Drawer with Border Radius */}
+      {/* MOBILE DRAWER (< md) - Simple Clean Student Drawer */}
       {isMobileNavOpen && (
         <div className="fixed inset-0 z-50 md:hidden flex animate-fadeIn">
           <div
-            className="fixed inset-0 bg-black/50 backdrop-blur-xs transition-opacity"
+            className="fixed inset-0 bg-black/40 transition-opacity"
             onClick={() => setIsMobileNavOpen(false)}
           />
-          <div className="relative w-full max-w-[320px] sm:max-w-xs bg-white h-full z-10 flex flex-col justify-between p-4 pt-3.5 overflow-y-auto no-scrollbar scrollbar-none [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden safe-pb shadow-2xl rounded-r-3xl border-r border-slate-200/90 animate-in slide-in-from-left duration-300">
-            {/* Minimal Close Button in Top-Right */}
+          <div className="relative w-full max-w-[300px] sm:max-w-xs bg-white h-full z-10 flex flex-col justify-between p-4 overflow-y-auto no-scrollbar scrollbar-none [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden safe-pb shadow-xl border-r border-slate-200 animate-in slide-in-from-left duration-300">
             <button
               onClick={() => setIsMobileNavOpen(false)}
-              className="absolute top-3 right-3 z-20 w-7 h-7 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center font-bold text-sm active:scale-95 transition-all cursor-pointer shadow-2xs"
+              className="absolute top-3.5 right-3.5 z-20 w-7 h-7 rounded-full text-slate-500 hover:text-slate-800 hover:bg-slate-100 flex items-center justify-center font-medium text-lg cursor-pointer"
               aria-label="Close Menu"
             >
               &times;
             </button>
 
             <div>
-              {/* Student Info - MNC Executive Profile Card (Pushed right to top) */}
+              {/* Student Profile Header (Clean border-bottom, no inner box) */}
               <div
                 onClick={() => {
                   setActiveTab('Profile');
                   setIsMobileNavOpen(false);
                 }}
-                className="p-3 pr-8 mb-3 rounded-2xl bg-white border border-slate-200/90 shadow-2xs flex items-center gap-3.5 cursor-pointer hover:border-slate-300 transition-all active:scale-[0.99]"
+                className="pb-4 mb-4 pr-7 border-b border-slate-200 flex items-center gap-3 cursor-pointer"
               >
                 <div
-                  className="w-14 h-14 min-w-[56px] min-h-[56px] max-w-[56px] max-h-[56px] rounded-2xl overflow-hidden border-2 border-slate-200 shrink-0 shadow-2xs relative aspect-square"
-                  style={{ width: '56px', height: '56px', minWidth: '56px', minHeight: '56px', maxWidth: '56px', maxHeight: '56px' }}
+                  className="w-12 h-12 min-w-[48px] min-h-[48px] max-w-[48px] max-h-[48px] rounded-xl overflow-hidden border border-slate-200 shrink-0 relative aspect-square"
+                  style={{ width: '48px', height: '48px', minWidth: '48px', minHeight: '48px', maxWidth: '48px', maxHeight: '48px' }}
                 >
                   <img
                     src={getStudentAvatar(studentUser.photo, studentUser.name, studentUser.email, studentUser.id)}
@@ -2752,22 +2741,19 @@ export default function StudentPortalPage() {
                       }
                     }}
                   />
-                  <div className="absolute bottom-0 right-0 w-3.5 h-3.5 rounded-full bg-emerald-500 border-2 border-white" />
                 </div>
                 <div className="min-w-0 flex-1">
-                  <h4 className="text-sm sm:text-base font-extrabold text-slate-900 truncate tracking-tight">{studentUser.name}</h4>
-                  <p className="text-xs text-slate-500 font-mono mt-0.5 truncate font-semibold">ID: {studentUser.id}</p>
-                  <p className="text-xs text-slate-600 truncate mt-0.5 font-medium">{studentUser.stream || 'Certified CAD Trainee'}</p>
+                  <h4 className="text-sm font-bold text-slate-900 truncate">{studentUser.name}</h4>
+                  <p className="text-xs text-slate-500 mt-0.5 truncate">ID: {studentUser.id}</p>
                 </div>
               </div>
 
-              {/* Categorized MNC Navigation Items */}
+              {/* Clean Minimal Navigation Items */}
               <div className="space-y-4">
                 {studentNavSections.map((sec, sIdx) => (
-                  <div key={sIdx} className="space-y-1">
-                    <div className="px-3 py-1 text-xs font-black uppercase tracking-wider text-slate-400 flex items-center justify-between">
-                      <span>{sec.category}</span>
-                      <span className="w-8 h-px bg-slate-200" />
+                  <div key={sIdx} className="space-y-0.5">
+                    <div className="px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-slate-400">
+                      {sec.category}
                     </div>
                     {sec.items.map((item) => {
                       const isActive = activeTab === item.id;
@@ -2778,17 +2764,17 @@ export default function StudentPortalPage() {
                             setActiveTab(item.id);
                             setIsMobileNavOpen(false);
                           }}
-                          className={`w-full flex items-center justify-between px-3.5 py-3 rounded-xl text-sm font-bold transition-all text-left cursor-pointer ${
+                          className={`w-full flex items-center justify-between px-3 py-2.5 rounded-lg text-sm transition-colors text-left cursor-pointer ${
                             isActive
-                              ? 'bg-white text-slate-950 font-extrabold shadow-xs border border-slate-200/90 ring-1 ring-slate-100'
-                              : 'text-slate-700 hover:bg-slate-50 hover:text-slate-950 active:bg-slate-100/70 font-semibold'
+                              ? 'bg-rose-50/70 text-[#EE2C3C] font-semibold'
+                              : 'text-slate-700 hover:bg-slate-50 hover:text-slate-900 font-medium'
                           }`}
                         >
                           <span className="flex items-center gap-3 min-w-0">
-                            <span className="w-6 h-6 flex items-center justify-center shrink-0 text-slate-900">
+                            <span className={`w-5 h-5 flex items-center justify-center shrink-0 ${isActive ? 'text-[#EE2C3C]' : 'text-slate-500'}`}>
                               {item.icon}
                             </span>
-                            <span className="truncate text-sm font-bold text-slate-900">{item.label}</span>
+                            <span className="truncate text-sm">{item.label}</span>
                           </span>
                           <div className="flex items-center gap-2 flex-shrink-0">
                             {getStudentNavBadge(item.id, isActive)}
@@ -2804,7 +2790,7 @@ export default function StudentPortalPage() {
             <div className="pt-4 border-t border-slate-200 mt-6">
               <button
                 onClick={handleLogout}
-                className="w-full py-2.5 px-4 rounded-xl text-xs font-bold text-white bg-[#EE2C3C] hover:bg-[#D71E2E] block text-center"
+                className="w-full py-2.5 px-4 rounded-lg text-xs font-semibold text-white bg-[#EE2C3C] hover:bg-[#D71E2E] block text-center cursor-pointer"
               >
                 Sign Out
               </button>
@@ -2813,16 +2799,16 @@ export default function StudentPortalPage() {
         </div>
       )}
 
-      {/* LEFT SIDEBAR - FIXED & IMMOBILE (MNC Grouped Design) */}
-      <aside className="hidden md:flex w-full md:w-80 md:fixed md:top-0 md:left-0 md:bottom-0 md:h-screen bg-[#FFFFFF] border-r border-slate-200 flex-col justify-between shadow-xs z-30 flex-shrink-0">
+      {/* LEFT SIDEBAR - FIXED & CLEAN */}
+      <aside className="hidden md:flex w-full md:w-72 md:fixed md:top-0 md:left-0 md:bottom-0 md:h-screen bg-white border-r border-slate-200 flex-col justify-between z-30 flex-shrink-0">
         <div className="flex flex-col flex-1 min-h-0 overflow-hidden">
           {/* Student Profile Identity */}
-          <div className="px-5 pt-7 pb-5 sm:pt-8 sm:pb-5 border-b border-slate-200 bg-white flex-shrink-0">
-            <div className="flex items-center space-x-3.5">
+          <div className="px-5 pt-6 pb-5 border-b border-slate-200 bg-white flex-shrink-0">
+            <div className="flex items-center space-x-3">
               <div
                 onClick={() => setActiveTab('Profile')}
-                className="w-14 h-14 min-w-[56px] min-h-[56px] max-w-[56px] max-h-[56px] rounded-2xl overflow-hidden bg-slate-100 border-2 border-slate-200 shadow-sm flex items-center justify-center flex-shrink-0 relative group cursor-pointer aspect-square"
-                style={{ width: '56px', height: '56px', minWidth: '56px', minHeight: '56px' }}
+                className="w-12 h-12 min-w-[48px] min-h-[48px] max-w-[48px] max-h-[48px] rounded-xl overflow-hidden bg-slate-100 border border-slate-200 flex items-center justify-center flex-shrink-0 relative group cursor-pointer aspect-square"
+                style={{ width: '48px', height: '48px', minWidth: '48px', minHeight: '48px' }}
                 title="Click to view & customize student profile"
               >
                 <img
@@ -2852,25 +2838,24 @@ export default function StudentPortalPage() {
               <div className="overflow-hidden min-w-0">
                 <h2
                   onClick={() => setActiveTab('Profile')}
-                  className="text-lg sm:text-xl font-extrabold text-[#131313] truncate tracking-tight cursor-pointer hover:text-[#EE2C3C] transition-colors"
+                  className="text-base font-bold text-slate-900 truncate cursor-pointer hover:text-[#EE2C3C] transition-colors"
                   title="Click to view/edit profile"
                 >
                   {studentUser.name}
                 </h2>
-                <span className="text-xs sm:text-sm font-mono font-bold text-slate-500 block truncate mt-0.5">
+                <span className="text-xs font-medium text-slate-500 block truncate mt-0.5">
                   ID: {studentUser.id}
                 </span>
               </div>
             </div>
           </div>
 
-          {/* Sidebar Navigation Items - MNC Corporate Grouped Design */}
-          <nav className="flex-1 px-3 py-3 space-y-4 overflow-y-auto no-scrollbar scrollbar-none [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden">
+          {/* Sidebar Navigation Items - Simple & Pleasant */}
+          <nav className="flex-1 px-3 py-4 space-y-5 overflow-y-auto no-scrollbar scrollbar-none [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden">
             {studentNavSections.map((sec, sIdx) => (
-              <div key={sIdx} className="space-y-1">
-                <div className="px-3 py-1 text-xs font-black uppercase tracking-wider text-slate-400 flex items-center justify-between">
-                  <span>{sec.category}</span>
-                  <span className="w-10 h-px bg-slate-200" />
+              <div key={sIdx} className="space-y-0.5">
+                <div className="px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-slate-400">
+                  {sec.category}
                 </div>
                 {sec.items.map((item) => {
                   const isActive = activeTab === item.id;
@@ -2878,17 +2863,17 @@ export default function StudentPortalPage() {
                     <button
                       key={item.id}
                       onClick={() => setActiveTab(item.id)}
-                      className={`w-full flex items-center justify-between px-3.5 py-3 rounded-xl text-sm font-bold transition-all text-left cursor-pointer ${
+                      className={`w-full flex items-center justify-between px-3 py-2.5 rounded-lg text-sm transition-colors text-left cursor-pointer ${
                         isActive
-                          ? 'bg-white text-slate-950 font-extrabold shadow-xs border border-slate-200/90 ring-1 ring-slate-100'
-                          : 'text-slate-700 hover:bg-slate-50 hover:text-slate-950 active:bg-slate-100/70 font-semibold'
+                          ? 'bg-rose-50/70 text-[#EE2C3C] font-semibold'
+                          : 'text-slate-700 hover:bg-slate-50 hover:text-slate-900 font-medium'
                       }`}
                     >
                       <span className="flex items-center space-x-3 min-w-0">
-                        <span className="w-6 h-6 flex items-center justify-center shrink-0 text-slate-900">
+                        <span className={`w-5 h-5 flex items-center justify-center shrink-0 ${isActive ? 'text-[#EE2C3C]' : 'text-slate-500'}`}>
                           {item.icon}
                         </span>
-                        <span className="truncate text-sm font-bold text-slate-900">{item.label}</span>
+                        <span className="truncate text-sm">{item.label}</span>
                       </span>
                       <div className="flex items-center gap-2 flex-shrink-0">
                         {getStudentNavBadge(item.id, isActive)}
@@ -2901,11 +2886,11 @@ export default function StudentPortalPage() {
           </nav>
         </div>
 
-        {/* Bottom Section - Sign Out Only */}
+        {/* Bottom Section - Clean Sign Out */}
         <div className="p-3.5 border-t border-slate-200 bg-white flex-shrink-0">
           <button
             onClick={handleLogout}
-            className="w-full py-2.5 px-4 rounded-xl text-sm font-bold text-white bg-[#EE2C3C] hover:bg-[#D71E2E] transition-all text-center cursor-pointer shadow-xs tracking-wide"
+            className="w-full py-2.5 px-4 rounded-lg text-xs font-semibold text-slate-700 hover:text-[#EE2C3C] border border-slate-200 hover:border-rose-200 hover:bg-rose-50/50 transition-colors text-center cursor-pointer"
           >
             Sign Out
           </button>
@@ -2913,10 +2898,10 @@ export default function StudentPortalPage() {
       </aside>
 
       {/* RIGHT MAIN CONTENT AREA - SCROLLS INDEPENDENTLY */}
-      <main className="flex-1 md:ml-80 flex flex-col min-h-0 md:h-screen overflow-y-auto bg-[#F9FAFB]">
+      <main className="flex-1 md:ml-72 flex flex-col min-h-0 md:h-screen overflow-y-auto bg-[#F9FAFB]">
         
 
-        {/* REAL-TIME JOB NOTIFICATION ALERT BANNER (MNC-Style Executive Layout) */}
+        {/* REAL-TIME JOB NOTIFICATION BANNER (Clean Minimal Card, Zero Heavy Pill Boxes) */}
         {(() => {
           const unread = jobNotifications.filter((n) => !dismissedNotificationIds.includes(n.id));
           if (unread.length === 0) return null;
@@ -2932,115 +2917,78 @@ export default function StudentPortalPage() {
           const jobStream = matchedJob?.stream || latest.discipline || 'All Streams';
 
           return (
-            <div className="mx-3.5 sm:mx-8 mt-3.5 sm:mt-6 p-4 sm:p-5 rounded-2xl bg-white border border-slate-200/90 hover:border-slate-300 shadow-xs transition-all relative overflow-hidden">
-              {/* Top Accent Stripe */}
-              <div className="absolute top-0 inset-x-0 h-0.5 bg-[#EE2C3C]" />
-
+            <div className="mx-3.5 sm:mx-8 mt-4 sm:mt-6 p-4 sm:p-5 rounded-xl bg-white border border-slate-200 transition-all">
               <div className="flex items-start justify-between gap-3">
-                {/* Brand / Company Logo & Notification Content */}
-                <div className="flex items-start gap-3 min-w-0 flex-1">
-                  {/* MNC Company Logo / Initials Tile */}
-                  <div className="relative shrink-0 mt-0.5">
-                    <div className="w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-[#131313] text-white flex items-center justify-center font-black text-sm sm:text-base shadow-xs border border-slate-200/80 overflow-hidden">
-                      {companyLogo ? (
-                        <img
-                          src={companyLogo}
-                          alt={companyName}
-                          className="w-full h-full object-contain p-1 rounded-xl"
-                          onError={(e) => {
-                            (e.target as HTMLElement).style.display = 'none';
-                          }}
-                        />
-                      ) : (
-                        <span>{companyName.substring(0, 2).toUpperCase()}</span>
-                      )}
-                    </div>
-                    {/* Verified Placement Badge */}
-                    <span
-                      className="absolute -bottom-1 -right-1 w-4 h-4 rounded-full bg-emerald-500 border-2 border-white flex items-center justify-center shadow-2xs"
-                      title="Verified Partner Placement"
-                    >
-                      <svg className="w-2.5 h-2.5 text-white" fill="none" stroke="currentColor" strokeWidth={3} viewBox="0 0 24 24">
-                        <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
-                      </svg>
-                    </span>
+                <div className="flex items-start gap-3.5 min-w-0 flex-1">
+                  <div className="w-11 h-11 rounded-lg bg-white text-slate-800 flex items-center justify-center font-bold text-sm border border-slate-200 overflow-hidden shrink-0">
+                    {companyLogo ? (
+                      <img
+                        src={companyLogo}
+                        alt={companyName}
+                        className="w-full h-full object-contain p-1"
+                        onError={(e) => {
+                          (e.target as HTMLElement).style.display = 'none';
+                        }}
+                      />
+                    ) : (
+                      <span>{companyName.substring(0, 2).toUpperCase()}</span>
+                    )}
                   </div>
 
-                  {/* Text & Meta Information */}
                   <div className="min-w-0 flex-1">
-                    {/* Top Row: Category Pill & Relative Time */}
-                    <div className="flex items-center gap-1.5 flex-wrap">
-                      <span className="px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200/90 text-[10px] sm:text-[11px] font-extrabold uppercase tracking-wider flex items-center gap-1.5 shadow-2xs">
-                        <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
-                        <span>Verified Placement Drive</span>
+                    <div className="flex items-center gap-2 text-xs text-slate-500">
+                      <span className="inline-flex items-center gap-1.5 text-emerald-700 font-semibold">
+                        <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
+                        Placement Drive
                       </span>
-                      <span className="text-[11px] font-semibold text-slate-500 flex items-center gap-1">
-                        <span>&bull;</span>
-                        <span>{formatNotificationTime(latest.timestamp)}</span>
-                      </span>
+                      <span>&bull;</span>
+                      <span>{formatNotificationTime(latest.timestamp)}</span>
                     </div>
 
-                    {/* Company & Role Headline */}
-                    <h4 className="text-sm sm:text-base font-bold text-[#131313] mt-1 tracking-tight leading-snug">
-                      <span className="text-slate-900 font-extrabold">{companyName}</span>
-                      <span className="text-slate-500 font-normal"> is hiring for </span>
-                      <span className="text-[#EE2C3C] font-extrabold">{jobTitle}</span>
+                    <h4 className="text-sm sm:text-base font-bold text-slate-900 mt-1">
+                      {companyName} <span className="font-normal text-slate-500">is hiring for</span> <span className="text-[#EE2C3C]">{jobTitle}</span>
                     </h4>
 
-                    {/* High-Density Highlights Pill Grid on Mobile */}
-                    <div className="flex items-center gap-2 flex-wrap mt-2">
-                      {jobSalary && (
-                        <span className="px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-900 border border-emerald-200 text-xs font-mono font-bold flex items-center gap-1">
-                          <span>₹</span>
-                          <span>{jobSalary}</span>
-                        </span>
-                      )}
-                      <span className="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 text-xs font-semibold">
-                        {jobStream} Stream
-                      </span>
+                    <div className="flex items-center gap-3 flex-wrap mt-1.5 text-xs text-slate-600">
+                      {jobSalary && <span className="font-semibold text-slate-800">₹ {jobSalary}</span>}
+                      {jobSalary && <span className="text-slate-300">|</span>}
+                      <span>{jobStream}</span>
                       {jobLocation && (
-                        <span className="px-2 py-1 rounded-lg bg-slate-50 text-slate-600 border border-slate-200/80 text-[11px] sm:text-xs font-medium flex items-center gap-1">
-                          <svg className="w-3 h-3 text-slate-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
-                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
-                          </svg>
+                        <>
+                          <span className="text-slate-300">|</span>
                           <span>{jobLocation}</span>
-                        </span>
+                        </>
                       )}
                     </div>
                   </div>
                 </div>
 
-                {/* Quick Dismiss (✕) Button */}
                 <button
                   type="button"
                   onClick={() =>
                     setDismissedNotificationIds((prev) => [...prev, ...unread.map((u) => u.id)])
                   }
-                  className="w-7 h-7 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100 flex items-center justify-center text-xs font-bold transition-colors cursor-pointer shrink-0 -mt-0.5 -mr-0.5"
+                  className="w-7 h-7 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100 flex items-center justify-center text-xs font-bold transition-colors cursor-pointer shrink-0"
                   title="Dismiss notification"
                 >
                   ✕
                 </button>
               </div>
 
-              {/* Bottom Actions Row */}
-              <div className="flex items-center justify-between sm:justify-start gap-2.5 mt-3 pt-3 border-t border-slate-100">
+              <div className="flex items-center gap-3 mt-3.5 pt-3 border-t border-slate-100">
                 <button
                   type="button"
                   onClick={() => setActiveTab('Jobs')}
-                  className="w-full sm:w-auto px-5 py-2.5 rounded-xl bg-[#EE2C3C] hover:bg-[#D71E2E] text-white text-xs sm:text-sm font-bold shadow-xs active:scale-95 transition-all flex items-center justify-center gap-2 cursor-pointer"
+                  className="px-4 py-2 rounded-lg bg-[#EE2C3C] hover:bg-[#D71E2E] text-white text-xs font-semibold transition-colors cursor-pointer"
                 >
-                  <span>View Vacancies &amp; Apply</span>
-                  <span className="text-sm font-normal">&rarr;</span>
+                  View Vacancies &amp; Apply &rarr;
                 </button>
                 <button
                   type="button"
                   onClick={() =>
                     setDismissedNotificationIds((prev) => [...prev, ...unread.map((u) => u.id)])
                   }
-                  className="hidden sm:inline-flex px-3 py-2 rounded-xl text-xs font-semibold text-slate-500 hover:text-slate-700 hover:bg-slate-100 transition-colors cursor-pointer"
-                  title="Dismiss notification"
+                  className="px-3 py-2 rounded-lg text-xs font-medium text-slate-500 hover:text-slate-700 cursor-pointer"
                 >
                   Dismiss
                 </button>
@@ -3051,260 +2999,199 @@ export default function StudentPortalPage() {
 
         {/* REVOKED ACCESS NOTIFICATION BANNER */}
         {isAccessRevoked && (
-          <div className="mx-3.5 sm:mx-8 mt-4 sm:mt-6 p-3.5 sm:p-4 rounded-2xl bg-rose-50 border border-rose-200 text-rose-900 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div className="mx-3.5 sm:mx-8 mt-4 sm:mt-6 p-4 rounded-xl bg-white border border-rose-200 text-rose-900 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div className="flex items-center space-x-3">
-              <span className="w-3 h-3 rounded-full bg-rose-600 inline-block flex-shrink-0" />
+              <span className="w-2.5 h-2.5 rounded-full bg-rose-600 inline-block flex-shrink-0" />
               <div>
-                <span className="text-sm sm:text-base font-bold block">
+                <span className="text-sm font-bold block">
                   Workstation Access Revoked By Administrator
                 </span>
-                <span className="text-xs sm:text-sm font-medium text-rose-700">
-                  Your CAD lab workstation privileges and software license access are currently suspended. Please contact the Ameerpet center administration to reactivate your access.
+                <span className="text-xs text-rose-700">
+                  Your CAD lab workstation privileges are currently suspended. Please contact center administration.
                 </span>
               </div>
             </div>
-            <span className="self-start sm:self-center px-3 py-1 rounded-lg bg-rose-600 text-white text-xs font-bold">
-              Suspended
-            </span>
+            <span className="text-xs font-semibold text-rose-600 shrink-0">Suspended</span>
           </div>
         )}
 
         {/* Dynamic Body Content */}
-        <div className="px-3.5 pb-6 pt-5 sm:px-8 sm:pb-8 sm:pt-8 flex-1 space-y-5 sm:space-y-6">
+        <div className="px-3.5 pb-6 pt-5 sm:px-8 sm:pb-8 sm:pt-7 flex-1 space-y-6">
           {/* TAB 1: HOME */}
           {activeTab === 'Home' && (
             <div className="space-y-6">
-              {/* Quick Stat Metric Cards - MNC Compact 2x2 Responsive Grid */}
-              <div className="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-4">
-                {/* 1. Syllabus Progress */}
-                <div className="bg-white p-3 sm:p-4 rounded-xl sm:rounded-2xl border border-slate-200/90 shadow-2xs hover:shadow-md transition-all flex flex-col justify-between">
-                  <div>
-                    <div className="flex items-center justify-between mb-1 gap-1">
-                      <span className="text-[10px] sm:text-xs font-bold text-slate-500 uppercase tracking-wider truncate">
-                        Syllabus
-                      </span>
-                      <span suppressHydrationWarning className="text-[10px] sm:text-[11px] font-bold text-slate-500 shrink-0">
-                        {watchedClassesCount}/{totalClassesCount}
-                      </span>
-                    </div>
-                    <div className="flex items-baseline gap-1.5">
-                      <span suppressHydrationWarning className="text-xl sm:text-2xl lg:text-3xl font-extrabold text-[#EE2C3C]">
-                        {overallSyllabusProgress}%
-                      </span>
-                      <span className="text-[10px] sm:text-xs text-emerald-600 font-semibold truncate">
-                        {overallSyllabusProgress === 100 ? 'Done' : 'Active'}
-                      </span>
-                    </div>
-                  </div>
-                  <div className="w-full bg-slate-100 h-1.5 rounded-full mt-2 overflow-hidden">
-                    <div
-                      className="bg-[#EE2C3C] h-full rounded-full transition-all duration-500"
-                      style={{ width: `${overallSyllabusProgress}%` }}
-                    />
+              {/* Single Unified Clean Summary Strip (Replaces 4 separate stat boxes) */}
+              <div className="bg-white rounded-xl border border-slate-200 grid grid-cols-2 lg:grid-cols-4 divide-y lg:divide-y-0 lg:divide-x divide-slate-100">
+                <div className="p-4 sm:p-5">
+                  <span className="text-xs font-medium text-slate-500 block mb-1">Syllabus Progress</span>
+                  <div className="flex items-baseline gap-2">
+                    <span suppressHydrationWarning className="text-2xl font-bold text-[#EE2C3C]">
+                      {overallSyllabusProgress}%
+                    </span>
+                    <span suppressHydrationWarning className="text-xs text-slate-400">
+                      ({watchedClassesCount}/{totalClassesCount})
+                    </span>
                   </div>
                 </div>
 
-                {/* 2. Lab Attendance */}
-                <div className="bg-white p-3 sm:p-4 rounded-xl sm:rounded-2xl border border-slate-200/90 shadow-2xs hover:shadow-md transition-all flex flex-col justify-between">
-                  <div>
-                    <span className="text-[10px] sm:text-xs font-bold text-slate-500 uppercase tracking-wider block mb-1 truncate">
-                      Attendance
-                    </span>
-                    <span suppressHydrationWarning className="text-xl sm:text-2xl lg:text-3xl font-extrabold text-[#131313]">
+                <div className="p-4 sm:p-5 border-l border-slate-100 lg:border-l-0">
+                  <span className="text-xs font-medium text-slate-500 block mb-1">Attendance</span>
+                  <div className="flex items-baseline gap-2">
+                    <span suppressHydrationWarning className="text-2xl font-bold text-slate-900">
                       {studentUser.attendance && Number(studentUser.attendance) > 0 ? `${studentUser.attendance}%` : '0%'}
                     </span>
-                  </div>
-                  <span suppressHydrationWarning className="text-[10px] sm:text-xs text-slate-500 font-medium block mt-1.5 truncate flex items-center gap-1">
-                    <span className={`w-1.5 h-1.5 rounded-full shrink-0 ${studentUser.attendance && Number(studentUser.attendance) > 0 ? 'bg-emerald-500' : 'bg-slate-300'}`} />
-                    <span className="truncate">{studentUser.attendance && Number(studentUser.attendance) > 0 ? 'Regular' : 'No records yet'}</span>
-                  </span>
-                </div>
-
-                {/* 3. CAD Designs Submitted */}
-                <div className="bg-white p-3 sm:p-4 rounded-xl sm:rounded-2xl border border-slate-200/90 shadow-2xs hover:shadow-md transition-all flex flex-col justify-between">
-                  <div>
-                    <span className="text-[10px] sm:text-xs font-bold text-slate-500 uppercase tracking-wider block mb-1 truncate">
-                      CAD Models
-                    </span>
-                    <span suppressHydrationWarning className="text-xl sm:text-2xl lg:text-3xl font-extrabold text-[#131313]">
-                      {Array.isArray(studentUser.designs) && studentUser.designs.length > 0
-                        ? `${studentUser.designs.length}`
-                        : '0'}
-                      <span className="text-xs sm:text-sm font-semibold text-slate-500 ml-1">Models</span>
+                    <span suppressHydrationWarning className="text-xs text-slate-400">
+                      {studentUser.attendance && Number(studentUser.attendance) > 0 ? 'Regular' : 'No records'}
                     </span>
                   </div>
-                  <span suppressHydrationWarning className="text-[10px] sm:text-xs text-slate-500 font-medium block mt-1.5 truncate">
-                    {Array.isArray(studentUser.designs) && studentUser.designs.length > 0
-                      ? `${studentUser.designs.length} submitted`
-                      : 'None submitted'}
-                  </span>
                 </div>
 
-                {/* 4. Credentials */}
+                <div className="p-4 sm:p-5">
+                  <span className="text-xs font-medium text-slate-500 block mb-1">CAD Models</span>
+                  <div className="flex items-baseline gap-2">
+                    <span suppressHydrationWarning className="text-2xl font-bold text-slate-900">
+                      {Array.isArray(studentUser.designs) && studentUser.designs.length > 0 ? studentUser.designs.length : '0'}
+                    </span>
+                    <span className="text-xs text-slate-400">Submitted</span>
+                  </div>
+                </div>
+
                 <div
                   onClick={() => setActiveTab('Certificates')}
-                  className="bg-white p-3 sm:p-4 rounded-xl sm:rounded-2xl border border-slate-200/90 shadow-2xs hover:shadow-md hover:border-slate-400 transition-all cursor-pointer flex flex-col justify-between"
+                  className="p-4 sm:p-5 border-l border-slate-100 lg:border-l-0 cursor-pointer hover:bg-slate-50/60 transition-colors"
                   title="Click to view official verified certificates"
                 >
-                  <div>
-                    <span className="text-[10px] sm:text-xs font-bold text-slate-500 uppercase tracking-wider block mb-1 truncate">
-                      Credentials
+                  <span className="text-xs font-medium text-slate-500 block mb-1">Certificates</span>
+                  <div className="flex items-baseline gap-2">
+                    <span suppressHydrationWarning className="text-2xl font-bold text-emerald-600">
+                      {studentCertificates.length}
                     </span>
-                    <span suppressHydrationWarning className="text-lg sm:text-2xl font-extrabold text-emerald-600 truncate block">
-                      {studentCertificates.length > 0 ? `Issued (${studentCertificates.length})` : (overallSyllabusProgress === 100 ? 'Eligible' : '0 Issued')}
+                    <span className="text-xs text-slate-400">
+                      {studentCertificates.length > 0 ? 'View →' : 'Issued'}
                     </span>
                   </div>
-                  <span className="text-[10px] sm:text-xs text-slate-600 font-medium block mt-1.5 truncate flex items-center gap-1">
-                    <span className="truncate">{studentCertificates.length > 0 ? 'View Cert →' : (overallSyllabusProgress === 100 ? 'Claim Cert →' : 'Complete course')}</span>
-                  </span>
                 </div>
               </div>
 
-              {/* Dynamic Assigned Courses by Admin - Professional LMS Course Cards (Image-2 Fix) */}
-              <div className="bg-white rounded-2xl border border-slate-200/90 shadow-xs p-4 sm:p-7 space-y-5 sm:space-y-6">
-                <div className="pb-3 border-b border-slate-100">
-                  <h3 className="text-lg font-bold text-[#131313]">
+              {/* Assigned Courses Directly on Canvas (No outer wrapper box-in-box) */}
+              <div className="space-y-4">
+                <div className="flex items-center justify-between pb-2 border-b border-slate-200">
+                  <h3 className="text-base sm:text-lg font-bold text-slate-900">
                     Assigned Engineering Programs
                   </h3>
+                  <span className="text-xs text-slate-500 font-medium">
+                    {enrolledCoursesData.length} {enrolledCoursesData.length === 1 ? 'Course' : 'Courses'}
+                  </span>
                 </div>
 
                 {enrolledCoursesData.length === 0 ? (
-                  <div className="bg-white rounded-2xl border border-dashed border-slate-300 p-8 sm:p-12 text-center shadow-xs">
-                    <div className="w-14 h-14 mx-auto rounded-full bg-amber-50 border border-amber-200 flex items-center justify-center text-amber-600 mb-3.5">
-                      <svg className="w-7 h-7" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.75" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
-                      </svg>
-                    </div>
-                    <h3 className="text-base sm:text-lg font-bold text-slate-900">
-                      No Enrolled Programs Yet
-                    </h3>
-                    <div className="mt-5 flex justify-center gap-3">
+                  <div className="bg-white rounded-xl border border-slate-200 p-8 sm:p-12 text-center space-y-3">
+                    <h3 className="text-base font-bold text-slate-900">No Enrolled Programs Yet</h3>
+                    <p className="text-xs text-slate-500 max-w-sm mx-auto">
+                      Browse our industry-certified CAD, BIM, and CAE training programs to enroll.
+                    </p>
+                    <div className="pt-2">
                       <Link
                         href="/#programs"
-                        className="inline-flex items-center space-x-2 px-5 py-2.5 rounded-xl font-bold text-xs sm:text-sm text-white bg-[#EE2C3C] hover:bg-[#DC2626] transition-all shadow-sm"
+                        className="inline-flex items-center space-x-2 px-5 py-2.5 rounded-lg font-semibold text-xs sm:text-sm text-white bg-[#EE2C3C] hover:bg-[#D71E2E] transition-colors"
                       >
-                        <span>Explore Certified Programs</span>
-                        <span>&rarr;</span>
+                        <span>Explore Certified Programs &rarr;</span>
                       </Link>
                     </div>
                   </div>
                 ) : (
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
                     {enrolledCoursesData.map((courseData, idx) => {
-                    const matched = courseData.matched;
-                    const cName = courseData.name;
-                    const classCount = courseData.totalCount;
-                    const courseImage =
-                      matched?.image ||
-                      'https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=1000&q=80';
+                      const matched = courseData.matched;
+                      const cName = courseData.name;
+                      const classCount = courseData.totalCount;
+                      const courseImage =
+                        matched?.image ||
+                        'https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=1000&q=80';
 
-                    return (
-                      <div
-                        key={idx}
-                        className="bg-white rounded-2xl border border-slate-200/90 shadow-xs hover:shadow-lg transition-all duration-300 flex flex-col justify-between overflow-hidden group"
-                      >
-                        {/* Course Banner Image with Guaranteed Fallback */}
-                        <div className="relative h-44 w-full bg-slate-100 overflow-hidden">
-                          <img
-                            src={courseImage}
-                            alt={cName}
-                            onError={(e) => {
-                              (e.currentTarget as HTMLImageElement).src =
-                                'https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=1000&q=80';
-                            }}
-                            className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
-                          />
-                          <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent pointer-events-none" />
-
-                          {/* Top Left Tags */}
-                          <div className="absolute top-3 left-3 flex items-center gap-1.5">
-                            <span className="px-2.5 py-1 rounded-full bg-white/95 text-[#131313] text-xs font-mono font-bold shadow-xs">
-                              {matched?.code || `COURSE #${idx + 1}`}
-                            </span>
-                            <span
-                              className={`px-2.5 py-1 rounded-full text-xs font-bold shadow-xs ${
-                                isAccessRevoked
-                                  ? 'bg-rose-500 text-white'
-                                  : 'bg-emerald-600 text-white'
-                              }`}
-                            >
-                              {isAccessRevoked ? 'Suspended' : 'Active'}
-                            </span>
+                      return (
+                        <div
+                          key={idx}
+                          className="bg-white rounded-xl border border-slate-200 hover:border-slate-300 transition-all flex flex-col justify-between overflow-hidden group"
+                        >
+                          <div className="relative h-44 w-full bg-slate-100 overflow-hidden">
+                            <img
+                              src={courseImage}
+                              alt={cName}
+                              onError={(e) => {
+                                (e.currentTarget as HTMLImageElement).src =
+                                  'https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=1000&q=80';
+                              }}
+                              className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                            />
                           </div>
 
-                          {/* Bottom Right Class Count Pill */}
-                          <div className="absolute bottom-3 right-3">
-                            <span className="px-3 py-1 rounded-full bg-white/95 text-[#131313] text-xs font-bold shadow-xs flex items-center gap-1.5">
-                              <span className="text-[#EE2C3C]">▶</span>
-                              <span>{classCount} Class Videos</span>
-                            </span>
-                          </div>
-                        </div>
-
-                        {/* Card Content Body */}
-                        <div className="p-6 flex-1 flex flex-col justify-between space-y-4">
-                          <div className="space-y-2">
-                            <div className="text-xs font-semibold text-slate-500 uppercase tracking-wide">
-                              {matched?.domain || 'Industrial Engineering CAD'}
-                            </div>
-                            <h4 className="text-lg font-bold text-[#131313] group-hover:text-[#EE2C3C] transition-colors leading-snug">
-                              {cName}
-                            </h4>
-
-                            {/* Dynamic Course Progress Bar */}
-                            <div className="pt-2 space-y-1.5">
-                              <div className="flex items-center justify-between text-xs">
-                                <span className="font-semibold text-slate-600">Course Progress</span>
-                                <span className="font-bold text-[#EE2C3C]">
-                                  {courseData.progressPercent}% ({courseData.watchedCount}/{courseData.totalCount} Classes)
+                          <div className="p-5 flex-1 flex flex-col justify-between space-y-4">
+                            <div className="space-y-2">
+                              <div className="flex items-center justify-between gap-2 text-xs text-slate-500">
+                                <span className="font-medium uppercase tracking-wide truncate">
+                                  {matched?.domain || 'Engineering CAD'}
+                                </span>
+                                <span className={`font-semibold shrink-0 flex items-center gap-1.5 ${isAccessRevoked ? 'text-rose-600' : 'text-emerald-600'}`}>
+                                  <span className={`w-1.5 h-1.5 rounded-full ${isAccessRevoked ? 'bg-rose-500' : 'bg-emerald-500'}`} />
+                                  {isAccessRevoked ? 'Suspended' : 'Active'}
                                 </span>
                               </div>
-                              <div className="w-full bg-slate-100 h-2 rounded-full overflow-hidden">
-                                <div
-                                  className="bg-[#EE2C3C] h-full rounded-full transition-all duration-500"
-                                  style={{ width: `${courseData.progressPercent}%` }}
-                                />
+                              <h4 className="text-base sm:text-lg font-bold text-slate-900 group-hover:text-[#EE2C3C] transition-colors leading-snug">
+                                {cName}
+                              </h4>
+
+                              <div className="pt-2 space-y-1.5">
+                                <div className="flex items-center justify-between text-xs">
+                                  <span className="text-slate-500 font-medium">Progress ({classCount} Classes)</span>
+                                  <span className="font-semibold text-[#EE2C3C]">
+                                    {courseData.progressPercent}% ({courseData.watchedCount}/{courseData.totalCount})
+                                  </span>
+                                </div>
+                                <div className="w-full bg-slate-100 h-1.5 rounded-full overflow-hidden">
+                                  <div
+                                    className="bg-[#EE2C3C] h-full rounded-full transition-all duration-500"
+                                    style={{ width: `${courseData.progressPercent}%` }}
+                                  />
+                                </div>
                               </div>
                             </div>
-                          </div>
 
-                          {/* Card Action Footer */}
-                          <div className="pt-4 border-t border-slate-100 flex items-center justify-between gap-3">
-                            <span className="text-xs text-slate-500 font-medium">
-                              Ameerpet Campus Lab
-                            </span>
-                            <button
-                              onClick={() => {
-                                const targetCourse = matched || {
-                                  id: `course-${idx}`,
-                                  code: `CAD-${idx + 1}`,
-                                  title: cName,
-                                  folder: 'civil',
-                                  domain: 'Engineering CAD',
-                                  software: 'CAD Suite',
-                                  duration: '60 Days',
-                                  mode: 'Classroom & Lab',
-                                  fee: 30000,
-                                  syllabus: [],
-                                  classes: courseData.classes,
-                                };
-                                handleOpenStudio(targetCourse, courseData.classes[0]);
-                              }}
-                              className="px-5 py-2.5 rounded-xl bg-[#131313] hover:bg-[#EE2C3C] text-white text-xs sm:text-sm font-bold transition-all shadow-xs flex items-center gap-2 cursor-pointer"
-                            >
-                              <span>View Classes</span>
-                              <span>&rarr;</span>
-                            </button>
+                            <div className="pt-3 border-t border-slate-100 flex items-center justify-between gap-3">
+                              <span className="text-xs text-slate-500">
+                                {matched?.code || `Course #${idx + 1}`} &bull; Ameerpet Lab
+                              </span>
+                              <button
+                                onClick={() => {
+                                  const targetCourse = matched || {
+                                    id: `course-${idx}`,
+                                    code: `CAD-${idx + 1}`,
+                                    title: cName,
+                                    folder: 'civil',
+                                    domain: 'Engineering CAD',
+                                    software: 'CAD Suite',
+                                    duration: '60 Days',
+                                    mode: 'Classroom & Lab',
+                                    fee: 30000,
+                                    syllabus: [],
+                                    classes: courseData.classes,
+                                  };
+                                  handleOpenStudio(targetCourse, courseData.classes[0]);
+                                }}
+                                className="px-4 py-2 rounded-lg bg-[#EE2C3C] hover:bg-[#D71E2E] text-white text-xs sm:text-sm font-semibold transition-colors flex items-center gap-1.5 cursor-pointer"
+                              >
+                                <span>View Classes &rarr;</span>
+                              </button>
+                            </div>
                           </div>
                         </div>
-                      </div>
-                    );
-                  })}
-                </div>
-              )}
+                      );
+                    })}
+                  </div>
+                )}
+              </div>
             </div>
-          </div>
-        )}
+          )}
 
           {/* TAB 2: PROFILE - EXECUTIVE STUDENT DOSSIER & FINANCIAL LEDGER */}
           {activeTab === 'Profile' && (
@@ -3338,7 +3225,7 @@ export default function StudentPortalPage() {
                         />
                         <label
                           htmlFor="student-profile-photo-upload"
-                          className="absolute -bottom-2 -right-2 p-1.5 rounded-full bg-[#131313] hover:bg-[#EE2C3C] text-white shadow-md cursor-pointer transition-all active:scale-95 flex items-center justify-center"
+                          className="absolute -bottom-2 -right-2 p-1.5 rounded-full bg-white hover:bg-slate-50 text-slate-700 hover:text-[#EE2C3C] border border-slate-300 shadow-sm cursor-pointer transition-all active:scale-95 flex items-center justify-center"
                           title="Change Profile Photo"
                         >
                           <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
@@ -3356,23 +3243,22 @@ export default function StudentPortalPage() {
                       </div>
 
                       <div>
-                        <div className="flex flex-wrap items-center gap-2 mb-1">
-                          <h2 className="text-2xl font-bold text-[#131313] tracking-tight">{studentUser.name}</h2>
+                        <div className="flex flex-wrap items-center gap-2.5 mb-1">
+                          <h2 className="text-xl sm:text-2xl font-bold text-slate-900">{studentUser.name}</h2>
                           <span
-                            className={`px-2.5 py-0.5 rounded-full text-[11px] font-bold uppercase tracking-wider ${
-                              isAccessRevoked
-                                ? 'bg-rose-100 text-rose-800 border border-rose-300'
-                                : 'bg-emerald-100 text-emerald-800 border border-emerald-300'
+                            className={`inline-flex items-center gap-1.5 text-xs font-semibold ${
+                              isAccessRevoked ? 'text-rose-600' : 'text-emerald-600'
                             }`}
                           >
-                            {isAccessRevoked ? 'STATUS: ACCESS SUSPENDED' : 'STATUS: ENROLLED & ACTIVE'}
+                            <span className={`w-1.5 h-1.5 rounded-full ${isAccessRevoked ? 'bg-rose-500' : 'bg-emerald-500'}`} />
+                            {isAccessRevoked ? 'Suspended' : 'Active'}
                           </span>
                         </div>
                         <p className="text-xs sm:text-sm text-slate-600 font-medium">
-                          Student Registration: <span className="font-mono font-bold text-[#131313]">{studentUser.id}</span> &bull; Admitted: <span className="font-semibold text-slate-800">{studentUser.admissionDate}</span>
+                          ID: <span className="font-mono font-semibold text-slate-900">{studentUser.id}</span> &bull; Admitted: {studentUser.admissionDate}
                         </p>
                         <p className="text-xs text-slate-500 mt-0.5">
-                          Primary Discipline: <span className="font-semibold text-slate-800">{studentUser.stream}</span>
+                          Track: {studentUser.stream}
                         </p>
                       </div>
                     </div>
@@ -3386,7 +3272,7 @@ export default function StudentPortalPage() {
                             setIsEditingProfile(false);
                             setProfileSaveMsg(null);
                           }}
-                          className="px-4 py-2 rounded-xl border border-slate-200 bg-white text-slate-700 text-xs font-semibold hover:bg-slate-50 cursor-pointer shadow-sm hover:shadow-md transition-all"
+                          className="px-4 py-2 rounded-lg border border-slate-200 bg-white text-slate-700 text-xs font-semibold hover:bg-slate-50 cursor-pointer transition-colors"
                         >
                           Cancel
                         </button>
@@ -3403,9 +3289,9 @@ export default function StudentPortalPage() {
                             setIsEditingProfile(true);
                             setProfileSaveMsg(null);
                           }}
-                          className="px-4 py-2 rounded-xl bg-[#131313] text-white text-xs font-semibold hover:bg-slate-800 cursor-pointer shadow-sm hover:shadow-md transition-all active:scale-[0.98]"
+                          className="px-4 py-2 rounded-lg border border-slate-200 bg-white text-slate-800 text-xs font-semibold hover:border-slate-300 hover:bg-slate-50 cursor-pointer transition-colors"
                         >
-                          Edit Profile Details
+                          Edit Profile
                         </button>
                       )}
                     </div>
@@ -3503,7 +3389,7 @@ export default function StudentPortalPage() {
                           <div className="flex flex-col sm:flex-row items-start sm:items-center gap-4">
                             <label
                               htmlFor="edit-student-file-upload"
-                              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold cursor-pointer transition-all active:scale-95 shadow-sm"
+                              className="inline-flex items-center gap-2 px-4 py-2 rounded-lg border border-slate-300 bg-white hover:bg-slate-50 text-slate-800 text-xs font-semibold cursor-pointer transition-colors"
                             >
                               <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" />
@@ -3662,89 +3548,71 @@ export default function StudentPortalPage() {
                   )}
                 </div>
 
-                {/* 2. FINANCIAL LEDGER & FEE PAYMENT SUMMARY */}
-                <div className="bg-white rounded-2xl border border-slate-200/90 shadow-sm p-6 sm:p-8 space-y-6 hover:shadow-md transition-shadow">
-                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-slate-100">
-                    <div>
-                      <span className="text-xs font-bold uppercase tracking-wider text-slate-400 block mb-0.5">
-                        Institutional Accounts &amp; Billing
-                      </span>
-                      <h3 className="text-xl font-bold text-[#131313]">Fee Summary &amp; Payment Ledger</h3>
-                    </div>
-                    <div className="flex items-center space-x-2">
-                      <span
-                        className={`px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider ${
-                          studentUser.courseFee > 0 && studentUser.balanceFee === 0
-                            ? 'bg-emerald-100 text-emerald-800 border border-emerald-300'
-                            : studentUser.courseFee > 0
-                            ? 'bg-amber-100 text-amber-800 border border-amber-300'
-                            : 'bg-slate-100 text-slate-800 border border-slate-300'
-                        }`}
-                      >
-                        {studentUser.courseFee > 0
-                          ? studentUser.balanceFee === 0
-                            ? 'STATUS: FULLY PAID'
-                            : 'STATUS: PARTIAL PAYMENT (BALANCE DUE)'
-                          : 'STATUS: ENROLLED'}
-                      </span>
-                    </div>
+                {/* 2. FINANCIAL LEDGER & FEE PAYMENT SUMMARY (Flat & Simple, No Nested Colored Boxes) */}
+                <div className="bg-white rounded-xl border border-slate-200 p-6 sm:p-7 space-y-6">
+                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 border-b border-slate-100">
+                    <h3 className="text-lg font-bold text-slate-900">Fee Summary &amp; Payment Ledger</h3>
+                    <span
+                      className={`inline-flex items-center gap-1.5 text-xs font-semibold ${
+                        studentUser.courseFee > 0 && studentUser.balanceFee === 0
+                          ? 'text-emerald-700'
+                          : studentUser.courseFee > 0
+                          ? 'text-amber-700'
+                          : 'text-slate-600'
+                      }`}
+                    >
+                      <span className={`w-1.5 h-1.5 rounded-full ${
+                        studentUser.courseFee > 0 && studentUser.balanceFee === 0
+                          ? 'bg-emerald-500'
+                          : studentUser.courseFee > 0
+                          ? 'bg-amber-500'
+                          : 'bg-slate-400'
+                      }`} />
+                      {studentUser.courseFee > 0
+                        ? studentUser.balanceFee === 0
+                          ? 'Fully Paid'
+                          : 'Balance Due'
+                        : 'Enrolled'}
+                    </span>
                   </div>
 
-                  {/* 3 Metric Cards (Refined with subtle border radius and shadow) */}
-                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-                    {/* Total Course Fee */}
-                    <div className="p-5 rounded-2xl border border-slate-200 bg-white shadow-2xs hover:shadow-sm transition-all">
-                      <span className="text-xs font-bold text-slate-500 uppercase tracking-wide block mb-1">
-                        Total Course Fee
-                      </span>
-                      <div className="text-2xl sm:text-3xl font-black text-[#131313] font-mono">
+                  {/* Clean Unified 3-Column Metrics Strip (Zero Sub-Boxes) */}
+                  <div className="grid grid-cols-1 sm:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x divide-slate-100 border border-slate-200 rounded-xl">
+                    <div className="p-4">
+                      <span className="text-xs font-medium text-slate-500 block mb-1">Total Course Fee</span>
+                      <div className="text-2xl font-bold text-slate-900 font-mono">
                         ₹{studentUser.courseFee.toLocaleString('en-IN')}
                       </div>
-                      <span className="text-[11px] text-slate-400 block mt-1">
-                        Courseware &amp; Evaluation Package Included
-                      </span>
                     </div>
 
-                    {/* How Much They Paid */}
-                    <div className="p-5 rounded-2xl border border-emerald-200 bg-emerald-50/40 shadow-2xs hover:shadow-sm transition-all">
-                      <span className="text-xs font-bold text-emerald-800 uppercase tracking-wide block mb-1">
-                        Total Amount Paid
-                      </span>
-                      <div className="text-2xl sm:text-3xl font-black text-emerald-700 font-mono">
+                    <div className="p-4">
+                      <span className="text-xs font-medium text-slate-500 block mb-1">Amount Paid</span>
+                      <div className="text-2xl font-bold text-emerald-700 font-mono">
                         ₹{studentUser.paidFee.toLocaleString('en-IN')}
                       </div>
-                      <span className="text-[11px] text-emerald-700 font-medium block mt-1">
-                        Verified &amp; Deposited in Institute Account
-                      </span>
                     </div>
 
-                    {/* Remaining Balance */}
-                    <div className="p-5 rounded-2xl border border-amber-200 bg-amber-50/40 shadow-2xs hover:shadow-sm transition-all">
-                      <span className="text-xs font-bold text-amber-800 uppercase tracking-wide block mb-1">
-                        Remaining Balance Due
-                      </span>
-                      <div className="text-2xl sm:text-3xl font-black text-amber-700 font-mono">
+                    <div className="p-4">
+                      <span className="text-xs font-medium text-slate-500 block mb-1">Remaining Balance</span>
+                      <div className="text-2xl font-bold text-amber-700 font-mono">
                         ₹{studentUser.balanceFee.toLocaleString('en-IN')}
                       </div>
-                      <span className="text-[11px] text-amber-700 font-medium block mt-1">
-                        Payable before final project certification
-                      </span>
                     </div>
                   </div>
 
-                  {/* Solid Progress Bar (Zero Gradients) */}
-                  <div className="p-5 rounded-2xl border border-slate-200 bg-slate-50/60 space-y-2">
-                    <div className="flex items-center justify-between text-xs font-bold">
-                      <span className="text-slate-700 uppercase tracking-wider">Fee Clearance Progress</span>
-                      <span className="text-[#131313] font-mono">
+                  {/* Clean Inline Progress Bar (No Wrapper Box) */}
+                  <div className="space-y-2">
+                    <div className="flex items-center justify-between text-xs font-semibold">
+                      <span className="text-slate-600">Fee Clearance Progress</span>
+                      <span className="text-slate-900 font-mono">
                         {studentUser.courseFee > 0
                           ? `${Math.min(100, Math.round((studentUser.paidFee / studentUser.courseFee) * 100))}% Cleared`
                           : '100% Cleared'}
                       </span>
                     </div>
-                    <div className="w-full h-3 rounded-full bg-slate-200 overflow-hidden shadow-inner">
+                    <div className="w-full h-2 rounded-full bg-slate-100 overflow-hidden">
                       <div
-                        className="h-full bg-[#16A34A] transition-all duration-300 rounded-full"
+                        className="h-full bg-emerald-600 transition-all duration-300 rounded-full"
                         style={{
                           width: `${
                             studentUser.courseFee > 0
@@ -3754,47 +3622,39 @@ export default function StudentPortalPage() {
                         }}
                       />
                     </div>
-                    <div className="flex items-center justify-between text-[11px] text-slate-500 font-medium">
-                      <span>Paid: ₹{studentUser.paidFee.toLocaleString('en-IN')}</span>
-                      <span>Balance: ₹{studentUser.balanceFee.toLocaleString('en-IN')}</span>
-                    </div>
                   </div>
 
                   {/* Verified Payment Receipts Table */}
-                  <div className="space-y-3">
-                    <div className="flex items-center justify-between">
-                      <span className="text-xs font-bold uppercase tracking-wider text-[#131313]">
-                        Verified Payment Receipts ({studentUser.paymentReceipts.length})
-                      </span>
-                      <span className="text-[11px] font-mono text-slate-400">
-                        OFFICIAL R&amp;D CADD FINANCIAL RECORDS
-                      </span>
-                    </div>
+                  <div className="space-y-3 pt-2 border-t border-slate-100">
+                    <span className="text-xs font-semibold text-slate-700 block">
+                      Payment Receipts ({studentUser.paymentReceipts.length})
+                    </span>
 
                     {studentUser.paymentReceipts && studentUser.paymentReceipts.length > 0 ? (
-                      <div className="overflow-x-auto border border-slate-200 rounded-2xl shadow-2xs">
+                      <div className="overflow-x-auto border border-slate-200 rounded-xl">
                         <table className="w-full text-left text-xs">
-                          <thead className="bg-slate-50/90 border-b border-slate-200 text-slate-700 font-bold uppercase tracking-wider text-[11px]">
+                          <thead className="bg-slate-50 border-b border-slate-200 text-slate-600 font-semibold text-[11px]">
                             <tr>
                               <th className="px-4 py-3">Receipt No</th>
                               <th className="px-4 py-3">Date</th>
                               <th className="px-4 py-3">Amount Paid</th>
                               <th className="px-4 py-3">Payment Mode</th>
                               <th className="px-4 py-3">Ref / UTR Number</th>
-                              <th className="px-4 py-3">Verification</th>
+                              <th className="px-4 py-3">Status</th>
                               <th className="px-4 py-3 text-right">Action</th>
                             </tr>
                           </thead>
                           <tbody className="divide-y divide-slate-100 bg-white">
                             {studentUser.paymentReceipts.map((r, idx) => (
-                              <tr key={r.receiptId || idx} className="hover:bg-slate-50/70 transition-colors">
-                                <td className="px-4 py-3 font-mono font-bold text-[#131313]">{r.receiptId}</td>
-                                <td className="px-4 py-3 text-slate-700">{r.date}</td>
-                                <td className="px-4 py-3 font-mono font-bold text-emerald-700">₹{typeof r.amount === 'number' ? r.amount.toLocaleString('en-IN') : Number(String(r.amount || '0').replace(/[^\d.]/g, '') || 0).toLocaleString('en-IN')}</td>
-                                <td className="px-4 py-3 text-slate-700">{r.paymentMode}</td>
-                                <td className="px-4 py-3 font-mono text-slate-600">{r.refNumber}</td>
+                              <tr key={r.receiptId || idx} className="hover:bg-slate-50/50 transition-colors">
+                                <td className="px-4 py-3 font-mono font-semibold text-slate-900">{r.receiptId}</td>
+                                <td className="px-4 py-3 text-slate-600">{r.date}</td>
+                                <td className="px-4 py-3 font-mono font-semibold text-emerald-700">₹{typeof r.amount === 'number' ? r.amount.toLocaleString('en-IN') : Number(String(r.amount || '0').replace(/[^\d.]/g, '') || 0).toLocaleString('en-IN')}</td>
+                                <td className="px-4 py-3 text-slate-600">{r.paymentMode}</td>
+                                <td className="px-4 py-3 font-mono text-slate-500">{r.refNumber}</td>
                                 <td className="px-4 py-3">
-                                  <span className="px-2 py-0.5 rounded-full text-[10px] font-bold uppercase bg-emerald-100 text-emerald-800 border border-emerald-300">
+                                  <span className="inline-flex items-center gap-1.5 text-xs font-medium text-emerald-700">
+                                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
                                     {r.status}
                                   </span>
                                 </td>
@@ -3802,7 +3662,7 @@ export default function StudentPortalPage() {
                                   <button
                                     type="button"
                                     onClick={() => setSelectedReceiptForModal(r)}
-                                    className="px-3.5 py-1.5 rounded-lg bg-[#131313] hover:bg-slate-800 text-white text-[11px] font-semibold cursor-pointer shadow-xs hover:shadow-sm transition-all"
+                                    className="px-3 py-1.5 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-slate-800 text-xs font-semibold cursor-pointer transition-colors"
                                   >
                                     View Receipt
                                   </button>
@@ -3813,14 +3673,8 @@ export default function StudentPortalPage() {
                         </table>
                       </div>
                     ) : (
-                      <div className="p-8 text-center bg-slate-50/60 rounded-2xl border border-dashed border-slate-200">
-                        <div className="w-10 h-10 rounded-full bg-slate-100 text-slate-500 font-bold flex items-center justify-center mx-auto mb-2 text-sm">
-                          ₹
-                        </div>
-                        <p className="text-xs font-bold text-slate-700">No payment receipts issued yet</p>
-                        <p className="text-[11px] text-slate-400 mt-1 max-w-sm mx-auto">
-                          Official digital receipts will appear here once registered and verified by the accounts department.
-                        </p>
+                      <div className="py-6 text-center text-xs text-slate-500">
+                        No payment receipts issued yet.
                       </div>
                     )}
                   </div>
@@ -3962,16 +3816,16 @@ export default function StudentPortalPage() {
                   {/* Certifications Link */}
                   <div className="pt-2 flex items-center justify-between">
                     <div>
-                      <span className="text-xs font-bold text-[#131313] block">
+                      <span className="text-xs font-semibold text-slate-900 block">
                         Certifications ({studentCertificates.length})
                       </span>
-                      <span className="text-[11px] text-slate-400">
-                        Autodesk &amp; Dassault credentials
+                      <span className="text-xs text-slate-400">
+                        Verified credentials
                       </span>
                     </div>
                     <button
                       onClick={() => setActiveTab('Certificates')}
-                      className="px-3.5 py-1.5 rounded-xl bg-[#131313] hover:bg-slate-800 text-white text-xs font-semibold cursor-pointer shadow-sm hover:shadow-md transition-all active:scale-[0.98]"
+                      className="px-3.5 py-1.5 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-slate-800 text-xs font-semibold cursor-pointer transition-colors"
                     >
                       View
                     </button>
@@ -3979,19 +3833,16 @@ export default function StudentPortalPage() {
                 </div>
 
                 {/* 5. QUICK CAMPUS SUPPORT CARD */}
-                <div className="bg-slate-50 rounded-2xl border border-slate-200 p-6 space-y-3">
-                  <span className="text-[11px] font-bold uppercase tracking-wider text-slate-400 block">
-                    Student Help &amp; Grievances
-                  </span>
-                  <h4 className="text-sm font-bold text-[#131313]">
-                    Have an issue or need fee receipt assistance?
+                <div className="bg-white rounded-xl border border-slate-200 p-6 space-y-3">
+                  <h4 className="text-sm font-bold text-slate-900">
+                    Need Fee or Technical Assistance?
                   </h4>
                   <p className="text-xs text-slate-500 leading-relaxed">
-                    Raise an official academic ticket or reach out directly to the Ameerpet campus coordinator.
+                    Raise an academic ticket or reach out directly to the Ameerpet campus coordinator.
                   </p>
                   <button
-                    onClick={() => setActiveTab('Help')}
-                    className="w-full py-2.5 rounded-xl border border-slate-300 bg-white hover:bg-slate-100 text-[#131313] text-xs font-bold uppercase tracking-wider shadow-2xs hover:shadow-xs transition-all cursor-pointer"
+                    onClick={() => setActiveTab('Chat')}
+                    className="w-full py-2.5 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-slate-800 text-xs font-semibold transition-colors cursor-pointer"
                   >
                     Open Support &amp; Tickets &rarr;
                   </button>
@@ -4003,93 +3854,51 @@ export default function StudentPortalPage() {
 
           {/* TAB: JOBS & PLACEMENTS (Real-Time Synced) */}
           {activeTab === 'Jobs' && (
-            <div className="space-y-3.5 sm:space-y-5">
-              {/* Sleek, High-Performance Mobile & Desktop Filters Toolbar */}
-              <div className="bg-white rounded-2xl border border-slate-200/90 shadow-xs p-3.5 sm:p-5 space-y-3">
-                {/* Top Row: Quick Count & Refresh */}
-                <div className="flex items-center justify-between gap-2">
-                  <div className="flex items-center gap-2">
-                    <span className="px-3 py-1 rounded-full bg-white text-slate-800 border border-slate-300 text-xs font-bold flex items-center gap-1.5 shadow-2xs">
-                      <span className="w-2 h-2 rounded-full bg-emerald-600 animate-pulse"></span>
-                      <span>{studentJobs.filter((j) => j.status === 'Active').length} Active Vacancies</span>
-                    </span>
+            <div className="space-y-4 sm:space-y-5">
+              {/* Simple Clean Filter Row (No nested heavy outer box or pill boxes) */}
+              <div className="space-y-3 pb-3 border-b border-slate-200">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+                  <div className="flex items-center gap-2 text-xs font-semibold text-slate-700">
+                    <span className="w-2 h-2 rounded-full bg-emerald-500"></span>
+                    <span>{studentJobs.filter((j) => j.status === 'Active').length} Active Vacancies</span>
                   </div>
-                  <button
-                    onClick={() => fetchStudentJobs()}
-                    disabled={isLoadingJobs}
-                    className="px-3 py-1.5 rounded-xl bg-white hover:bg-slate-50 text-slate-700 border border-slate-300 text-xs font-bold transition-all active:scale-95 cursor-pointer flex items-center gap-1.5 shadow-2xs"
-                    title="Refresh Job Openings"
-                  >
-                    <svg className={`w-3.5 h-3.5 ${isLoadingJobs ? 'animate-spin' : ''}`} fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
-                    </svg>
-                    <span>{isLoadingJobs ? 'Syncing...' : 'Refresh'}</span>
-                  </button>
-                </div>
-
-                {/* Search Input */}
-                <div className="relative w-full">
-                  <input
-                    type="text"
-                    value={jobSearchQuery}
-                    onChange={(e) => setJobSearchQuery(e.target.value)}
-                    placeholder="Search role, company, CAD software, city..."
-                    className="w-full pl-9 pr-9 py-2.5 rounded-xl border border-slate-300 text-xs sm:text-sm focus:outline-none focus:border-[#EE2C3C] bg-white transition-all"
-                  />
-                  <svg className="absolute left-3 top-3 w-4 h-4 text-slate-400 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
-                  </svg>
-                  {jobSearchQuery && (
-                    <button
-                      onClick={() => setJobSearchQuery('')}
-                      className="absolute right-3 top-2.5 w-5 h-5 rounded-full bg-slate-200 hover:bg-slate-300 text-slate-600 flex items-center justify-center text-xs font-bold transition-colors cursor-pointer"
-                    >
-                      &times;
-                    </button>
-                  )}
-                </div>
-
-                {/* Dual Dropdowns: Side-by-Side on Mobile (grid-cols-2) */}
-                <div className="grid grid-cols-2 gap-2">
-                  <div className="relative">
-                    <select
-                      value={jobStreamFilter}
-                      onChange={(e) => setJobStreamFilter(e.target.value)}
-                      className="w-full px-2.5 sm:px-3 py-2 rounded-xl border border-slate-300 bg-white text-[11px] sm:text-xs font-bold text-slate-800 focus:outline-none focus:border-[#EE2C3C] appearance-none cursor-pointer pr-7 truncate shadow-2xs"
-                    >
-                      <option value="all">All Disciplines</option>
-                      <option value="Mechanical">Mechanical</option>
-                      <option value="Civil">Civil / Structural</option>
-                      <option value="Electrical">Electrical</option>
-                      <option value="Architectural">Architectural / BIM</option>
-                      <option value="Piping">Piping &amp; Plant Design</option>
-                    </select>
-                    <svg className="absolute right-2.5 top-2.5 w-3.5 h-3.5 text-slate-400 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
-                    </svg>
-                  </div>
-
-                  <div className="relative">
+                  <div className="flex items-center gap-2 flex-wrap">
+                    <div className="relative flex-1 sm:w-64">
+                      <input
+                        type="text"
+                        value={jobSearchQuery}
+                        onChange={(e) => setJobSearchQuery(e.target.value)}
+                        placeholder="Search role, company, CAD tool, city..."
+                        className="w-full pl-8 pr-8 py-2 rounded-lg border border-slate-200 text-xs focus:outline-none focus:border-[#EE2C3C] bg-white"
+                      />
+                      <svg className="absolute left-2.5 top-2.5 w-3.5 h-3.5 text-slate-400 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                      </svg>
+                    </div>
                     <select
                       value={jobModeFilter}
                       onChange={(e) => setJobModeFilter(e.target.value)}
-                      className="w-full px-2.5 sm:px-3 py-2 rounded-xl border border-slate-300 bg-white text-[11px] sm:text-xs font-bold text-slate-800 focus:outline-none focus:border-[#EE2C3C] appearance-none cursor-pointer pr-7 truncate shadow-2xs"
+                      className="px-3 py-2 rounded-lg border border-slate-200 bg-white text-xs font-medium text-slate-700 focus:outline-none focus:border-[#EE2C3C]"
                     >
                       <option value="all">All Work Modes</option>
                       <option value="On-site">On-site</option>
                       <option value="Hybrid">Hybrid</option>
                       <option value="Remote">Remote</option>
                     </select>
-                    <svg className="absolute right-2.5 top-2.5 w-3.5 h-3.5 text-slate-400 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
-                    </svg>
+                    <button
+                      onClick={() => fetchStudentJobs()}
+                      disabled={isLoadingJobs}
+                      className="px-3 py-2 rounded-lg bg-white hover:bg-slate-50 text-slate-700 border border-slate-200 text-xs font-medium transition-colors cursor-pointer"
+                    >
+                      {isLoadingJobs ? 'Syncing...' : 'Refresh'}
+                    </button>
                   </div>
                 </div>
 
-                {/* Quick Stream Filter Chips (Swipeable horizontally on mobile - Clean White, No Smoke Color) */}
-                <div className="flex items-center gap-1.5 overflow-x-auto pb-1 pt-0.5 no-scrollbar select-none">
+                {/* Clean Stream Tabs */}
+                <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar select-none">
                   {[
-                    { id: 'all', label: 'All' },
+                    { id: 'all', label: 'All Disciplines' },
                     { id: 'Mechanical', label: 'Mechanical' },
                     { id: 'Civil', label: 'Civil' },
                     { id: 'Electrical', label: 'Electrical' },
@@ -4102,10 +3911,10 @@ export default function StudentPortalPage() {
                         key={chip.id}
                         type="button"
                         onClick={() => setJobStreamFilter(chip.id)}
-                        className={`px-3 py-1 rounded-full text-[11px] sm:text-xs font-bold shrink-0 transition-all cursor-pointer ${
+                        className={`px-3 py-1.5 rounded-lg text-xs font-semibold shrink-0 transition-colors cursor-pointer ${
                           isSelected
-                            ? 'bg-[#131313] text-white border border-[#131313] shadow-xs'
-                            : 'bg-white hover:bg-slate-50 text-slate-700 border border-slate-300'
+                            ? 'bg-rose-50 text-[#EE2C3C] border border-rose-200'
+                            : 'bg-white hover:bg-slate-50 text-slate-600 border border-slate-200'
                         }`}
                       >
                         {chip.label}
@@ -4160,7 +3969,7 @@ export default function StudentPortalPage() {
                           setJobStreamFilter('all');
                           setJobModeFilter('all');
                         }}
-                        className="px-4 py-2 rounded-xl bg-[#131313] hover:bg-[#EE2C3C] text-white text-xs font-bold active:scale-95 transition-all cursor-pointer shadow-xs"
+                        className="px-4 py-2 rounded-lg bg-[#EE2C3C] hover:bg-[#D71E2E] text-white text-xs font-semibold transition-colors cursor-pointer"
                       >
                         Reset All Filters
                       </button>
@@ -4478,31 +4287,24 @@ export default function StudentPortalPage() {
             </div>
           )}
 
-          {/* TAB: CERTIFICATES & CREDENTIALS (Real-Time Synced) */}
+          {/* TAB: CERTIFICATES & CREDENTIALS (Clean Minimal View) */}
           {activeTab === 'Certificates' && (
-            <div className="space-y-4 sm:space-y-6">
+            <div className="space-y-4">
               {studentCertificates.length === 0 ? (
-                <div className="p-8 sm:p-12 text-center rounded-2xl border border-dashed border-slate-300 bg-white space-y-4 shadow-xs">
-                  <div className="w-16 h-16 rounded-2xl bg-rose-50 text-[#EE2C3C] flex items-center justify-center mx-auto border border-rose-200 shadow-2xs">
-                    <svg className="w-8 h-8 text-[#EE2C3C]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.75} d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z" />
-                    </svg>
-                  </div>
-                  <div>
-                    <h4 className="text-base sm:text-lg font-bold text-[#131313]">
-                      No Official Certificates Uploaded Yet
-                    </h4>
-                    <p className="text-xs text-slate-500 mt-1 max-w-xs mx-auto">
-                      Your course completion certificates will appear here once verified by the academic director.
-                    </p>
-                  </div>
+                <div className="p-8 sm:p-12 text-center rounded-xl border border-slate-200 bg-white space-y-3">
+                  <h4 className="text-base font-bold text-slate-900">
+                    No Certificates Uploaded Yet
+                  </h4>
+                  <p className="text-xs text-slate-500 max-w-xs mx-auto">
+                    Your course completion certificates will appear here once verified by the academic director.
+                  </p>
                   <div className="pt-2">
                     <button
                       type="button"
                       onClick={() => setActiveTab('Home')}
-                      className="px-6 py-2.5 rounded-xl bg-white hover:bg-slate-50 text-[#131313] border border-slate-300 text-xs sm:text-sm font-bold shadow-xs active:scale-95 transition-all cursor-pointer"
+                      className="px-5 py-2 rounded-lg bg-white hover:bg-slate-50 text-slate-700 border border-slate-200 text-xs font-semibold transition-colors cursor-pointer"
                     >
-                      Back to Dashboard &rarr;
+                      &larr; Back to Dashboard
                     </button>
                   </div>
                 </div>
@@ -4549,82 +4351,67 @@ export default function StudentPortalPage() {
             </div>
           )}
 
-          {/* TAB: E-BOOKS & CAD REFERENCE LIBRARY (Real-Time Synced) */}
+          {/* TAB: E-BOOKS & CAD REFERENCE LIBRARY (Clean Minimal UI) */}
           {activeTab === 'E-Books' && (
-            <div className="space-y-3.5 sm:space-y-5">
-              {/* Compact, High-Performance Mobile & Desktop Filters Toolbar */}
-              <div className="bg-white rounded-2xl border border-slate-200/90 shadow-xs p-3.5 sm:p-5 space-y-3">
-                {/* Top Row: Quick Count & Refresh */}
-                <div className="flex items-center justify-between gap-2">
-                  <div className="flex items-center gap-2">
-                    <span className="px-3 py-1 rounded-full bg-white text-slate-800 border border-slate-300 text-xs font-bold flex items-center gap-1.5 shadow-2xs">
-                      <span className="w-2 h-2 rounded-full bg-emerald-600 animate-pulse"></span>
-                      <span>{studentEbooks.length} Available Manuals</span>
-                    </span>
-                  </div>
+            <div className="space-y-4">
+              {/* Simple Direct Filter Bar (No Heavy Outer Box or Pill Boxes) */}
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-slate-200">
+                <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar select-none">
                   <button
-                    onClick={() => fetchStudentEbooks()}
-                    disabled={isLoadingEbooks}
-                    className="px-3 py-1.5 rounded-xl bg-white hover:bg-slate-50 text-slate-700 border border-slate-300 text-xs font-bold transition-all active:scale-95 cursor-pointer flex items-center gap-1.5 shadow-2xs"
-                    title="Refresh E-Books"
+                    type="button"
+                    onClick={() => setEbookFilterTab('all')}
+                    className={`px-3 py-1.5 rounded-lg text-xs font-semibold shrink-0 transition-colors cursor-pointer ${
+                      ebookFilterTab === 'all'
+                        ? 'bg-rose-50 text-[#EE2C3C] border border-rose-200'
+                        : 'bg-white hover:bg-slate-50 text-slate-600 border border-slate-200'
+                    }`}
                   >
-                    <svg className={`w-3.5 h-3.5 ${isLoadingEbooks ? 'animate-spin' : ''}`} fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
-                    </svg>
-                    <span>Refresh</span>
+                    All Books ({studentEbooks.length})
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setEbookFilterTab('free')}
+                    className={`px-3 py-1.5 rounded-lg text-xs font-semibold shrink-0 transition-colors cursor-pointer ${
+                      ebookFilterTab === 'free'
+                        ? 'bg-rose-50 text-[#EE2C3C] border border-rose-200'
+                        : 'bg-white hover:bg-slate-50 text-slate-600 border border-slate-200'
+                    }`}
+                  >
+                    Free ({studentEbooks.filter((b) => b.accessType === 'free').length})
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setEbookFilterTab('paid')}
+                    className={`px-3 py-1.5 rounded-lg text-xs font-semibold shrink-0 transition-colors cursor-pointer ${
+                      ebookFilterTab === 'paid'
+                        ? 'bg-rose-50 text-[#EE2C3C] border border-rose-200'
+                        : 'bg-white hover:bg-slate-50 text-slate-600 border border-slate-200'
+                    }`}
+                  >
+                    Paid ({studentEbooks.filter((b) => b.accessType !== 'free').length})
                   </button>
                 </div>
 
-                {/* Filter Chips and Search Bar */}
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 pt-0.5">
-                  <div className="flex items-center gap-1.5 overflow-x-auto pb-0.5 no-scrollbar select-none">
-                    <button
-                      type="button"
-                      onClick={() => setEbookFilterTab('all')}
-                      className={`px-3 py-1 rounded-full text-[11px] sm:text-xs font-bold shrink-0 transition-all cursor-pointer ${
-                        ebookFilterTab === 'all'
-                          ? 'bg-[#131313] text-white border border-[#131313] shadow-xs'
-                          : 'bg-white hover:bg-slate-50 text-slate-700 border border-slate-300'
-                      }`}
-                    >
-                      All Books ({studentEbooks.length})
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => setEbookFilterTab('free')}
-                      className={`px-3 py-1 rounded-full text-[11px] sm:text-xs font-bold shrink-0 transition-all cursor-pointer ${
-                        ebookFilterTab === 'free'
-                          ? 'bg-[#131313] text-white border border-[#131313] shadow-xs'
-                          : 'bg-white hover:bg-slate-50 text-slate-700 border border-slate-300'
-                      }`}
-                    >
-                      Free ({studentEbooks.filter((b) => b.accessType === 'free').length})
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => setEbookFilterTab('paid')}
-                      className={`px-3 py-1 rounded-full text-[11px] sm:text-xs font-bold shrink-0 transition-all cursor-pointer ${
-                        ebookFilterTab === 'paid'
-                          ? 'bg-[#131313] text-white border border-[#131313] shadow-xs'
-                          : 'bg-white hover:bg-slate-50 text-slate-700 border border-slate-300'
-                      }`}
-                    >
-                      Paid ({studentEbooks.filter((b) => b.accessType !== 'free').length})
-                    </button>
-                  </div>
-
-                  <div className="relative w-full sm:w-64">
+                <div className="flex items-center gap-2 w-full sm:w-auto">
+                  <div className="relative flex-1 sm:w-64">
                     <input
                       type="text"
                       value={ebookSearchQuery}
                       onChange={(e) => setEbookSearchQuery(e.target.value)}
-                      placeholder="Search manuals by title or course..."
-                      className="w-full pl-8 pr-3 py-2 rounded-xl border border-slate-300 text-xs font-medium bg-white focus:outline-none focus:border-[#EE2C3C] transition-all"
+                      placeholder="Search manuals..."
+                      className="w-full pl-8 pr-3 py-2 rounded-lg border border-slate-200 text-xs bg-white focus:outline-none focus:border-[#EE2C3C]"
                     />
                     <svg className="absolute left-2.5 top-2.5 w-3.5 h-3.5 text-slate-400 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
                     </svg>
                   </div>
+                  <button
+                    onClick={() => fetchStudentEbooks()}
+                    disabled={isLoadingEbooks}
+                    className="px-3 py-2 rounded-lg bg-white hover:bg-slate-50 text-slate-700 border border-slate-200 text-xs font-medium transition-colors cursor-pointer shrink-0"
+                  >
+                    {isLoadingEbooks ? '...' : 'Refresh'}
+                  </button>
                 </div>
               </div>
 
@@ -4668,7 +4455,7 @@ export default function StudentPortalPage() {
                           setEbookSearchQuery('');
                           fetchStudentEbooks();
                         }}
-                        className="px-4 py-2 rounded-xl bg-[#131313] hover:bg-[#EE2C3C] text-white text-xs font-bold transition-all cursor-pointer shadow-xs"
+                        className="px-4 py-2 rounded-lg bg-[#EE2C3C] hover:bg-[#D71E2E] text-white text-xs font-semibold transition-colors cursor-pointer"
                       >
                         Reset Filters &amp; Reload
                       </button>
@@ -4703,11 +4490,12 @@ export default function StudentPortalPage() {
 
                             {/* Right: Book Details */}
                             <div className="min-w-0 flex-1">
-                              <div className="flex items-center gap-2 flex-wrap">
-                                <span className="text-[11px] font-bold text-[#EE2C3C] uppercase tracking-wider truncate max-w-[200px] sm:max-w-xs">
+                              <div className="flex items-center gap-2 text-xs">
+                                <span className="font-semibold text-[#EE2C3C] truncate max-w-[200px] sm:max-w-xs">
                                   {book.course}
                                 </span>
-                                <span className="px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider bg-white border border-slate-300 text-slate-700">
+                                <span className="text-slate-300">&bull;</span>
+                                <span className={`font-medium ${isFree ? 'text-emerald-700' : 'text-slate-600'}`}>
                                   {isFree ? 'Free Access' : 'Paid Edition'}
                                 </span>
                               </div>
@@ -4765,123 +4553,90 @@ export default function StudentPortalPage() {
             </div>
           )}
 
-          {/* TAB 3: LIVE (Dynamic sync with Admin Broadcast) */}
+          {/* TAB 3: LIVE (Clean Minimal View, No Nested Colored Boxes) */}
           {activeTab === 'Live' && (
             <div className="space-y-6">
               {isLoadingLive ? (
-                <div className="bg-white rounded-2xl border border-slate-200 p-12 text-center space-y-3">
-                  <div className="w-8 h-8 border-3 border-[#EE2C3C] border-t-transparent rounded-full animate-spin mx-auto mb-2" />
-                  <p className="text-sm font-semibold text-slate-600">Connecting to live workstation session...</p>
+                <div className="bg-white rounded-xl border border-slate-200 p-12 text-center space-y-3">
+                  <div className="w-7 h-7 border-2 border-[#EE2C3C] border-t-transparent rounded-full animate-spin mx-auto mb-2" />
+                  <p className="text-sm font-medium text-slate-600">Connecting to live workstation session...</p>
                 </div>
               ) : liveClass && liveClass.status === 'Live Now' && liveClass.isLive ? (
-                <div className="bg-white rounded-2xl border border-slate-200 shadow-xs p-6 sm:p-8 space-y-6">
-                  {/* Active Header */}
-                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-slate-100">
+                <div className="bg-white rounded-xl border border-slate-200 p-6 sm:p-8 space-y-6">
+                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b border-slate-100">
                     <div>
-                      <div className="flex items-center space-x-2 mb-2">
-                        <span className="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse" />
-                        <span className="text-xs font-bold uppercase tracking-wider text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-md border border-emerald-200">
-                          Live Streaming Now
+                      <div className="flex items-center gap-2 mb-1.5 text-xs">
+                        <span className="inline-flex items-center gap-1.5 font-semibold text-emerald-700">
+                          <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
+                          Live Now
                         </span>
-                        <span className="text-xs font-semibold text-slate-500 font-mono">
-                          {liveClass.platform}
-                        </span>
+                        <span className="text-slate-300">&bull;</span>
+                        <span className="text-slate-500 font-medium">{liveClass.platform}</span>
                       </div>
-                      <h3 className="text-xl sm:text-2xl font-bold text-[#131313] tracking-tight">
-                        {liveClass.title}
-                      </h3>
-                      <p className="text-xs sm:text-sm text-slate-500 font-medium mt-1">
-                        Trainer: <span className="text-slate-900 font-bold">{liveClass.trainer}</span> &bull; {liveClass.course}
+                      <h3 className="text-xl font-bold text-slate-900">{liveClass.title}</h3>
+                      <p className="text-xs sm:text-sm text-slate-500 mt-1">
+                        Trainer: <span className="text-slate-800 font-semibold">{liveClass.trainer}</span> &bull; {liveClass.course}
                       </p>
                     </div>
-                    <div className="text-left sm:text-right">
-                      <span className="text-xs font-mono font-bold text-slate-600 px-3 py-1.5 rounded-lg bg-slate-50 border border-slate-200 inline-block">
-                        {liveClass.timing}
-                      </span>
-                    </div>
+                    <span className="text-xs font-mono font-medium text-slate-600">{liveClass.timing}</span>
                   </div>
 
-                  {/* Agenda / Instructions */}
                   {liveClass.description && (
-                    <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 text-xs sm:text-sm text-slate-700 leading-relaxed">
-                      <span className="font-bold text-slate-900 block mb-1">Session Agenda &amp; Guidelines:</span>
+                    <div className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                      <span className="font-semibold text-slate-900 block mb-1">Session Agenda:</span>
                       {liveClass.description}
                     </div>
                   )}
 
-                  {/* Live Stream Action Box */}
-                  <div className="p-8 sm:p-10 rounded-2xl bg-slate-50/70 border border-slate-200 text-center space-y-4">
-                    <span className="text-xs font-bold text-slate-500 block uppercase tracking-wide">
-                      CAD Workstation Stream Ready
-                    </span>
+                  <div className="pt-4 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3">
                     <a
                       href={liveClass.streamUrl || 'https://meet.google.com/new'}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center space-x-2 px-8 py-3.5 rounded-xl text-sm font-bold bg-[#EE2C3C] hover:bg-[#D71E2E] text-white shadow-sm hover:shadow-md transition-all cursor-pointer"
+                      className="inline-flex items-center space-x-2 px-6 py-2.5 rounded-lg text-sm font-semibold bg-[#EE2C3C] hover:bg-[#D71E2E] text-white transition-colors cursor-pointer"
                     >
-                      <span>Connect to Live Workstation Screen</span>
-                      <span>&rarr;</span>
+                      <span>Connect to Live Session &rarr;</span>
                     </a>
-                  </div>
-
-                  {/* Quick Refresh */}
-                  <div className="pt-2 text-center">
                     <button
                       onClick={() => fetchLiveClass(false)}
-                      className="text-xs font-semibold text-slate-500 hover:text-slate-800 transition-colors cursor-pointer"
+                      className="text-xs font-medium text-slate-500 hover:text-slate-800 cursor-pointer"
                     >
-                      ↻ Check for stream updates
+                      ↻ Refresh Status
                     </button>
                   </div>
                 </div>
               ) : liveClass && liveClass.status === 'Scheduled' && !liveClass.isLive ? (
-                <div className="bg-white rounded-2xl border border-slate-200 shadow-xs p-8 text-center space-y-4">
-                  <div className="w-12 h-12 rounded-2xl bg-sky-50 text-sky-600 border border-sky-200 flex items-center justify-center mx-auto">
-                    <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.8} d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z" />
-                    </svg>
-                  </div>
-                  <div>
-                    <span className="text-xs font-bold uppercase tracking-wider text-sky-700 bg-sky-50 px-2.5 py-1 rounded-md border border-sky-200">
-                      Upcoming Class Scheduled
-                    </span>
-                    <h3 className="text-xl font-bold text-[#131313] mt-2">
-                      {liveClass.title}
-                    </h3>
-                    <p className="text-xs sm:text-sm text-slate-500 mt-1">
-                      Trainer: <span className="text-slate-900 font-bold">{liveClass.trainer}</span> &bull; {liveClass.course}
-                    </p>
-                    <span className="inline-block mt-2 text-xs font-mono font-bold text-slate-700 bg-slate-100 px-3 py-1 rounded-md">
-                      {liveClass.timing}
-                    </span>
-                  </div>
-                  <p className="text-xs text-slate-500 max-w-md mx-auto leading-relaxed">
-                    Faculty mentors will start the live stream at the scheduled time. Return to this screen to join the workstation session.
+                <div className="bg-white rounded-xl border border-slate-200 p-8 text-center space-y-3">
+                  <span className="text-xs font-semibold uppercase tracking-wider text-slate-500 block">
+                    Upcoming Class Scheduled
+                  </span>
+                  <h3 className="text-xl font-bold text-slate-900">{liveClass.title}</h3>
+                  <p className="text-xs sm:text-sm text-slate-500">
+                    Trainer: <span className="text-slate-800 font-semibold">{liveClass.trainer}</span> &bull; {liveClass.course} &bull; {liveClass.timing}
                   </p>
-                  <button
-                    onClick={() => fetchLiveClass(false)}
-                    className="px-4 py-2 rounded-xl bg-white border border-slate-200 hover:bg-slate-50 text-slate-700 text-xs font-semibold transition-all cursor-pointer"
-                  >
-                    ↻ Check if Live Stream has Started
-                  </button>
+                  <p className="text-xs text-slate-500 max-w-md mx-auto leading-relaxed">
+                    Faculty mentors will start the live stream at the scheduled time.
+                  </p>
+                  <div className="pt-2">
+                    <button
+                      onClick={() => fetchLiveClass(false)}
+                      className="px-4 py-2 rounded-lg bg-white border border-slate-200 hover:bg-slate-50 text-slate-700 text-xs font-medium transition-colors cursor-pointer"
+                    >
+                      ↻ Check if Live Stream has Started
+                    </button>
+                  </div>
                 </div>
               ) : (
-                <div className="bg-white rounded-2xl border border-dashed border-slate-300 p-12 text-center space-y-3">
-                  <div className="w-12 h-12 rounded-2xl bg-slate-100 text-slate-500 flex items-center justify-center mx-auto">
-                    <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.8} d="m15.75 10.5 4.72-4.72a.75.75 0 0 1 1.28.53v11.38a.75.75 0 0 1-1.28.53l-4.72-4.72M4.5 18.75h9a2.25 2.25 0 0 0 2.25-2.25v-9a2.25 2.25 0 0 0-2.25-2.25h-9A2.25 2.25 0 0 0 2.25 7.5v9a2.25 2.25 0 0 0 2.25 2.25Z" />
-                    </svg>
-                  </div>
-                  <h4 className="text-base font-bold text-[#131313]">
+                <div className="bg-white rounded-xl border border-slate-200 p-10 text-center space-y-3">
+                  <h4 className="text-base font-bold text-slate-900">
                     No Live Class in Session
                   </h4>
                   <p className="text-xs text-slate-500 max-w-md mx-auto">
-                    Faculty mentors broadcast live CAD workstation classes according to the batch schedule. Check back at your scheduled lab timing or contact administration for private workstation access.
+                    Faculty mentors broadcast live CAD workstation classes according to the batch schedule.
                   </p>
                   <button
                     onClick={() => fetchLiveClass(false)}
-                    className="px-4 py-2 rounded-xl bg-white border border-slate-200 hover:bg-slate-50 text-slate-700 text-xs font-semibold transition-all cursor-pointer shadow-2xs"
+                    className="px-4 py-2 rounded-lg bg-white border border-slate-200 hover:bg-slate-50 text-slate-700 text-xs font-medium transition-colors cursor-pointer"
                   >
                     ↻ Check for Live Stream
                   </button>
@@ -4890,79 +4645,73 @@ export default function StudentPortalPage() {
             </div>
           )}
 
-          {/* TAB: ASSIGNMENTS (Direct Download & Real-Time Synced) */}
+          {/* TAB: ASSIGNMENTS (Clean Minimal UI) */}
           {activeTab === 'Assignments' && (
-            <div className="space-y-3.5 sm:space-y-5">
-              {/* Sleek, High-Performance Mobile & Desktop Filters Toolbar */}
-              <div className="bg-white rounded-2xl border border-slate-200/90 shadow-xs p-3.5 sm:p-5 space-y-3">
-                {/* Top Row: Quick Count & Refresh */}
-                <div className="flex items-center justify-between gap-2">
-                  <div className="flex items-center gap-2">
-                    <span className="px-3 py-1 rounded-full bg-white text-slate-800 border border-slate-300 text-xs font-bold flex items-center gap-1.5 shadow-2xs">
-                      <span className="w-2 h-2 rounded-full bg-emerald-600 animate-pulse"></span>
-                      <span>{studentAssignments.length} Assignments Available</span>
-                    </span>
-                  </div>
-                  <button
-                    onClick={() => fetchStudentAssignments(studentUser.assignedCourses)}
-                    disabled={isLoadingAssignments}
-                    className="px-3 py-1.5 rounded-xl bg-white hover:bg-slate-50 text-slate-700 border border-slate-300 text-xs font-bold transition-all active:scale-95 cursor-pointer flex items-center gap-1.5 shadow-2xs"
-                    title="Refresh Assignments"
-                  >
-                    <svg className={`w-3.5 h-3.5 ${isLoadingAssignments ? 'animate-spin' : ''}`} fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
-                    </svg>
-                    <span>Refresh</span>
-                  </button>
+            <div className="space-y-4">
+              {/* Simple Direct Header & Course Chips (No Heavy Outer Box) */}
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 pb-3 border-b border-slate-200">
+                <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar select-none">
+                  {(() => {
+                    const availableCourses = Array.from(
+                      new Set([
+                        ...(studentUser.assignedCourses || []),
+                        ...studentAssignments.map((a) => a.course).filter((c) => c && c !== 'All Courses'),
+                      ])
+                    );
+
+                    if (availableCourses.length <= 1) {
+                      return (
+                        <span className="text-xs font-semibold text-slate-600">
+                          {studentAssignments.length} Assignments Available
+                        </span>
+                      );
+                    }
+
+                    return (
+                      <>
+                        <button
+                          type="button"
+                          onClick={() => setStudentAssignmentFilter('all')}
+                          className={`px-3 py-1.5 rounded-lg text-xs font-semibold shrink-0 transition-colors cursor-pointer ${
+                            studentAssignmentFilter === 'all'
+                              ? 'bg-rose-50 text-[#EE2C3C] border border-rose-200'
+                              : 'bg-white hover:bg-slate-50 text-slate-600 border border-slate-200'
+                          }`}
+                        >
+                          All ({studentAssignments.length})
+                        </button>
+                        {availableCourses.map((cName) => {
+                          const count = studentAssignments.filter(
+                            (a) => a.course === 'All Courses' || a.course?.toLowerCase().includes(cName.toLowerCase())
+                          ).length;
+                          const isSelected = studentAssignmentFilter.toLowerCase() === cName.toLowerCase();
+                          return (
+                            <button
+                              key={cName}
+                              type="button"
+                              onClick={() => setStudentAssignmentFilter(cName)}
+                              className={`px-3 py-1.5 rounded-lg text-xs font-semibold shrink-0 transition-colors cursor-pointer ${
+                                isSelected
+                                  ? 'bg-rose-50 text-[#EE2C3C] border border-rose-200'
+                                  : 'bg-white hover:bg-slate-50 text-slate-600 border border-slate-200'
+                              }`}
+                            >
+                              {cName} ({count})
+                            </button>
+                          );
+                        })}
+                      </>
+                    );
+                  })()}
                 </div>
 
-                {/* Course Filter Chips (Swipeable horizontally on mobile) */}
-                {(() => {
-                  const availableCourses = Array.from(
-                    new Set([
-                      ...(studentUser.assignedCourses || []),
-                      ...studentAssignments.map((a) => a.course).filter((c) => c && c !== 'All Courses'),
-                    ])
-                  );
-
-                  if (availableCourses.length <= 1) return null;
-
-                  return (
-                    <div className="flex items-center gap-1.5 overflow-x-auto pb-1 pt-0.5 no-scrollbar select-none">
-                      <button
-                        type="button"
-                        onClick={() => setStudentAssignmentFilter('all')}
-                        className={`px-3 py-1 rounded-full text-[11px] sm:text-xs font-bold shrink-0 transition-all cursor-pointer ${
-                          studentAssignmentFilter === 'all'
-                            ? 'bg-[#131313] text-white border border-[#131313] shadow-xs'
-                            : 'bg-white hover:bg-slate-50 text-slate-700 border border-slate-300'
-                        }`}
-                      >
-                        All My Courses ({studentAssignments.length})
-                      </button>
-                      {availableCourses.map((cName) => {
-                        const count = studentAssignments.filter(
-                          (a) => a.course === 'All Courses' || a.course?.toLowerCase().includes(cName.toLowerCase())
-                        ).length;
-                        const isSelected = studentAssignmentFilter.toLowerCase() === cName.toLowerCase();
-                        return (
-                          <button
-                            key={cName}
-                            type="button"
-                            onClick={() => setStudentAssignmentFilter(cName)}
-                            className={`px-3 py-1 rounded-full text-[11px] sm:text-xs font-bold shrink-0 transition-all cursor-pointer ${
-                              isSelected
-                                ? 'bg-[#131313] text-white border border-[#131313] shadow-xs'
-                                : 'bg-white hover:bg-slate-50 text-slate-700 border border-slate-300'
-                            }`}
-                          >
-                            {cName} ({count})
-                          </button>
-                        );
-                      })}
-                    </div>
-                  );
-                })()}
+                <button
+                  onClick={() => fetchStudentAssignments(studentUser.assignedCourses)}
+                  disabled={isLoadingAssignments}
+                  className="px-3 py-1.5 rounded-lg bg-white hover:bg-slate-50 text-slate-700 border border-slate-200 text-xs font-medium transition-colors cursor-pointer self-end sm:self-auto"
+                >
+                  {isLoadingAssignments ? 'Refreshing...' : 'Refresh'}
+                </button>
               </div>
 
               {isLoadingAssignments ? (
@@ -5005,9 +4754,9 @@ export default function StudentPortalPage() {
                           <button
                             type="button"
                             onClick={() => fetchStudentAssignments(studentUser.assignedCourses)}
-                            className="px-4 py-2 rounded-xl bg-[#131313] hover:bg-[#EE2C3C] text-white text-xs font-bold active:scale-95 transition-all cursor-pointer shadow-xs flex items-center gap-1.5"
+                            className="px-4 py-2 rounded-lg bg-[#EE2C3C] hover:bg-[#D71E2E] text-white text-xs font-semibold transition-colors cursor-pointer"
                           >
-                            <span>↻ Check for New Uploads</span>
+                            ↻ Check for New Uploads
                           </button>
                         </div>
                       </div>
@@ -5019,45 +4768,36 @@ export default function StudentPortalPage() {
                       {filtered.map((a) => (
                         <div
                           key={a.id}
-                          className="bg-white rounded-xl border border-slate-200 p-5 flex flex-col justify-between space-y-4 shadow-xs hover:border-slate-300 transition-all"
+                          className="bg-white rounded-xl border border-slate-200 p-5 flex flex-col justify-between space-y-3 hover:border-slate-300 transition-colors"
                         >
-                          <div className="space-y-3">
-                            <div className="flex items-start justify-between gap-2 flex-wrap">
-                              <span className="px-2.5 py-1 rounded-md text-xs font-bold bg-white text-slate-800 border border-slate-300">
-                                {a.course}
-                              </span>
-                              <div className="flex items-center gap-2 text-xs font-semibold text-slate-500 font-mono">
-                                {a.maxScore ? <span>Max: {a.maxScore} pts &bull;</span> : null}
-                                <span>Due: {a.dueDate || 'Open'}</span>
-                              </div>
+                          <div className="space-y-2">
+                            <div className="flex items-center justify-between gap-2 text-xs text-slate-500">
+                              <span className="font-semibold text-[#EE2C3C]">{a.course}</span>
+                              <span>Due: {a.dueDate || 'Open'}</span>
                             </div>
 
-                            <h4 className="text-base sm:text-lg font-bold text-slate-900 tracking-tight leading-snug">
+                            <h4 className="text-base font-bold text-slate-900 leading-snug">
                               {a.title}
                             </h4>
 
                             {a.description && (
-                              <p className="text-xs sm:text-sm text-slate-600 leading-relaxed font-normal">
+                              <p className="text-xs text-slate-600 leading-relaxed">
                                 {a.description}
                               </p>
                             )}
 
-                            <div className="p-3 bg-white rounded-xl border border-slate-200 flex items-center justify-between text-xs text-slate-700 shadow-2xs">
-                              <div className="flex items-center gap-2 min-w-0">
-                                <svg className="w-5 h-5 text-rose-500 shrink-0" fill="currentColor" viewBox="0 0 24 24">
-                                  <path d="M7 2a2 2 0 00-2 2v16a2 2 0 002 2h10a2 2 0 002-2V8l-6-6H7zm5 7V3.5L18.5 9H12z" />
-                                </svg>
-                                <span className="font-semibold text-slate-900 truncate" title={a.pdfName}>
-                                  {a.pdfName || `${a.title}.pdf`}
-                                </span>
-                              </div>
-                              <span className="text-[11px] font-mono text-slate-500 shrink-0 ml-2">
-                                {a.pdfSize || 'PDF'}
+                            <div className="flex items-center gap-2 text-xs text-slate-600 pt-1">
+                              <svg className="w-4 h-4 text-rose-500 shrink-0" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M7 2a2 2 0 00-2 2v16a2 2 0 002 2h10a2 2 0 002-2V8l-6-6H7zm5 7V3.5L18.5 9H12z" />
+                              </svg>
+                              <span className="font-medium text-slate-800 truncate" title={a.pdfName}>
+                                {a.pdfName || `${a.title}.pdf`}
                               </span>
+                              <span className="text-slate-400">({a.pdfSize || 'PDF'})</span>
                             </div>
                           </div>
 
-                          <div className="pt-2 border-t border-slate-100 flex items-center justify-between gap-2">
+                          <div className="pt-3 border-t border-slate-100 flex items-center justify-between gap-2">
                             <span className="text-[11px] text-slate-400" suppressHydrationWarning>
                               {a.createdAt ? `Posted: ${new Date(a.createdAt).toLocaleDateString('en-GB')}` : ''}
                             </span>
@@ -5066,11 +4806,8 @@ export default function StudentPortalPage() {
                               target="_blank"
                               rel="noopener noreferrer"
                               download
-                              className="px-5 py-2 rounded-lg bg-[#EE2C3C] hover:bg-[#D71E2E] text-white text-xs sm:text-sm font-bold shadow-xs active:scale-95 transition-all cursor-pointer flex items-center gap-1.5"
+                              className="px-4 py-2 rounded-lg bg-[#EE2C3C] hover:bg-[#D71E2E] text-white text-xs font-semibold transition-colors cursor-pointer inline-flex items-center gap-1.5"
                             >
-                              <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
-                              </svg>
                               <span>Download PDF</span>
                             </a>
                           </div>
@@ -5083,103 +4820,84 @@ export default function StudentPortalPage() {
             </div>
           )}
 
-          {/* TAB 6: SUPPORT & TICKETS (Doubt Clearance Channel) */}
+          {/* TAB 6: SUPPORT & TICKETS (Clean Simple UI) */}
           {activeTab === 'Chat' && (
-            <div className="space-y-3.5 sm:space-y-5">
-              {/* Dynamic Compact Stats Row (3 Columns on Mobile & Desktop) */}
-              <div className="grid grid-cols-3 gap-2 sm:gap-4">
-                <div className="bg-white p-3 sm:p-4 rounded-xl sm:rounded-2xl border border-slate-200 shadow-2xs text-center sm:text-left">
-                  <span className="text-[10px] sm:text-xs font-bold text-slate-500 uppercase tracking-wider block">
-                    Total
-                  </span>
-                  <span className="text-lg sm:text-2xl lg:text-3xl font-extrabold text-slate-900 block mt-0.5">
-                    {studentTickets.length}
-                  </span>
+            <div className="space-y-4">
+              {/* Single Unified Clean Stats Strip */}
+              <div className="bg-white rounded-xl border border-slate-200 grid grid-cols-3 divide-x divide-slate-100">
+                <div className="p-4">
+                  <span className="text-xs font-medium text-slate-500 block">Total Tickets</span>
+                  <span className="text-2xl font-bold text-slate-900 mt-0.5 block">{studentTickets.length}</span>
                 </div>
-
-                <div className="bg-white p-3 sm:p-4 rounded-xl sm:rounded-2xl border border-slate-200 shadow-2xs text-center sm:text-left">
-                  <span className="text-[10px] sm:text-xs font-bold text-amber-700 uppercase tracking-wider block">
-                    Under Review
-                  </span>
-                  <span className="text-lg sm:text-2xl lg:text-3xl font-extrabold text-amber-600 block mt-0.5">
+                <div className="p-4">
+                  <span className="text-xs font-medium text-slate-500 block">Under Review</span>
+                  <span className="text-2xl font-bold text-amber-600 mt-0.5 block">
                     {studentTickets.filter((t) => t.status !== 'Resolved').length}
                   </span>
                 </div>
-
-                <div className="bg-white p-3 sm:p-4 rounded-xl sm:rounded-2xl border border-slate-200 shadow-2xs text-center sm:text-left">
-                  <span className="text-[10px] sm:text-xs font-bold text-emerald-700 uppercase tracking-wider block">
-                    Resolved
-                  </span>
-                  <span className="text-lg sm:text-2xl lg:text-3xl font-extrabold text-emerald-600 block mt-0.5">
+                <div className="p-4">
+                  <span className="text-xs font-medium text-slate-500 block">Resolved</span>
+                  <span className="text-2xl font-bold text-emerald-600 mt-0.5 block">
                     {studentTickets.filter((t) => t.status === 'Resolved').length}
                   </span>
                 </div>
               </div>
 
-              {/* Enterprise Tickets Container */}
-              <div className="bg-white rounded-xl sm:rounded-2xl border border-slate-200 shadow-2xs overflow-hidden">
-                {/* Mobile & Desktop Filter & Actions Toolbar */}
-                <div className="p-3.5 sm:p-4 border-b border-slate-200 bg-white space-y-3">
-                  {/* Row 1: Segmented Tabs (Full width on mobile, inline on desktop) + Actions */}
+              {/* Clean Tickets Container */}
+              <div className="bg-white rounded-xl border border-slate-200 overflow-hidden">
+                <div className="p-4 border-b border-slate-200 bg-white space-y-3">
                   <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
-                    {/* Segmented Filter Control */}
-                    <div className="grid grid-cols-3 sm:flex items-center rounded-xl border border-slate-200 bg-slate-50 p-1 text-xs font-semibold gap-1">
+                    <div className="flex items-center gap-1.5">
                       <button
                         onClick={() => setTicketFilter('all')}
-                        className={`py-1.5 px-3 rounded-lg transition-all cursor-pointer text-center text-xs font-bold ${
+                        className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors cursor-pointer ${
                           ticketFilter === 'all'
-                            ? 'bg-slate-900 text-white shadow-2xs'
-                            : 'text-slate-600 hover:text-slate-900 hover:bg-slate-200/50'
+                            ? 'bg-rose-50 text-[#EE2C3C] border border-rose-200'
+                            : 'bg-white text-slate-600 hover:bg-slate-50 border border-slate-200'
                         }`}
                       >
                         All ({studentTickets.length})
                       </button>
                       <button
                         onClick={() => setTicketFilter('open')}
-                        className={`py-1.5 px-3 rounded-lg transition-all cursor-pointer text-center text-xs font-bold ${
+                        className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors cursor-pointer ${
                           ticketFilter === 'open'
-                            ? 'bg-amber-600 text-white shadow-2xs'
-                            : 'text-slate-600 hover:text-slate-900 hover:bg-slate-200/50'
+                            ? 'bg-rose-50 text-[#EE2C3C] border border-rose-200'
+                            : 'bg-white text-slate-600 hover:bg-slate-50 border border-slate-200'
                         }`}
                       >
                         Pending ({studentTickets.filter((t) => t.status !== 'Resolved').length})
                       </button>
                       <button
                         onClick={() => setTicketFilter('resolved')}
-                        className={`py-1.5 px-3 rounded-lg transition-all cursor-pointer text-center text-xs font-bold ${
+                        className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors cursor-pointer ${
                           ticketFilter === 'resolved'
-                            ? 'bg-emerald-700 text-white shadow-2xs'
-                            : 'text-slate-600 hover:text-slate-900 hover:bg-slate-200/50'
+                            ? 'bg-rose-50 text-[#EE2C3C] border border-rose-200'
+                            : 'bg-white text-slate-600 hover:bg-slate-50 border border-slate-200'
                         }`}
                       >
                         Resolved ({studentTickets.filter((t) => t.status === 'Resolved').length})
                       </button>
                     </div>
 
-                    {/* Actions: Refresh & Raise Ticket */}
                     <div className="flex items-center gap-2 justify-end">
                       <button
                         onClick={() => fetchStudentTickets()}
                         disabled={isLoadingTickets}
-                        className="px-3 py-2 rounded-xl bg-white hover:bg-slate-50 text-slate-700 border border-slate-200 text-xs font-bold transition-all active:scale-95 cursor-pointer flex items-center gap-1.5 shadow-2xs"
-                        title="Refresh Tickets"
+                        className="px-3 py-2 rounded-lg bg-white hover:bg-slate-50 text-slate-700 border border-slate-200 text-xs font-medium cursor-pointer"
                       >
-                        <svg className={`w-3.5 h-3.5 ${isLoadingTickets ? 'animate-spin' : ''}`} fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
-                        </svg>
-                        <span className="hidden xs:inline">Refresh</span>
+                        Refresh
                       </button>
 
                       <button
                         onClick={() => setIsRaiseTicketModalOpen(true)}
-                        className="flex-1 sm:flex-initial px-4 py-2 rounded-xl bg-[#EE2C3C] hover:bg-[#D71E2E] text-white text-xs font-bold shadow-xs transition-all cursor-pointer active:scale-95 flex items-center justify-center gap-1 whitespace-nowrap"
+                        className="px-4 py-2 rounded-lg bg-[#EE2C3C] hover:bg-[#D71E2E] text-white text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap"
                       >
-                        <span>+ Raise Ticket</span>
+                        + Raise Ticket
                       </button>
                     </div>
                   </div>
 
-                  {/* Row 2: Search Input */}
                   <div className="relative">
                     <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
                       <svg className="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -5191,16 +4909,8 @@ export default function StudentPortalPage() {
                       value={ticketSearchQuery}
                       onChange={(e) => setTicketSearchQuery(e.target.value)}
                       placeholder="Search tickets by ID, subject, or query..."
-                      className="w-full pl-9 pr-8 py-2 rounded-xl border border-slate-200 text-xs text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-slate-800 bg-white shadow-2xs"
+                      className="w-full pl-9 pr-8 py-2 rounded-lg border border-slate-200 text-xs text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-[#EE2C3C] bg-white"
                     />
-                    {ticketSearchQuery && (
-                      <button
-                        onClick={() => setTicketSearchQuery('')}
-                        className="absolute inset-y-0 right-0 pr-3 flex items-center text-slate-400 hover:text-slate-600 text-sm font-bold"
-                      >
-                        &times;
-                      </button>
-                    )}
                   </div>
                 </div>
 
@@ -5260,30 +4970,22 @@ export default function StudentPortalPage() {
                               key={t.id}
                               className="p-4 sm:p-5 hover:bg-slate-50/50 transition-colors space-y-3"
                             >
-                              {/* Ticket Header Meta - MNC Clean Two-row Responsive */}
+                              {/* Ticket Header Meta - Clean Plain Inline Text, Zero Colored Boxes */}
                               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-                                <div className="flex items-center gap-1.5 flex-wrap min-w-0">
-                                  <span className="font-mono text-xs font-bold px-2 py-0.5 rounded bg-slate-100 text-slate-800 border border-slate-200 shrink-0">
-                                    {t.ticketNumber}
+                                <div className="flex items-center gap-2 flex-wrap text-xs text-slate-600 min-w-0">
+                                  <span className="font-mono font-bold text-slate-900">
+                                    #{t.ticketNumber}
                                   </span>
-                                  <span className="px-2 py-0.5 rounded text-xs font-medium bg-slate-50 text-slate-700 border border-slate-200 truncate max-w-[200px] sm:max-w-none">
-                                    {t.category}
-                                  </span>
-                                  <span
-                                    className={`px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider shrink-0 border ${
-                                      t.priority === 'Urgent'
-                                        ? 'bg-rose-50 text-rose-700 border-rose-200'
-                                        : t.priority === 'High'
-                                        ? 'bg-amber-50 text-amber-700 border-amber-200'
-                                        : 'bg-slate-50 text-slate-700 border-slate-200'
-                                    }`}
-                                  >
-                                    {t.priority}
+                                  <span className="text-slate-300">&bull;</span>
+                                  <span className="truncate">{t.category}</span>
+                                  <span className="text-slate-300">&bull;</span>
+                                  <span className={t.priority === 'Urgent' || t.priority === 'High' ? 'text-rose-600 font-semibold' : 'text-slate-500'}>
+                                    {t.priority} Priority
                                   </span>
                                 </div>
 
-                                <div className="flex items-center gap-2 self-start sm:self-auto shrink-0">
-                                  <span className="text-[11px] text-slate-400 font-medium">
+                                <div className="flex items-center gap-2.5 self-start sm:self-auto shrink-0 text-xs">
+                                  <span className="text-slate-400">
                                     {new Date(t.createdAt).toLocaleDateString('en-IN', {
                                       month: 'short',
                                       day: 'numeric',
@@ -5291,14 +4993,17 @@ export default function StudentPortalPage() {
                                     })}
                                   </span>
                                   <span
-                                    className={`px-2.5 py-0.5 rounded-full text-xs font-bold border ${
+                                    className={`inline-flex items-center gap-1.5 font-semibold ${
                                       isResolved
-                                        ? 'bg-emerald-50 text-emerald-800 border-emerald-200'
+                                        ? 'text-emerald-700'
                                         : isInProgress
-                                        ? 'bg-amber-50 text-amber-800 border-amber-200'
-                                        : 'bg-slate-100 text-slate-700 border-slate-200'
+                                        ? 'text-amber-700'
+                                        : 'text-slate-600'
                                     }`}
                                   >
+                                    <span className={`w-1.5 h-1.5 rounded-full ${
+                                      isResolved ? 'bg-emerald-500' : isInProgress ? 'bg-amber-500' : 'bg-slate-400'
+                                    }`} />
                                     {isResolved ? 'Resolved' : isInProgress ? 'Under Review' : 'Open'}
                                   </span>
                                 </div>
@@ -5314,21 +5019,15 @@ export default function StudentPortalPage() {
                                 </p>
                               </div>
 
-                              {/* Official Resolution from Faculty (NO LEFT BORDER, PURE MNC CONTAINER) */}
+                              {/* Official Resolution from Faculty (Clean Minimal Left Hairline, Zero Boxes) */}
                               {t.adminReply ? (
-                                <div className="mt-3 p-3.5 sm:p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
-                                  <div className="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-slate-200/70">
-                                    <div className="flex items-center gap-2 min-w-0">
-                                      <span className="w-2 h-2 rounded-full bg-emerald-500 shrink-0" />
-                                      <span className="text-xs font-bold text-slate-900">
-                                        Faculty Resolution
-                                      </span>
-                                      <span className="text-xs text-slate-500 truncate">
-                                        &bull; {facultyName}
-                                      </span>
-                                    </div>
+                                <div className="mt-3 pl-3.5 border-l-2 border-emerald-500 space-y-1.5">
+                                  <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
+                                    <span className="font-semibold text-emerald-700">
+                                      Faculty Resolution &bull; {facultyName}
+                                    </span>
                                     {t.resolvedAt && (
-                                      <span className="text-[11px] font-mono text-slate-400 shrink-0">
+                                      <span className="text-[11px] text-slate-400">
                                         {new Date(t.resolvedAt).toLocaleString('en-IN', {
                                           month: 'short',
                                           day: 'numeric',
@@ -5339,14 +5038,14 @@ export default function StudentPortalPage() {
                                       </span>
                                     )}
                                   </div>
-                                  <p className="text-xs sm:text-sm text-slate-800 leading-relaxed whitespace-pre-line pt-0.5">
+                                  <p className="text-xs sm:text-sm text-slate-700 leading-relaxed whitespace-pre-line">
                                     {t.adminReply}
                                   </p>
                                 </div>
                               ) : (
-                                <div className="mt-2.5 p-3 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-600 font-medium flex items-center gap-2">
-                                  <span className="w-2 h-2 rounded-full bg-amber-500 animate-pulse shrink-0" />
-                                  <span>Ticket assigned to CAD Faculty Desk. Expected turnaround within 2-4 lab hours.</span>
+                                <div className="mt-2 text-xs text-slate-500 flex items-center gap-2">
+                                  <span className="w-1.5 h-1.5 rounded-full bg-amber-500 shrink-0" />
+                                  <span>Assigned to CAD Faculty Desk. Expected turnaround within 2-4 lab hours.</span>
                                 </div>
                               )}
                             </div>
@@ -5360,7 +5059,7 @@ export default function StudentPortalPage() {
             </div>
           )}
 
-          {/* TAB 7: REFER & EARN (Dynamic Admin Synced Referral & Course Offers) */}
+          {/* TAB 7: REFER & EARN (Clean Simple UI, Zero Nested Boxes) */}
           {activeTab === 'Refer & Earn' && (() => {
             const activeStudentOffers = studentOffers.filter(
               (o) => (o.status === 'Active' || !o.status) && !o.hidden
@@ -5371,133 +5070,104 @@ export default function StudentPortalPage() {
             const courseDiscounts = activeStudentOffers.filter((o) => o.type === 'course_discount');
 
             return (
-              <div className="space-y-3.5 sm:space-y-5">
-                {/* Main Student Referral Card */}
+              <div className="space-y-5">
                 {referralProgram ? (
-                  <div className="bg-white rounded-xl sm:rounded-2xl border border-slate-200/90 shadow-2xs p-4 sm:p-6 space-y-4">
-                    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-slate-100">
+                  <div className="bg-white rounded-xl border border-slate-200 p-5 sm:p-6 space-y-4">
+                    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-slate-100">
                       <div>
-                        <span className="text-[10px] font-bold uppercase tracking-wider text-slate-700 bg-slate-100 px-2 py-0.5 rounded border border-slate-200 inline-block mb-1">
-                          Student Referral
-                        </span>
-                        <h3 className="text-lg sm:text-xl font-bold text-slate-900 tracking-tight">
+                        <h3 className="text-lg font-bold text-slate-900">
                           {referralProgram.title || 'Peer Referral Program'}
                         </h3>
+                        <p className="text-xs text-slate-500 mt-0.5">
+                          Referral Code: <span className="font-mono font-bold text-slate-900">{studentRefCode}</span>
+                        </p>
                       </div>
 
                       {referralProgram.referrerReward && (
-                        <div className="bg-slate-50 rounded-xl px-3.5 py-1.5 border border-slate-200 shadow-2xs self-start sm:self-auto flex items-center gap-2">
-                          <span className="text-[10px] font-bold text-slate-500 uppercase tracking-wide">Benefit:</span>
-                          <span className="text-xs sm:text-sm font-extrabold text-emerald-700 font-mono">
-                            {referralProgram.referrerReward}
-                          </span>
-                        </div>
+                        <span className="text-xs sm:text-sm font-semibold text-emerald-700">
+                          Benefit: {referralProgram.referrerReward}
+                        </span>
                       )}
                     </div>
 
-                    {/* Referral Link & Code Box */}
-                    <div className="space-y-2.5">
-                      <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 bg-slate-50 p-2 sm:p-2.5 rounded-xl border border-slate-200">
-                        <span className="font-mono text-xs text-slate-800 break-all select-all flex-1 px-1 py-1">
-                          {referralLink}
-                        </span>
-                        <button
-                          type="button"
-                          onClick={() => {
-                            if (typeof navigator !== 'undefined' && navigator.clipboard) {
-                              navigator.clipboard.writeText(referralLink);
-                              setCopiedReferral(true);
-                              setTimeout(() => setCopiedReferral(false), 2500);
-                            }
-                          }}
-                          className={`px-4 py-2 rounded-lg text-xs font-bold transition-all cursor-pointer shadow-2xs whitespace-nowrap ${
-                            copiedReferral
-                              ? 'bg-emerald-600 text-white'
-                              : 'bg-[#EE2C3C] hover:bg-[#D71E2E] text-white active:scale-95'
-                          }`}
-                        >
-                          {copiedReferral ? 'Copied! ✓' : 'Copy Link'}
-                        </button>
-                      </div>
-
-                      <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500">
-                        <div className="flex items-center gap-1.5">
-                          <span>Referral Code:</span>
-                          <span className="font-mono font-bold text-slate-900 bg-white px-2 py-0.5 rounded border border-slate-200">
-                            {studentRefCode}
-                          </span>
-                        </div>
-                        <span className="text-[11px] text-slate-400">Share with colleagues and students enrolling in CAD courses</span>
-                      </div>
+                    <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
+                      <input
+                        type="text"
+                        readOnly
+                        value={referralLink}
+                        className="flex-1 px-3 py-2 rounded-lg border border-slate-200 bg-white font-mono text-xs text-slate-700 focus:outline-none"
+                      />
+                      <button
+                        type="button"
+                        onClick={() => {
+                          if (typeof navigator !== 'undefined' && navigator.clipboard) {
+                            navigator.clipboard.writeText(referralLink);
+                            setCopiedReferral(true);
+                            setTimeout(() => setCopiedReferral(false), 2500);
+                          }
+                        }}
+                        className={`px-4 py-2 rounded-lg text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap ${
+                          copiedReferral
+                            ? 'bg-emerald-600 text-white'
+                            : 'bg-[#EE2C3C] hover:bg-[#D71E2E] text-white'
+                        }`}
+                      >
+                        {copiedReferral ? 'Copied!' : 'Copy Referral Link'}
+                      </button>
                     </div>
                   </div>
                 ) : null}
 
-                {/* Active Promotional Discounts & Course Offers */}
                 {courseDiscounts.length > 0 && (
                   <div className="space-y-3">
-                    <div className="flex items-center justify-between gap-2">
-                      <div className="flex items-center gap-2">
-                        <h4 className="text-sm sm:text-base font-bold text-slate-900">
-                          Course Discounts You Can Share
-                        </h4>
-                        <span className="text-xs font-bold px-2 py-0.5 rounded-full bg-slate-100 text-slate-700 border border-slate-200">
-                          {courseDiscounts.length} Active
-                        </span>
-                      </div>
+                    <div className="flex items-center justify-between gap-2 pb-2 border-b border-slate-200">
+                      <h4 className="text-sm sm:text-base font-bold text-slate-900">
+                        Course Discounts ({courseDiscounts.length})
+                      </h4>
 
                       <button
                         onClick={() => fetchStudentOffers()}
                         disabled={isLoadingOffers}
-                        className="px-3 py-1 rounded-xl bg-white hover:bg-slate-50 text-slate-700 border border-slate-300 text-xs font-bold transition-all active:scale-95 cursor-pointer flex items-center gap-1.5 shadow-2xs"
-                        title="Refresh Offers"
+                        className="px-3 py-1.5 rounded-lg bg-white hover:bg-slate-50 text-slate-700 border border-slate-200 text-xs font-medium cursor-pointer"
                       >
-                        <svg className={`w-3.5 h-3.5 ${isLoadingOffers ? 'animate-spin' : ''}`} fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
-                        </svg>
-                        <span className="hidden sm:inline">Refresh</span>
+                        Refresh
                       </button>
                     </div>
 
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-3 sm:gap-4">
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                       {courseDiscounts.map((offer) => {
                         const isCopied = copiedOfferCode === offer.code;
                         return (
                           <div
                             key={offer.id}
-                            className="bg-white rounded-xl sm:rounded-2xl border border-slate-200/90 shadow-2xs p-4 flex flex-col justify-between space-y-3 hover:border-slate-300 transition-all"
+                            className="bg-white rounded-xl border border-slate-200 p-5 flex flex-col justify-between space-y-3 hover:border-slate-300 transition-colors"
                           >
                             <div className="space-y-1.5">
-                              <div className="flex items-center justify-between gap-2">
-                                <span className="text-xs font-extrabold uppercase tracking-wide text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-md border border-emerald-200">
+                              <div className="flex items-center justify-between gap-2 text-xs">
+                                <span className="font-bold text-emerald-700">
                                   {offer.discountType === 'percentage' ? `${offer.discountValue}% OFF` : `Rs ${offer.discountValue} Flat Discount`}
                                 </span>
                                 {offer.expiryDate && (
-                                  <span className="text-[11px] font-mono text-slate-400">
-                                    Till {offer.expiryDate}
-                                  </span>
+                                  <span className="text-slate-400">Till {offer.expiryDate}</span>
                                 )}
                               </div>
-                              <h5 className="text-sm sm:text-base font-bold text-slate-900 leading-snug">
+                              <h5 className="text-base font-bold text-slate-900">
                                 {offer.title}
                               </h5>
-                              <p className="text-xs text-[#EE2C3C] font-semibold">
+                              <p className="text-xs text-[#EE2C3C] font-medium">
                                 {offer.targetCourse}
                               </p>
                               {offer.description && (
-                                <p className="text-xs text-slate-500 line-clamp-2 leading-relaxed">
+                                <p className="text-xs text-slate-500 line-clamp-2">
                                   {offer.description}
                                 </p>
                               )}
                             </div>
 
-                            <div className="pt-2.5 border-t border-slate-100 flex items-center justify-between gap-2">
-                              <div className="flex items-center space-x-1.5">
-                                <span className="text-[10px] uppercase font-bold text-slate-400">Coupon:</span>
-                                <span className="font-mono text-xs font-black text-[#EE2C3C] bg-rose-50 border border-rose-200 px-2 py-0.5 rounded">
-                                  {offer.code}
-                                </span>
-                              </div>
+                            <div className="pt-3 border-t border-slate-100 flex items-center justify-between gap-2">
+                              <span className="text-xs text-slate-600">
+                                Code: <span className="font-mono font-bold text-slate-900">{offer.code}</span>
+                              </span>
                               <button
                                 type="button"
                                 onClick={() => {
@@ -5507,13 +5177,13 @@ export default function StudentPortalPage() {
                                     setTimeout(() => setCopiedOfferCode(null), 2500);
                                   }
                                 }}
-                                className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer shadow-2xs whitespace-nowrap ${
+                                className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap ${
                                   isCopied
                                     ? 'bg-emerald-600 text-white'
-                                    : 'bg-white border border-slate-200 text-slate-700 hover:bg-slate-50 active:scale-95'
+                                    : 'bg-white border border-slate-200 text-slate-700 hover:bg-slate-50'
                                 }`}
                               >
-                                {isCopied ? 'Copied! ✓' : 'Copy Offer Link'}
+                                {isCopied ? 'Copied!' : 'Copy Link'}
                               </button>
                             </div>
                           </div>
@@ -5523,10 +5193,9 @@ export default function StudentPortalPage() {
                   </div>
                 )}
 
-                {/* If all offers & referral are hidden by Admin */}
                 {!referralProgram && courseDiscounts.length === 0 && (
-                  <div className="bg-white rounded-xl sm:rounded-2xl border border-slate-200/90 shadow-2xs p-8 sm:p-12 text-center space-y-2">
-                    <p className="text-sm sm:text-base font-bold text-slate-800">No active offers or referral campaigns right now.</p>
+                  <div className="bg-white rounded-xl border border-slate-200 p-10 text-center space-y-2">
+                    <p className="text-sm font-bold text-slate-800">No active offers or referral campaigns right now.</p>
                     <p className="text-xs text-slate-400">Check back later or contact your training coordinator.</p>
                   </div>
                 )}
@@ -5536,17 +5205,12 @@ export default function StudentPortalPage() {
 
           {/* TAB 8: RATE */}
           {activeTab === 'Rate' && (
-            <div className="space-y-3.5 sm:space-y-5">
-              <div className="bg-white rounded-xl sm:rounded-2xl border border-slate-200/90 shadow-2xs p-4 sm:p-6 space-y-4">
-                <div className="pb-3 border-b border-slate-100 flex items-center justify-between gap-2">
-                  <div>
-                    <span className="text-[10px] font-bold uppercase tracking-wider text-slate-600 bg-slate-100 px-2 py-0.5 rounded border border-slate-200 inline-block mb-1">
-                      Student Feedback
-                    </span>
-                    <h3 className="text-lg sm:text-xl font-bold text-slate-900 tracking-tight">
-                      Rate Your Training Experience
-                    </h3>
-                  </div>
+            <div className="space-y-5">
+              <div className="bg-white rounded-xl border border-slate-200 p-5 sm:p-6 space-y-4">
+                <div className="pb-3 border-b border-slate-100">
+                  <h3 className="text-lg font-bold text-slate-900">
+                    Rate Your Training Experience
+                  </h3>
                 </div>
 
                 {reviewSuccessMsg && (
@@ -5596,7 +5260,7 @@ export default function StudentPortalPage() {
                       <label className="text-xs font-bold text-slate-700 uppercase tracking-wider">
                         Course Rating
                       </label>
-                      <span className="text-xs font-extrabold text-amber-600 font-mono bg-amber-50 px-2 py-0.5 rounded border border-amber-200/80">
+                      <span className="text-xs font-semibold text-amber-600 font-mono">
                         ★ {rateHoverScore || rateScore}.0 / 5.0
                       </span>
                     </div>
@@ -5714,10 +5378,10 @@ export default function StudentPortalPage() {
                 ) : (
                   <div className="grid grid-cols-1 gap-2.5">
                     {mySubmittedReviews.map((rev) => (
-                      <div key={rev.id} className="p-3.5 sm:p-4 rounded-xl border border-slate-200 bg-white space-y-2 shadow-2xs">
+                      <div key={rev.id} className="p-4 rounded-xl border border-slate-200 bg-white space-y-2">
                         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1.5">
-                          <div className="flex items-center space-x-2 flex-wrap">
-                            <span className="text-xs font-bold px-2 py-0.5 rounded bg-slate-900 text-white font-mono">
+                          <div className="flex items-center space-x-2.5 flex-wrap">
+                            <span className="text-xs font-bold text-slate-900">
                               {rev.courseName}
                             </span>
                             <div className="flex items-center space-x-0.5 text-amber-500">
@@ -5732,19 +5396,18 @@ export default function StudentPortalPage() {
                                   <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
                                 </svg>
                               ))}
-                              <span className="text-xs font-bold text-slate-700 ml-1">{rev.rating}.0</span>
+                              <span className="text-xs font-semibold text-slate-700 ml-1">{rev.rating}.0</span>
                             </div>
                           </div>
-                          <div className="flex items-center space-x-2 text-[11px] text-slate-400">
-                            <span className="px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 font-bold">
-                              {rev.status}
-                            </span>
+                          <div className="flex items-center space-x-2 text-xs text-slate-500">
+                            <span className="text-emerald-700 font-semibold">{rev.status}</span>
+                            <span>&bull;</span>
                             <span suppressHydrationWarning>{rev.createdAt ? new Date(rev.createdAt).toLocaleDateString('en-GB') : ''}</span>
                           </div>
                         </div>
                         <p className="text-xs text-slate-700 leading-relaxed">{rev.review}</p>
                         {rev.trainerFeedback && (
-                          <div className="text-[11px] text-slate-500 bg-slate-50 p-2 rounded-lg border border-slate-100">
+                          <div className="text-xs text-slate-500 pl-3 border-l-2 border-slate-200">
                             <strong className="text-slate-700">Faculty Feedback:</strong> {rev.trainerFeedback}
                           </div>
                         )}
@@ -5808,7 +5471,7 @@ export default function StudentPortalPage() {
                 <button
                   type="button"
                   onClick={handleCloseStudio}
-                  className="px-6 py-2.5 rounded-xl bg-[#131313] hover:bg-slate-800 text-white text-xs font-bold uppercase tracking-wider cursor-pointer"
+                  className="px-6 py-2.5 rounded-lg bg-[#EE2C3C] hover:bg-[#d62433] text-white text-xs font-semibold transition-colors cursor-pointer"
                 >
                   Return to Dashboard
                 </button>
@@ -6247,7 +5910,7 @@ export default function StudentPortalPage() {
                             <button
                               type="button"
                               onClick={() => setStudentViewerMode('video')}
-                              className="px-5 py-2.5 rounded-xl bg-[#131313] text-white text-xs font-bold hover:bg-slate-800 transition-all cursor-pointer inline-flex items-center space-x-1.5"
+                              className="px-5 py-2.5 rounded-lg bg-[#EE2C3C] hover:bg-[#d62433] text-white text-xs font-semibold transition-colors cursor-pointer inline-flex items-center space-x-1.5"
                             >
                               <span>▶ Switch to Class Video</span>
                             </button>
@@ -6281,7 +5944,7 @@ export default function StudentPortalPage() {
                       {playerCourse.classes?.length || 0} Lessons
                     </span>
                   </div>
-                  <div className="text-[11px] font-bold text-emerald-600 flex items-center gap-1.5 bg-emerald-50 px-2.5 py-1 rounded-full border border-emerald-100">
+                  <div className="text-[11px] font-semibold text-emerald-600 flex items-center gap-1.5">
                     <span className="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
                     <span>
                       {
@@ -6474,10 +6137,10 @@ export default function StudentPortalPage() {
                               }}
                               className={`w-7 h-7 rounded-full flex items-center justify-center text-xs font-bold transition-all cursor-pointer flex-shrink-0 mt-0.5 ${
                                 isWatched
-                                  ? 'bg-emerald-600 text-white shadow-xs'
+                                  ? 'bg-emerald-600 text-white'
                                   : isCurrent
-                                  ? 'bg-slate-900 text-white shadow-xs'
-                                  : 'bg-slate-100 text-slate-600 border border-slate-200 hover:border-slate-300'
+                                  ? 'bg-[#EE2C3C] text-white'
+                                  : 'bg-white text-slate-600 border border-slate-200 hover:border-slate-300'
                               }`}
                               title={isWatched ? 'Mark as Unwatched' : 'Mark as Completed'}
                             >
@@ -7040,21 +6703,21 @@ export default function StudentPortalPage() {
       {/* MODAL: OFFICIAL FEE RECEIPT & PAYMENT SLIP (Zero Gradients, Zero Icons) */}
       {selectedReceiptForModal && (
         <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-3 sm:p-6 overflow-y-auto">
-          <div className="bg-white rounded-2xl border-2 border-slate-300 shadow-2xl w-full max-w-2xl overflow-hidden flex flex-col">
+          <div className="bg-white rounded-xl border border-slate-200 shadow-2xl w-full max-w-2xl overflow-hidden flex flex-col">
             {/* Modal Header */}
-            <div className="px-6 py-4 border-b border-slate-200 bg-slate-50 flex items-center justify-between">
+            <div className="px-6 py-4 border-b border-slate-200 bg-white flex items-center justify-between">
               <div>
-                <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-[#EE2C3C] block">
+                <span className="text-[11px] font-mono font-semibold uppercase tracking-wider text-[#EE2C3C] block">
                   Official Accounts Document
                 </span>
-                <h3 className="text-base sm:text-lg font-bold text-[#131313]">
+                <h3 className="text-base sm:text-lg font-semibold text-slate-900">
                   Student Fee Receipt &amp; Clearance Voucher
                 </h3>
               </div>
               <button
                 type="button"
                 onClick={() => setSelectedReceiptForModal(null)}
-                className="px-3 py-1.5 rounded-lg border border-slate-300 bg-white hover:bg-slate-100 text-slate-700 text-xs font-bold uppercase tracking-wider cursor-pointer"
+                className="px-3 py-1.5 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-xs font-medium cursor-pointer"
               >
                 Close
               </button>
@@ -7063,7 +6726,7 @@ export default function StudentPortalPage() {
             {/* Receipt Body */}
             <div className="p-6 sm:p-8 space-y-6 bg-white overflow-y-auto max-h-[75vh]">
               {/* Institution Letterhead */}
-              <div className="border-b-2 border-slate-300 pb-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
+              <div className="border-b border-slate-200 pb-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
                 <div>
                   <h4 className="text-lg font-black text-[#131313] tracking-tight">
                     R&amp;D CADD CENTRE &amp; CADDESK
@@ -7132,31 +6795,31 @@ export default function StudentPortalPage() {
                         ₹{studentUser.courseFee.toLocaleString('en-IN')}
                       </td>
                     </tr>
-                    <tr className="bg-emerald-50">
+                    <tr>
                       <td className="px-4 py-3">
-                        <div className="font-bold text-emerald-800">Amount Paid on This Receipt</div>
-                        <div className="text-[11px] text-emerald-700 font-mono">
+                        <div className="font-semibold text-emerald-700">Amount Paid on This Receipt</div>
+                        <div className="text-[11px] text-slate-500 font-mono">
                           Payment Mode: {selectedReceiptForModal.paymentMode} | Ref: {selectedReceiptForModal.refNumber}
                         </div>
                       </td>
-                      <td className="px-4 py-3 text-right font-mono font-black text-emerald-700 text-sm">
+                      <td className="px-4 py-3 text-right font-mono font-bold text-emerald-700 text-sm">
                         ₹{selectedReceiptForModal.amount.toLocaleString('en-IN')}
                       </td>
                     </tr>
                     <tr>
                       <td className="px-4 py-3">
-                        <div className="font-bold text-slate-700">Total Cumulative Paid to Date</div>
+                        <div className="font-semibold text-slate-700">Total Cumulative Paid to Date</div>
                       </td>
-                      <td className="px-4 py-3 text-right font-mono font-bold text-slate-800">
+                      <td className="px-4 py-3 text-right font-mono font-semibold text-slate-800">
                         ₹{studentUser.paidFee.toLocaleString('en-IN')}
                       </td>
                     </tr>
-                    <tr className="bg-amber-50">
+                    <tr>
                       <td className="px-4 py-3">
-                        <div className="font-bold text-amber-800">Remaining Balance Pending</div>
-                        <div className="text-[11px] text-amber-700">Due before capstone submission and final certification</div>
+                        <div className="font-semibold text-amber-700">Remaining Balance Pending</div>
+                        <div className="text-[11px] text-slate-500">Due before capstone submission and final certification</div>
                       </td>
-                      <td className="px-4 py-3 text-right font-mono font-black text-amber-800 text-sm">
+                      <td className="px-4 py-3 text-right font-mono font-bold text-amber-700 text-sm">
                         ₹{studentUser.balanceFee.toLocaleString('en-IN')}
                       </td>
                     </tr>
@@ -7167,7 +6830,8 @@ export default function StudentPortalPage() {
               {/* Verification & Signatory Stamp */}
               <div className="pt-4 border-t border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-xs">
                 <div>
-                  <span className="px-2.5 py-1 rounded bg-emerald-100 text-emerald-800 border border-emerald-300 font-bold uppercase text-[10px]">
+                  <span className="inline-flex items-center gap-1.5 text-emerald-700 font-semibold uppercase text-[11px]">
+                    <span className="w-2 h-2 rounded-full bg-emerald-500" />
                     VERIFIED &amp; CREDITED TO INSTITUTE ACCOUNT
                   </span>
                   <p className="text-[11px] text-slate-500 mt-1">
@@ -7191,7 +6855,7 @@ export default function StudentPortalPage() {
                 <button
                   type="button"
                   onClick={() => window.print()}
-                  className="px-4 py-2 rounded-xl bg-[#131313] hover:bg-slate-800 text-white text-xs font-bold uppercase tracking-wider cursor-pointer"
+                  className="px-4 py-2 rounded-lg bg-[#EE2C3C] hover:bg-[#D71E2E] text-white text-xs font-semibold cursor-pointer"
                 >
                   Print / Save Receipt
                 </button>

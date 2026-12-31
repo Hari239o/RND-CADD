@@ -3945,56 +3945,50 @@ export default function AdminPortalPage() {
     },
   ];
 
-  // MNC Dashboard Menu Helpers (Badge Counts & Icon Theming)
+  // Clean Minimal Inline Menu Counts (Zero Colored Pill Boxes)
   const getAdminNavBadge = (id: string, isActive: boolean) => {
-    const badgeClass = (colorClass: string) =>
-      `text-[11px] font-mono font-bold px-2.5 py-0.5 rounded-full ${
-        isActive ? 'bg-slate-900 text-white shadow-2xs' : colorClass
-      }`;
+    const cls = `text-xs font-medium ${isActive ? 'text-[#EE2C3C]' : 'text-slate-400'}`;
 
     switch (id) {
       case 'Student':
-        return <span className={badgeClass('bg-emerald-50 text-emerald-800')}>{students.length}</span>;
+        return <span className={cls}>{students.length}</span>;
       case 'Courses':
-        return <span className={badgeClass('bg-slate-100 text-slate-800')}>{courses.length}</span>;
+        return <span className={cls}>{courses.length}</span>;
       case 'Certificate':
-        return <span className={badgeClass('bg-amber-50 text-amber-800')}>{certificates.length}</span>;
+        return <span className={cls}>{certificates.length}</span>;
       case 'Ebook':
-        return <span className={badgeClass('bg-slate-100 text-slate-800')}>{ebooks.length}</span>;
+        return <span className={cls}>{ebooks.length}</span>;
       case 'Jobs':
-        return <span className={badgeClass('bg-slate-100 text-slate-800')}>{adminJobs.filter((j) => j.status === 'Active').length}</span>;
+        return <span className={cls}>{adminJobs.filter((j) => j.status === 'Active').length}</span>;
       case 'Offers':
-        return <span className={badgeClass('bg-rose-50 text-rose-800')}>{adminOffers.filter((o) => o.status === 'Active').length}</span>;
+        return <span className={cls}>{adminOffers.filter((o) => o.status === 'Active').length}</span>;
       case 'Live':
-        return (
-          <span className={`text-[10px] font-bold px-2.5 py-0.5 rounded-full flex items-center gap-1 ${
-            liveSession?.status === 'Live Now'
-              ? 'bg-emerald-500 text-white animate-pulse'
-              : isActive
-              ? 'bg-slate-900 text-white shadow-2xs'
-              : 'bg-slate-100 text-slate-700'
-          }`}>
-            {liveSession?.status === 'Live Now' && <span className="w-1.5 h-1.5 rounded-full bg-white animate-ping" />}
-            {liveSession?.status === 'Live Now' ? 'LIVE' : (liveSession?.status === 'Scheduled' ? 'SOON' : '0')}
-          </span>
-        );
+        if (liveSession?.status === 'Live Now') {
+          return (
+            <span className="text-[11px] font-bold text-emerald-600 flex items-center gap-1">
+              <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-ping" />
+              LIVE
+            </span>
+          );
+        }
+        return liveSession?.status === 'Scheduled' ? <span className={cls}>Soon</span> : null;
       case 'Support': {
         const pending = adminTickets.filter((t) => t.status !== 'Resolved').length;
-        return <span className={badgeClass('bg-amber-50 text-amber-800')}>{pending}</span>;
+        return pending > 0 ? <span className={cls}>{pending}</span> : null;
       }
       case 'Assignments':
-        return <span className={badgeClass('bg-emerald-50 text-emerald-800')}>{adminAssignments.length}</span>;
+        return <span className={cls}>{adminAssignments.length}</span>;
       case 'Reviews':
-        return <span className={badgeClass('bg-amber-50 text-amber-800')}>{adminReviews.length}</span>;
+        return <span className={cls}>{adminReviews.length}</span>;
       case 'CMS':
-        return <span className={badgeClass('bg-slate-100 text-slate-800 font-bold')}>Live</span>;
+        return null;
       default:
         return null;
     }
   };
 
   const getAdminIconBg = (id: string, isActive: boolean) => {
-    return 'w-6 h-6 flex items-center justify-center shrink-0 text-slate-900';
+    return `w-5 h-5 flex items-center justify-center shrink-0 ${isActive ? 'text-[#EE2C3C]' : 'text-slate-500'}`;
   };
 
   // Grouped Navigation for MNC Corporate Structure
@@ -4059,12 +4053,12 @@ export default function AdminPortalPage() {
       )}
 
       {/* MOBILE STICKY TOP BAR (< md) */}
-      <div className="md:hidden sticky top-0 z-40 bg-white border-b-2 border-[#E2E8F0] px-3.5 py-2.5 flex items-center justify-between shadow-xs">
+      <div className="md:hidden sticky top-0 z-40 bg-white border-b border-slate-200 px-3.5 py-2.5 flex items-center justify-between">
         <div className="flex items-center space-x-2.5 min-w-0">
           <Link href="/" className="flex items-center shrink-0">
             <img src="/logo.png" alt="RND CADD" className="h-8 w-auto object-contain" />
           </Link>
-          <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-[#EE2C3C] text-white tracking-wider uppercase">
+          <span className="text-[11px] font-bold text-[#EE2C3C] tracking-wider uppercase">
             ADMIN
           </span>
         </div>
@@ -4072,24 +4066,24 @@ export default function AdminPortalPage() {
         <div className="flex items-center gap-2">
           <Link
             href="/"
-            className="px-3 py-1.5 text-[11px] font-bold text-slate-700 bg-slate-100 hover:bg-slate-200 rounded-xl transition-colors shadow-2xs"
+            className="px-3 py-1.5 text-xs font-medium text-slate-700 bg-white border border-slate-200 hover:bg-slate-50 rounded-lg transition-colors"
           >
             Site
           </Link>
           <button
             type="button"
             onClick={() => setIsMobileNavOpen(!isMobileNavOpen)}
-            className="w-10 h-10 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 flex items-center justify-center cursor-pointer shadow-2xs active:scale-95 transition-all"
+            className="w-9 h-9 rounded-lg bg-white border border-slate-200 hover:bg-slate-50 text-slate-700 flex items-center justify-center cursor-pointer active:scale-95 transition-all"
             aria-label={isMobileNavOpen ? 'Close Navigation Menu' : 'Open Navigation Menu'}
             aria-expanded={isMobileNavOpen}
           >
-            <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.2}>
+            <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
               {isMobileNavOpen ? (
                 <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
               ) : (
                 <>
-                  <rect x="3" y="3" width="18" height="18" rx="3" stroke="currentColor" strokeWidth={2.2} />
-                  <path strokeLinecap="round" strokeLinejoin="round" d="M15 3v18" stroke="currentColor" strokeWidth={2.2} />
+                  <rect x="3" y="3" width="18" height="18" rx="3" stroke="currentColor" strokeWidth={2} />
+                  <path strokeLinecap="round" strokeLinejoin="round" d="M15 3v18" stroke="currentColor" strokeWidth={2} />
                 </>
               )}
             </svg>
@@ -4097,61 +4091,38 @@ export default function AdminPortalPage() {
         </div>
       </div>
 
-      {/* MOBILE DRAWER (< md) - MNC Executive Admin Drawer with Border Radius */}
+      {/* MOBILE DRAWER (< md) - Simple Clean Admin Drawer */}
       {isMobileNavOpen && (
         <div className="fixed inset-0 z-50 md:hidden flex animate-fadeIn">
           <div
-            className="fixed inset-0 bg-black/50 backdrop-blur-xs transition-opacity"
+            className="fixed inset-0 bg-black/40 transition-opacity"
             onClick={() => setIsMobileNavOpen(false)}
           />
-          <div className="relative w-full max-w-[320px] sm:max-w-xs bg-white h-full z-10 flex flex-col justify-between p-5 overflow-y-auto no-scrollbar scrollbar-none [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden safe-pb shadow-2xl rounded-r-3xl border-r border-slate-200/90 animate-in slide-in-from-left duration-300">
+          <div className="relative w-full max-w-[300px] sm:max-w-xs bg-white h-full z-10 flex flex-col justify-between p-4 overflow-y-auto no-scrollbar scrollbar-none [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden safe-pb shadow-xl border-r border-slate-200 animate-in slide-in-from-left duration-300">
             <div>
-              <div className="flex items-center justify-between pb-4 border-b border-slate-200">
+              <div className="flex items-center justify-between pb-4 mb-4 border-b border-slate-200">
                 <div className="flex items-center gap-2.5">
-                  <img src="/logo.png" alt="RND CADD" className="h-9 w-auto object-contain" />
+                  <img src="/logo.png" alt="RND CADD" className="h-8 w-auto object-contain" />
                   <div>
-                    <h3 className="text-xs font-black text-slate-900 leading-tight">ADMIN CONTROL</h3>
-                    <span className="text-[10px] text-slate-500 font-medium">Ameerpet Campus</span>
+                    <h3 className="text-xs font-bold text-slate-900 leading-tight">{adminUser.name}</h3>
+                    <span className="text-[11px] text-slate-500">Admin &bull; Ameerpet Campus</span>
                   </div>
                 </div>
                 <button
                   onClick={() => setIsMobileNavOpen(false)}
-                  className="w-8 h-8 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center font-bold text-lg active:scale-95 transition-all cursor-pointer"
+                  className="w-7 h-7 rounded-full text-slate-500 hover:text-slate-800 hover:bg-slate-100 flex items-center justify-center font-medium text-lg cursor-pointer"
                   aria-label="Close Menu"
                 >
                   &times;
                 </button>
               </div>
 
-              {/* Admin Info - MNC Executive Profile Card */}
-              <div className="p-3.5 my-3.5 rounded-2xl bg-slate-900 text-white shadow-md border border-slate-700 flex items-center gap-3">
-                <div className="w-11 h-11 rounded-xl bg-[#EE2C3C] text-white flex items-center justify-center font-extrabold text-sm shadow-xs flex-shrink-0">
-                  {adminUser.name ? adminUser.name.split(' ').map((n: string) => n[0]).join('').slice(0, 2).toUpperCase() : 'AD'}
-                </div>
-                <div className="min-w-0 flex-1">
-                  <div className="flex items-center justify-between gap-1">
-                    <h4 className="text-xs font-extrabold text-white truncate tracking-tight">{adminUser.name}</h4>
-                    <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse flex-shrink-0" title="Active Admin Console" />
-                  </div>
-                  <p className="text-[11px] text-slate-300 truncate mt-0.5 font-mono">{adminUser.email}</p>
-                  <div className="flex items-center gap-1.5 mt-1">
-                    <span className="text-[9px] font-black uppercase tracking-wider px-1.5 py-0.5 rounded bg-white/15 text-white">
-                      Executive Admin
-                    </span>
-                    <span className="text-[9px] font-semibold text-slate-400 truncate">
-                      • Ameerpet Campus
-                    </span>
-                  </div>
-                </div>
-              </div>
-
-              {/* Categorized MNC Navigation Items */}
+              {/* Clean Minimal Navigation Items */}
               <div className="space-y-4">
                 {adminNavSections.map((sec, sIdx) => (
-                  <div key={sIdx} className="space-y-1">
-                    <div className="px-3 py-1 text-[10px] font-black uppercase tracking-widest text-slate-400 flex items-center justify-between">
-                      <span>{sec.category}</span>
-                      <span className="w-8 h-px bg-slate-200" />
+                  <div key={sIdx} className="space-y-0.5">
+                    <div className="px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-slate-400">
+                      {sec.category}
                     </div>
                     {sec.items.map((item) => {
                       const isActive = activeTab === item.id;
@@ -4162,17 +4133,17 @@ export default function AdminPortalPage() {
                             setActiveTab(item.id);
                             setIsMobileNavOpen(false);
                           }}
-                          className={`w-full flex items-center justify-between px-3.5 py-3 rounded-xl text-sm font-bold transition-all text-left cursor-pointer ${
+                          className={`w-full flex items-center justify-between px-3 py-2.5 rounded-lg text-sm transition-colors text-left cursor-pointer ${
                             isActive
-                              ? 'bg-white text-slate-950 font-extrabold shadow-xs border border-slate-200/90 ring-1 ring-slate-100'
-                              : 'text-slate-700 hover:bg-slate-50 hover:text-slate-950 active:bg-slate-100/70 font-semibold'
+                              ? 'bg-rose-50/70 text-[#EE2C3C] font-semibold'
+                              : 'text-slate-700 hover:bg-slate-50 hover:text-slate-900 font-medium'
                           }`}
                         >
                           <span className="flex items-center gap-3 min-w-0">
-                            <span className="w-6 h-6 flex items-center justify-center shrink-0 text-slate-900">
+                            <span className={`w-5 h-5 flex items-center justify-center shrink-0 ${isActive ? 'text-[#EE2C3C]' : 'text-slate-500'}`}>
                               {item.icon}
                             </span>
-                            <span className="truncate text-sm font-bold text-slate-900">{item.label}</span>
+                            <span className="truncate text-sm">{item.label}</span>
                           </span>
                           <div className="flex items-center gap-2 flex-shrink-0">
                             {getAdminNavBadge(item.id, isActive)}
@@ -4188,7 +4159,7 @@ export default function AdminPortalPage() {
             <div className="pt-4 border-t border-slate-200 mt-6">
               <button
                 onClick={handleLogout}
-                className="w-full py-2.5 px-4 rounded-xl text-xs font-bold text-white bg-[#EE2C3C] hover:bg-[#D71E2E] block text-center"
+                className="w-full py-2.5 px-4 rounded-lg text-xs font-semibold text-white bg-[#EE2C3C] hover:bg-[#D71E2E] block text-center cursor-pointer"
               >
                 Sign Out
               </button>
@@ -4197,37 +4168,34 @@ export default function AdminPortalPage() {
         </div>
       )}
 
-      {/* LEFT SIDEBAR - FIXED & IMMOBILE (Pointers locked to viewport, does not move when scrolling) */}
-      <aside className="hidden md:flex w-full md:w-80 md:fixed md:top-0 md:left-0 md:bottom-0 md:h-screen bg-[#FFFFFF] border-r-2 border-[#E2E8F0] flex-col justify-between shadow-md z-30 flex-shrink-0">
+      {/* LEFT SIDEBAR - FIXED & CLEAN */}
+      <aside className="hidden md:flex w-full md:w-72 md:fixed md:top-0 md:left-0 md:bottom-0 md:h-screen bg-white border-r border-slate-200 flex-col justify-between z-30 flex-shrink-0">
         <div className="flex flex-col flex-1 min-h-0 overflow-hidden">
           {/* Top Logo Container */}
-          <div className="p-4 sm:p-5 border-b-2 border-[#E2E8F0] bg-[#FFFFFF] flex items-center justify-between flex-shrink-0">
+          <div className="p-4 sm:p-5 border-b border-slate-200 bg-white flex items-center justify-between flex-shrink-0">
             <Link href="/" className="flex items-center space-x-2">
               <img
                 src="/logo.png"
                 alt="RND CADD"
-                className="h-12 w-auto object-contain"
+                className="h-10 w-auto object-contain"
               />
             </Link>
-            <span className="px-2.5 py-0.5 rounded-lg text-xs font-bold bg-[#EE2C3C] text-white tracking-wider uppercase shadow-2xs">ADMIN</span>
+            <span className="text-[11px] font-bold text-[#EE2C3C] tracking-wider uppercase">ADMIN</span>
           </div>
 
           {/* Admin Identity */}
-          <div className="px-5 py-3 border-b-2 border-[#E2E8F0] bg-[#F8FAFC] flex-shrink-0">
-            <h2 className="text-lg font-black text-[#131313] truncate">{adminUser.name}</h2>
-            <span className="text-sm font-semibold text-[#64748B] block truncate mt-0.5">{adminUser.email}</span>
-            <div className="mt-1.5 inline-block px-2.5 py-0.5 rounded-md bg-[#F1F5F9] border border-[#CBD5E1] text-sm font-semibold font-bold text-[#131313]">
-              Ameerpet Main Campus
-            </div>
+          <div className="px-5 py-3.5 border-b border-slate-200 bg-white flex-shrink-0">
+            <h2 className="text-base font-bold text-slate-900 truncate">{adminUser.name}</h2>
+            <span className="text-xs text-slate-500 block truncate mt-0.5">{adminUser.email}</span>
+            <span className="text-xs text-slate-400 block mt-0.5">Ameerpet Main Campus</span>
           </div>
 
-          {/* Sidebar Navigation Items - MNC Corporate Grouped Design */}
-          <nav className="flex-1 px-3 py-3 space-y-4 overflow-y-auto no-scrollbar scrollbar-none [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden">
+          {/* Sidebar Navigation Items - Simple & Pleasant */}
+          <nav className="flex-1 px-3 py-4 space-y-5 overflow-y-auto no-scrollbar scrollbar-none [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden">
             {adminNavSections.map((sec, sIdx) => (
-              <div key={sIdx} className="space-y-1">
-                <div className="px-3 py-1 text-[10px] font-black uppercase tracking-widest text-slate-400 flex items-center justify-between">
-                  <span>{sec.category}</span>
-                  <span className="w-10 h-px bg-slate-200" />
+              <div key={sIdx} className="space-y-0.5">
+                <div className="px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-slate-400">
+                  {sec.category}
                 </div>
                 {sec.items.map((item) => {
                   const isActive = activeTab === item.id;
@@ -4235,17 +4203,17 @@ export default function AdminPortalPage() {
                     <button
                       key={item.id}
                       onClick={() => setActiveTab(item.id)}
-                      className={`w-full flex items-center justify-between px-3.5 py-3 rounded-xl text-sm font-bold transition-all text-left cursor-pointer ${
+                      className={`w-full flex items-center justify-between px-3 py-2.5 rounded-lg text-sm transition-colors text-left cursor-pointer ${
                         isActive
-                          ? 'bg-white text-slate-950 font-extrabold shadow-xs border border-slate-200/90 ring-1 ring-slate-100'
-                          : 'text-slate-700 hover:bg-slate-50 hover:text-slate-950 active:bg-slate-100/70 font-semibold'
+                          ? 'bg-rose-50/70 text-[#EE2C3C] font-semibold'
+                          : 'text-slate-700 hover:bg-slate-50 hover:text-slate-900 font-medium'
                       }`}
                     >
                       <span className="flex items-center space-x-3 min-w-0">
-                        <span className="w-6 h-6 flex items-center justify-center shrink-0 text-slate-900">
+                        <span className={`w-5 h-5 flex items-center justify-center shrink-0 ${isActive ? 'text-[#EE2C3C]' : 'text-slate-500'}`}>
                           {item.icon}
                         </span>
-                        <span className="truncate text-sm font-bold text-slate-900">{item.label}</span>
+                        <span className="truncate text-sm">{item.label}</span>
                       </span>
                       <div className="flex items-center gap-2 flex-shrink-0">
                         {getAdminNavBadge(item.id, isActive)}
@@ -4258,11 +4226,11 @@ export default function AdminPortalPage() {
           </nav>
         </div>
 
-        {/* Bottom Section - Professional Sign Out Button */}
-        <div className="p-4 border-t border-slate-200 bg-white flex-shrink-0">
+        {/* Bottom Section - Clean Sign Out Button */}
+        <div className="p-3.5 border-t border-slate-200 bg-white flex-shrink-0">
           <button
             onClick={handleLogout}
-            className="w-full flex items-center justify-center py-2.5 px-4 rounded-xl text-sm sm:text-base font-semibold text-[#2B2B2B] bg-slate-50 hover:bg-rose-50 hover:text-rose-600 border border-slate-200 hover:border-rose-200 shadow-2xs transition-all cursor-pointer"
+            className="w-full flex items-center justify-center py-2.5 px-4 rounded-lg text-xs font-semibold text-slate-700 bg-white hover:bg-rose-50/50 hover:text-[#EE2C3C] border border-slate-200 hover:border-rose-200 transition-colors cursor-pointer"
           >
             Sign Out
           </button>
@@ -4270,7 +4238,7 @@ export default function AdminPortalPage() {
       </aside>
 
       {/* RIGHT MAIN CONTENT AREA - SCROLLS INDEPENDENTLY */}
-      <main className="flex-1 md:ml-80 flex flex-col min-h-0 md:h-screen overflow-y-auto">
+      <main className="flex-1 md:ml-72 flex flex-col min-h-0 md:h-screen overflow-y-auto">
         {/* Top Header Bar - Clean & Professional */}
         {activeTab !== 'Courses' && activeTab !== 'CMS' && (
           <header className="bg-white border-b border-slate-200 px-4 sm:px-8 py-4 sm:py-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
@@ -4365,121 +4333,85 @@ export default function AdminPortalPage() {
         {/* Dynamic Body Content */}
         <div className="p-3.5 sm:p-8 flex-1 space-y-5 sm:space-y-6">
 
-          {/* TAB 1: STUDENT (Clean Enterprise Data Table, Stats & Pleasant Buttons) */}
+          {/* TAB 1: STUDENT (Clean Simple Summary Bar + Enterprise Table) */}
           {activeTab === 'Student' && (
             <div className="space-y-6">
-              {/* Dynamic Live Statistics Cards */}
-              <div className="grid grid-cols-1 xs:grid-cols-2 sm:grid-cols-2 lg:grid-cols-5 gap-3 sm:gap-4">
-                <div className="bg-white p-5 rounded-xl border border-slate-200 shadow-sm">
-                  <span className="text-xs sm:text-sm font-bold text-[#666666] uppercase tracking-wider block">
-                    Total Students
-                  </span>
-                  <span className="text-3xl sm:text-4xl font-extrabold text-[#131313] block mt-1">
-                    {totalStudentsCount}
-                  </span>
-                  <span className="text-xs sm:text-sm text-slate-400 block mt-0.5 font-medium">
-                    Registered Trainees
-                  </span>
+              {/* Single Unified Clean Summary Strip (Replaces 5 separate floating boxes) */}
+              <div className="bg-white rounded-xl border border-slate-200 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 divide-y sm:divide-y-0 sm:divide-x divide-slate-100">
+                <div className="p-4 sm:p-5">
+                  <span className="text-xs font-medium text-slate-500 block">Total Students</span>
+                  <span className="text-2xl sm:text-3xl font-bold text-slate-900 block mt-1">{totalStudentsCount}</span>
                 </div>
 
-                <div className="bg-white p-5 rounded-xl border border-slate-200 shadow-sm">
-                  <span className="text-xs sm:text-sm font-bold text-[#666666] uppercase tracking-wider block">
-                    Active Access
-                  </span>
-                  <span className="text-3xl sm:text-4xl font-extrabold text-emerald-600 block mt-1">
-                    {activeStudentsCount}
-                  </span>
-                  <span className="text-xs sm:text-sm text-slate-400 block mt-0.5 font-medium">
-                    Live Workstations
-                  </span>
+                <div className="p-4 sm:p-5">
+                  <span className="text-xs font-medium text-slate-500 block">Active Access</span>
+                  <span className="text-2xl sm:text-3xl font-bold text-emerald-600 block mt-1">{activeStudentsCount}</span>
                 </div>
 
-                <div className="bg-white p-5 rounded-xl border border-slate-200 shadow-sm">
-                  <span className="text-xs sm:text-sm font-bold text-[#666666] uppercase tracking-wider block">
-                    Revoked Access
-                  </span>
-                  <span className="text-3xl sm:text-4xl font-extrabold text-rose-600 block mt-1">
-                    {revokedStudentsCount}
-                  </span>
-                  <span className="text-xs sm:text-sm text-slate-400 block mt-0.5 font-medium">
-                    Access Suspended
-                  </span>
+                <div className="p-4 sm:p-5">
+                  <span className="text-xs font-medium text-slate-500 block">Revoked Access</span>
+                  <span className="text-2xl sm:text-3xl font-bold text-rose-600 block mt-1">{revokedStudentsCount}</span>
                 </div>
 
-                <div className="bg-white p-5 rounded-xl border border-slate-200 shadow-sm">
-                  <span className="text-xs sm:text-sm font-bold text-[#666666] uppercase tracking-wider block">
-                    Fees Collected
-                  </span>
-                  <span className="text-2xl sm:text-3xl font-extrabold text-[#131313] block mt-1">
+                <div className="p-4 sm:p-5">
+                  <span className="text-xs font-medium text-slate-500 block">Fees Collected</span>
+                  <span className="text-2xl font-bold text-slate-900 block mt-1">
                     Rs {totalFeesCollected.toLocaleString()}
                   </span>
-                  <span className="text-xs sm:text-sm text-slate-400 block mt-0.5 font-medium">
-                    Verified Invoices
-                  </span>
                 </div>
 
-                <div className="bg-white p-5 rounded-xl border border-slate-200 shadow-sm col-span-2 lg:col-span-1">
-                  <span className="text-xs sm:text-sm font-bold text-[#666666] uppercase tracking-wider block">
-                    Balance Due
-                  </span>
-                  <span className="text-2xl sm:text-3xl font-extrabold text-amber-600 block mt-1">
+                <div className="p-4 sm:p-5 col-span-2 sm:col-span-1">
+                  <span className="text-xs font-medium text-slate-500 block">Balance Due</span>
+                  <span className="text-2xl font-bold text-amber-600 block mt-1">
                     Rs {totalPendingFees.toLocaleString()}
-                  </span>
-                  <span className="text-xs sm:text-sm text-slate-400 block mt-0.5 font-medium">
-                    Pending Dues
                   </span>
                 </div>
               </div>
 
               {/* Student Registry Table */}
-              <div className="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
+              <div className="bg-white rounded-xl border border-slate-200 overflow-hidden">
                 {/* Search & Filter Controls Toolbar */}
                 <div className="p-4 sm:p-5 border-b border-slate-200 bg-white flex flex-col md:flex-row md:items-center justify-between gap-3">
-                  <div>
-                    <h3 className="text-lg font-bold text-[#131313]">
-                      Student Directory ({students.length})
-                    </h3>
-                    
-                  </div>
+                  <h3 className="text-base sm:text-lg font-bold text-slate-900">
+                    Student Directory ({students.length})
+                  </h3>
 
-                  <div className="flex flex-wrap items-center gap-3">
-                    {/* Search box */}
+                  <div className="flex flex-wrap items-center gap-2.5">
                     <input
                       type="text"
                       value={searchQuery}
                       onChange={(e) => setSearchQuery(e.target.value)}
                       placeholder="Search student, ID, course..."
-                      className="px-3.5 py-2 rounded-lg border border-slate-300 text-sm font-medium bg-white w-full sm:w-64 focus:outline-none focus:ring-1 focus:ring-slate-500 text-[#131313]"
+                      className="px-3.5 py-2 rounded-lg border border-slate-200 text-xs sm:text-sm bg-white w-full sm:w-64 focus:outline-none focus:border-[#EE2C3C] text-slate-900"
                     />
 
-                    {/* Filter buttons */}
-                    <div className="inline-flex rounded-lg border border-slate-200 bg-slate-50 p-0.5 text-xs sm:text-sm font-medium w-full sm:w-auto overflow-x-auto justify-between sm:justify-start">
+                    <div className="flex items-center gap-1.5 text-xs font-semibold">
                       <button
                         onClick={() => setStatusFilter('all')}
-                        className={`px-3.5 py-1.5 rounded-md transition-colors cursor-pointer ${
+                        className={`px-3 py-1.5 rounded-lg transition-colors cursor-pointer ${
                           statusFilter === 'all'
-                            ? 'bg-[#131313] text-white font-semibold'
-                            : 'text-slate-600 hover:bg-slate-100'
+                            ? 'bg-rose-50 text-[#EE2C3C] border border-rose-200'
+                            : 'bg-white border border-slate-200 text-slate-600 hover:bg-slate-50'
                         }`}
                       >
                         All ({students.length})
                       </button>
                       <button
                         onClick={() => setStatusFilter('active')}
-                        className={`px-3.5 py-1.5 rounded-md transition-colors cursor-pointer ${
+                        className={`px-3 py-1.5 rounded-lg transition-colors cursor-pointer ${
                           statusFilter === 'active'
-                            ? 'bg-[#131313] text-white font-semibold'
-                            : 'text-slate-600 hover:bg-slate-100'
+                            ? 'bg-rose-50 text-[#EE2C3C] border border-rose-200'
+                            : 'bg-white border border-slate-200 text-slate-600 hover:bg-slate-50'
                         }`}
                       >
                         Active ({activeStudentsCount})
                       </button>
                       <button
                         onClick={() => setStatusFilter('revoked')}
-                        className={`px-3.5 py-1.5 rounded-md transition-colors cursor-pointer ${
+                        className={`px-3 py-1.5 rounded-lg transition-colors cursor-pointer ${
                           statusFilter === 'revoked'
-                            ? 'bg-[#131313] text-white font-semibold'
-                            : 'text-slate-600 hover:bg-slate-100'
+                            ? 'bg-rose-50 text-[#EE2C3C] border border-rose-200'
+                            : 'bg-white border border-slate-200 text-slate-600 hover:bg-slate-50'
                         }`}
                       >
                         Revoked ({revokedStudentsCount})
@@ -4577,59 +4509,49 @@ export default function AdminPortalPage() {
                                 </span>
                               </td>
 
-                              {/* Assigned Courses */}
+                              {/* Assigned Courses (Clean Inline Text, Zero Colored Boxes) */}
                               <td className="py-4 px-5 max-w-xs">
-                                <div className="flex flex-wrap gap-1.5">
+                                <div className="text-xs sm:text-sm font-medium text-slate-800">
                                   {stu.assignedCourses && stu.assignedCourses.length > 0 ? (
-                                    stu.assignedCourses.map((course, idx) => (
-                                      <span
-                                        key={idx}
-                                        className="inline-block px-3 py-1 rounded-md text-xs sm:text-sm font-semibold bg-slate-100 text-[#131313] border border-slate-200"
-                                      >
-                                        {course}
-                                      </span>
-                                    ))
+                                    stu.assignedCourses.join(', ')
                                   ) : (
-                                    <span className="inline-block px-2.5 py-1 rounded-md text-xs font-semibold bg-amber-50 text-amber-800 border border-amber-200">
-                                      Not Enrolled
-                                    </span>
+                                    <span className="text-amber-600 font-medium">Not Enrolled</span>
                                   )}
                                 </div>
                               </td>
 
                               {/* College & Education */}
                               <td className="py-4 px-5">
-                                <div className="text-[#131313] text-sm sm:text-base font-semibold">
+                                <div className="text-slate-900 text-sm font-semibold">
                                   {stu.college && stu.college !== '-' ? stu.college : 'Engineering College'}
                                 </div>
-                                <div className="text-[#666666] text-xs sm:text-sm mt-0.5">
+                                <div className="text-slate-500 text-xs mt-0.5">
                                   {stu.qualification && stu.qualification !== '-' ? stu.qualification : 'CAD Trainee'} &bull; {stu.residence && stu.residence !== '-' ? stu.residence : 'Hyderabad'}
                                 </div>
                               </td>
 
-                              {/* Fees */}
+                              {/* Fees (Clean Status Text with Subtle Dot, Zero Pill Boxes) */}
                               <td className="py-4 px-5">
                                 {stu.assignedCourses && stu.assignedCourses.length > 0 ? (
                                   <>
-                                    <div className="font-bold text-[#131313] text-sm sm:text-base">
+                                    <div className="font-semibold text-slate-900 text-sm">
                                       Paid: Rs {stu.paidFee.toLocaleString()}
                                     </div>
                                     {stu.balanceFee > 0 ? (
-                                      <div className="text-xs sm:text-sm text-amber-600 font-semibold mt-0.5">
+                                      <div className="text-xs text-amber-600 font-medium mt-0.5">
                                         Due: Rs {stu.balanceFee.toLocaleString()}
                                       </div>
                                     ) : (
-                                      <span className="inline-block px-2.5 py-0.5 rounded-full text-xs sm:text-sm font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200 mt-0.5">
+                                      <div className="text-xs text-emerald-600 font-medium mt-0.5 flex items-center gap-1.5">
+                                        <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
                                         Paid in Full
-                                      </span>
+                                      </div>
                                     )}
                                   </>
                                 ) : (
-                                  <div>
-                                    <span className="inline-block px-2.5 py-0.5 rounded-full text-xs font-medium bg-slate-100 text-slate-600 border border-slate-200">
-                                      No Active Enrollment
-                                    </span>
-                                  </div>
+                                  <span className="text-xs text-slate-400">
+                                    No Active Enrollment
+                                  </span>
                                 )}
                               </td>
 
@@ -4675,28 +4597,27 @@ export default function AdminPortalPage() {
             </div>
           )}
 
-          {/* TAB 2: COURSES (6 Main Folders Cards View -> Click to Drill-down to Courses) */}
+          {/* TAB 2: COURSES (Clean Simple Folder & Course Grid) */}
           {activeTab === 'Courses' && (
             <div className="space-y-6">
-              {/* LEVEL 1: FOLDER CARDS DIRECTORY VIEW (When currentFolderView is null) */}
+              {/* LEVEL 1: FOLDER CARDS DIRECTORY VIEW */}
               {currentFolderView === null ? (
                 <div className="space-y-6">
-                  {/* Directory Header with Quick Actions */}
-                  <div className="bg-[#FFFFFF] p-6 sm:p-8 rounded-2xl border-2 border-[#E2E8F0] shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-4">
+                  {/* Simple Direct Header (No Heavy Wrapper Box) */}
+                  <div className="pb-4 border-b border-slate-200 flex flex-col md:flex-row md:items-center justify-between gap-4">
                     <div>
-                      <h3 className="text-xl sm:text-2xl font-bold text-[#131313]">Courses &amp; Curriculum</h3>
+                      <h3 className="text-xl sm:text-2xl font-bold text-slate-900">Courses &amp; Curriculum</h3>
                     </div>
 
-                    <div className="flex flex-wrap items-center gap-3">
+                    <div className="flex flex-wrap items-center gap-2.5">
                       <button
                         onClick={() => {
                           setCurrentFolderView('all');
                           setCourseSearchQuery('');
                         }}
-                        className="px-4 py-2.5 rounded-xl border-2 border-[#CBD5E1] bg-[#FFFFFF] hover:bg-[#F1F5F9] text-[#131313] text-xs font-black uppercase tracking-wider transition-all shadow-sm flex items-center space-x-2"
+                        className="px-4 py-2 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-xs font-semibold transition-colors cursor-pointer"
                       >
-                        
-                        <span>VIEW ALL ({courses.length}) COURSES</span>
+                        View All ({courses.length}) Courses
                       </button>
                       {courses.length > 0 && (
                         <button
@@ -4721,21 +4642,21 @@ export default function AdminPortalPage() {
                               alert('Failed to connect to database to delete courses.');
                             }
                           }}
-                          className="px-4 py-2.5 rounded-xl border-2 border-rose-200 bg-rose-50 hover:bg-rose-600 text-rose-600 hover:text-white text-xs font-black uppercase tracking-wider transition-all shadow-sm flex items-center space-x-1.5 cursor-pointer"
+                          className="px-4 py-2 rounded-lg border border-slate-200 bg-white hover:bg-rose-50 hover:border-rose-200 text-rose-600 text-xs font-semibold transition-colors cursor-pointer"
                         >
-                          <span>DELETE ALL COURSES</span>
+                          Delete All Courses
                         </button>
                       )}
                       <button
                         onClick={() => setShowAddFolderModal(true)}
-                        className="px-5 py-2.5 rounded-xl bg-[#EE2C3C] hover:bg-[#D71E2E] text-[#FFFFFF] text-xs font-black uppercase tracking-wider shadow-md transition-all flex items-center space-x-1.5 cursor-pointer"
+                        className="px-4 py-2 rounded-lg bg-[#EE2C3C] hover:bg-[#D71E2E] text-white text-xs font-semibold transition-colors cursor-pointer"
                       >
-                        <span>+ CREATE FOLDER</span>
+                        + Create Folder
                       </button>
                       <Link
                         href="/"
                         target="_blank"
-                        className="px-4 py-2.5 rounded-xl border-2 border-[#CBD5E1] bg-[#FFFFFF] hover:bg-[#F8FAFC] text-xs font-bold text-[#131313] transition-all"
+                        className="px-4 py-2 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-xs font-semibold text-slate-700 transition-colors"
                       >
                         View Live Site &rarr;
                       </Link>
@@ -4743,7 +4664,7 @@ export default function AdminPortalPage() {
                   </div>
 
                   {/* Discipline Folder Cards Grid */}
-                  <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                  <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
                     {foldersList.map((folder) => {
                       const folderCourses = courses.filter((c) => c.folder === folder.id);
                       const count = folderCourses.length;
@@ -4751,61 +4672,47 @@ export default function AdminPortalPage() {
                       return (
                         <div
                           key={folder.id}
-                          className="bg-white rounded-3xl border border-slate-200/90 shadow-xs hover:shadow-xl transition-all duration-300 flex flex-col justify-between overflow-hidden group"
+                          className="bg-white rounded-xl border border-slate-200 hover:border-slate-300 transition-all flex flex-col justify-between overflow-hidden group"
                         >
                           <div>
-                            {/* Card Banner Image with Floating Circular Badge */}
-                            <div className="relative h-44 w-full overflow-hidden bg-slate-100">
+                            <div className="relative h-40 w-full overflow-hidden bg-slate-100">
                               <img
                                 src={folder.image}
                                 alt={folder.name}
                                 className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                               />
-
-                              {/* Floating Circular Badge Overlapping Bottom Right */}
-                              <div className="absolute -bottom-5 right-5 w-12 h-12 rounded-full bg-white shadow-md border border-slate-100 flex items-center justify-center p-1 z-10">
-                                <div className="w-full h-full rounded-full bg-slate-50 flex items-center justify-center text-[10px] font-black text-[#131313] tracking-tighter">
-                                  {folder.logoText || 'CADD'}
-                                </div>
-                              </div>
                             </div>
 
-                            {/* Card Content Body */}
-                            <div className="p-6 pt-5 space-y-3.5">
-                              {/* Sub-heading / Partner Info */}
-                              <div className="text-xs font-semibold text-slate-500 uppercase tracking-wide">
-                                {folder.partner}
+                            <div className="p-5 space-y-2">
+                              <div className="flex items-center justify-between text-xs text-slate-500">
+                                <span className="font-medium uppercase tracking-wide truncate">{folder.partner}</span>
+                                <span className="font-semibold text-slate-700 shrink-0">
+                                  {count} {count === 1 ? 'Course' : 'Courses'}
+                                </span>
                               </div>
 
-                              {/* Folder / Discipline Title */}
-                              <h4 className="text-lg font-bold text-[#131313] leading-snug group-hover:text-[#EE2C3C] transition-colors line-clamp-2">
+                              <h4 className="text-base sm:text-lg font-bold text-slate-900 leading-snug group-hover:text-[#EE2C3C] transition-colors line-clamp-2">
                                 {folder.name}
                               </h4>
 
-                              {/* Discipline Status & Course Count */}
-                              <div className="pt-1 flex items-center justify-between text-xs font-semibold text-slate-500">
-                                <span className="flex items-center space-x-1.5">
-                                  <span className="w-2 h-2 rounded-full bg-emerald-500"></span>
-                                  <span>{folder.shortName || folder.name}</span>
-                                </span>
-                                <span className="font-mono text-slate-600 bg-slate-100 px-2.5 py-1 rounded-md text-[11px] font-bold">
-                                  📁 {count} {count === 1 ? 'Course' : 'Courses'}
-                                </span>
+                              <div className="flex items-center gap-1.5 text-xs text-slate-500">
+                                <span className="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+                                <span>{folder.shortName || folder.name}</span>
                               </div>
                             </div>
                           </div>
 
                           {/* Card Bottom: View Courses & Delete Folder */}
-                          <div className="p-6 pt-0 flex items-center gap-2.5">
+                          <div className="p-5 pt-0 flex items-center gap-2">
                             <button
                               type="button"
                               onClick={() => {
                                 setCurrentFolderView(folder.id);
                                 setCourseSearchQuery('');
                               }}
-                              className="flex-1 py-2.5 px-4 rounded-full border border-slate-300 hover:border-[#EE2C3C] bg-white hover:bg-red-50/50 text-slate-800 hover:text-[#EE2C3C] text-xs sm:text-sm font-bold text-center transition-all shadow-xs flex items-center justify-center space-x-1.5 cursor-pointer"
+                              className="flex-1 py-2 px-4 rounded-lg border border-slate-200 hover:border-[#EE2C3C] bg-white hover:bg-rose-50/40 text-slate-800 hover:text-[#EE2C3C] text-xs font-semibold text-center transition-colors cursor-pointer"
                             >
-                              <span>View Courses &rarr;</span>
+                              View Courses &rarr;
                             </button>
                             <button
                               type="button"
@@ -4814,12 +4721,9 @@ export default function AdminPortalPage() {
                                 handleDeleteFolder(folder.id, folder.name);
                               }}
                               title={`Delete "${folder.name}" folder`}
-                              className="px-3.5 py-2.5 rounded-full border border-rose-200 hover:border-rose-400 bg-rose-50/60 hover:bg-rose-100 text-rose-600 text-xs font-bold text-center transition-all shadow-2xs flex items-center justify-center gap-1.5 cursor-pointer shrink-0 active:scale-95"
+                              className="px-3 py-2 rounded-lg border border-slate-200 hover:border-rose-200 bg-white hover:bg-rose-50 text-rose-600 text-xs font-semibold transition-colors cursor-pointer shrink-0"
                             >
-                              <svg className="w-4 h-4 text-rose-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
-                              </svg>
-                              <span>Delete</span>
+                              Delete
                             </button>
                           </div>
                         </div>
@@ -4827,19 +4731,16 @@ export default function AdminPortalPage() {
                     })}
 
                     {foldersList.length === 0 && (
-                      <div className="col-span-full py-16 text-center bg-white rounded-3xl border border-slate-200 p-8 space-y-4">
-                        <div className="w-16 h-16 mx-auto rounded-2xl bg-rose-50 text-[#EE2C3C] flex items-center justify-center text-3xl">
-                          📁
-                        </div>
-                        <div className="text-lg font-bold text-slate-900">No Discipline Folders Found</div>
-                        <p className="text-sm text-slate-500 max-w-md mx-auto">
+                      <div className="col-span-full py-14 text-center bg-white rounded-xl border border-slate-200 p-8 space-y-3">
+                        <div className="text-base font-bold text-slate-900">No Discipline Folders Found</div>
+                        <p className="text-xs text-slate-500 max-w-md mx-auto">
                           All folders have been deleted. You can create a new custom folder or restore the default engineering folders anytime.
                         </p>
-                        <div className="flex flex-wrap items-center justify-center gap-3">
+                        <div className="flex flex-wrap items-center justify-center gap-3 pt-1">
                           <button
                             type="button"
                             onClick={() => setShowAddFolderModal(true)}
-                            className="px-5 py-2.5 rounded-xl bg-[#EE2C3C] hover:bg-[#D71E2E] text-white text-xs font-bold uppercase tracking-wider shadow-sm transition-all cursor-pointer"
+                            className="px-4 py-2 rounded-lg bg-[#EE2C3C] hover:bg-[#D71E2E] text-white text-xs font-semibold transition-colors cursor-pointer"
                           >
                             + Create New Folder
                           </button>
@@ -4866,7 +4767,7 @@ export default function AdminPortalPage() {
                               }
                               showToast('Standard engineering folders restored in database.');
                             }}
-                            className="px-5 py-2.5 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 text-xs font-bold uppercase tracking-wider shadow-2xs transition-all cursor-pointer"
+                            className="px-4 py-2 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-xs font-semibold transition-colors cursor-pointer"
                           >
                             Restore Default Folders
                           </button>
@@ -4876,42 +4777,36 @@ export default function AdminPortalPage() {
                   </div>
                 </div>
               ) : (
-                /* LEVEL 2: COURSES INSIDE SELECTED FOLDER (Drill-down view) */
-                <div className="space-y-6">
-                  {/* Folder Sub-Header with Back Button & Breadcrumbs */}
-                  <div className="bg-[#FFFFFF] p-6 rounded-2xl border-2 border-[#E2E8F0] shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-4">
-                    <div className="flex items-center space-x-4">
+                /* LEVEL 2: COURSES INSIDE SELECTED FOLDER (Clean Minimal Header, No Bulky Boxes) */
+                <div className="space-y-5">
+                  <div className="pb-4 border-b border-slate-200 flex flex-col md:flex-row md:items-center justify-between gap-4">
+                    <div className="flex items-center gap-3 flex-wrap">
                       <button
                         onClick={() => setCurrentFolderView(null)}
-                        className="px-4 py-2.5 rounded-xl bg-[#F1F5F9] hover:bg-[#131313] text-[#131313] hover:text-[#FFFFFF] border-2 border-[#CBD5E1] text-xs font-black uppercase tracking-wider transition-all flex items-center space-x-2 shadow-sm"
+                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white hover:bg-slate-50 text-slate-700 hover:text-[#EE2C3C] border border-slate-200 text-xs font-semibold transition-colors cursor-pointer"
                         title="Back to All Folders"
                       >
-                        
-                        <span>ALL FOLDERS</span>
+                        <span>&larr; All Folders</span>
                       </button>
-                      <div>
-                        {(() => {
-                          const currentFolderObj =
-                            currentFolderView === 'all'
-                              ? null
-                              : foldersList.find((f) => f.id === currentFolderView) || MAIN_FOLDERS.find((f) => f.id === currentFolderView);
-                          return (
-                            <>
-                              <div className="flex items-center space-x-2">
-                                <span className="text-xs font-black px-2 py-0.5 rounded bg-[#131313] text-[#FFFFFF] font-mono">
-                                  {currentFolderObj?.code || 'CATALOG'}
-                                </span>
-                                <h3 className="text-xl sm:text-2xl font-black text-[#131313] uppercase">
-                                  {currentFolderObj?.name || 'All Certified Engineering Programs'}
-                                </h3>
-                              </div>
-                            </>
-                          );
-                        })()}
-                      </div>
+                      {(() => {
+                        const currentFolderObj =
+                          currentFolderView === 'all'
+                            ? null
+                            : foldersList.find((f) => f.id === currentFolderView) || MAIN_FOLDERS.find((f) => f.id === currentFolderView);
+                        return (
+                          <div className="flex items-center gap-2">
+                            <h3 className="text-lg sm:text-xl font-bold text-slate-900">
+                              {currentFolderObj?.name || 'All Certified Engineering Programs'}
+                            </h3>
+                            <span className="text-xs font-medium text-slate-400">
+                              ({currentFolderObj?.code || 'All'})
+                            </span>
+                          </div>
+                        );
+                      })()}
                     </div>
 
-                    <div className="flex flex-wrap items-center gap-3">
+                    <div className="flex flex-wrap items-center gap-2.5">
                       {currentFolderView && currentFolderView !== 'all' && (
                         <button
                           type="button"
@@ -4923,13 +4818,10 @@ export default function AdminPortalPage() {
                               handleDeleteFolder(curFolder.id, curFolder.name);
                             }
                           }}
-                          className="px-4 py-2.5 rounded-xl bg-white hover:bg-rose-50 text-rose-600 hover:text-rose-700 border border-rose-300 text-xs font-bold uppercase tracking-wider shadow-2xs transition-all flex items-center space-x-1.5 cursor-pointer active:scale-95"
+                          className="px-3.5 py-2 rounded-lg bg-white hover:bg-rose-50 text-rose-600 border border-slate-200 hover:border-rose-200 text-xs font-semibold transition-colors cursor-pointer"
                           title="Delete this entire discipline folder"
                         >
-                          <svg className="w-4 h-4 text-rose-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
-                          </svg>
-                          <span>DELETE THIS FOLDER</span>
+                          Delete Folder
                         </button>
                       )}
                       <button
@@ -4945,31 +4837,25 @@ export default function AdminPortalPage() {
                           }));
                           setShowAddCourseModal(true);
                         }}
-                        className="px-5 py-2.5 rounded-xl bg-[#EE2C3C] hover:bg-[#D71E2E] text-[#FFFFFF] text-xs font-black uppercase tracking-wider shadow-md transition-all flex items-center space-x-1.5 cursor-pointer"
+                        className="px-4 py-2 rounded-lg bg-[#EE2C3C] hover:bg-[#D71E2E] text-white text-xs font-semibold transition-colors cursor-pointer"
                       >
-                        <span>+ CREATE NEW COURSE</span>
+                        + Create Course
                       </button>
                       <Link
                         href="/"
                         target="_blank"
-                        className="px-4 py-2.5 rounded-xl border-2 border-[#CBD5E1] bg-[#FFFFFF] hover:bg-[#F8FAFC] text-xs font-bold text-[#131313] transition-all"
+                        className="px-3.5 py-2 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-xs font-semibold text-slate-700 transition-colors"
                       >
                         Live Site &rarr;
                       </Link>
                     </div>
                   </div>
 
-                  {/* Course Search & Filter Bar */}
-                  <div className="bg-[#FFFFFF] p-4 rounded-2xl border-2 border-[#E2E8F0] flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-sm">
-                    <div className="flex items-center space-x-2 text-xs font-bold text-[#64748B]">
-                      
-                      <span className="text-[#131313] font-black uppercase">
-                        {currentFolderView === 'all'
-                          ? 'ALL TRACKS'
-                          : (foldersList.find((f) => f.id === currentFolderView) || MAIN_FOLDERS.find((f) => f.id === currentFolderView))?.shortName}
-                      </span>
-                      <span>&bull;</span>
-                      <span className="font-mono text-[#EE2C3C]">
+                  {/* Clean Inline Course Search Bar (No Extra Wrapper Box) */}
+                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div className="text-xs font-medium text-slate-500">
+                      Showing{' '}
+                      <span className="font-semibold text-slate-900">
                         {
                           courses.filter(
                             (c) =>
@@ -4979,8 +4865,13 @@ export default function AdminPortalPage() {
                                 c.code.toLowerCase().includes(courseSearchQuery.toLowerCase()) ||
                                 c.software.toLowerCase().includes(courseSearchQuery.toLowerCase()))
                           ).length
-                        }{' '}
-                        Programs
+                        }
+                      </span>{' '}
+                      programs in{' '}
+                      <span className="font-semibold text-slate-900">
+                        {currentFolderView === 'all'
+                          ? 'All Tracks'
+                          : (foldersList.find((f) => f.id === currentFolderView) || MAIN_FOLDERS.find((f) => f.id === currentFolderView))?.shortName}
                       </span>
                     </div>
 
@@ -4990,7 +4881,7 @@ export default function AdminPortalPage() {
                         value={courseSearchQuery}
                         onChange={(e) => setCourseSearchQuery(e.target.value)}
                         placeholder="Search courses by title, code, software..."
-                        className="w-full px-4 py-2.5 rounded-xl border-2 border-[#CBD5E1] text-sm sm:text-base font-semibold bg-[#FFFFFF] focus:outline-none focus:border-[#131313]"
+                        className="w-full px-3.5 py-2 rounded-lg border border-slate-200 text-xs sm:text-sm bg-white focus:outline-none focus:border-[#EE2C3C]"
                       />
                     </div>
                   </div>
@@ -5065,22 +4956,20 @@ export default function AdminPortalPage() {
                             return (
                               <div
                                 key={course.id}
-                                className={`bg-white rounded-3xl border shadow-xs hover:shadow-xl transition-all duration-300 flex flex-col justify-between overflow-hidden group ${
-                                  isCourseSelected ? 'border-rose-400 ring-2 ring-rose-200' : 'border-slate-200/90'
+                                className={`bg-white rounded-xl border transition-all flex flex-col justify-between overflow-hidden group ${
+                                  isCourseSelected ? 'border-rose-400 ring-1 ring-rose-200' : 'border-slate-200 hover:border-slate-300'
                                 }`}
                               >
                                 <div>
-                                  {/* Card Banner Image with Floating Circular Badge & Checkbox */}
-                                  <div className="relative h-44 w-full overflow-hidden bg-slate-100">
-                                    {/* Multi-Select Checkbox */}
-                                    <div className="absolute top-3 left-3 z-20 bg-white/95 backdrop-blur-xs px-2 py-1 rounded-lg shadow-sm border border-slate-200 flex items-center gap-1.5">
+                                  <div className="relative h-40 w-full overflow-hidden bg-slate-100">
+                                    <div className="absolute top-3 left-3 z-20 bg-white px-2 py-1 rounded-md border border-slate-200 flex items-center gap-1.5">
                                       <input
                                         type="checkbox"
                                         checked={isCourseSelected}
                                         onChange={() => toggleSelectItem(course.id)}
-                                        className="w-4 h-4 rounded border-slate-300 text-rose-600 focus:ring-rose-500 cursor-pointer"
+                                        className="w-3.5 h-3.5 rounded border-slate-300 text-rose-600 focus:ring-rose-500 cursor-pointer"
                                       />
-                                      <span className="text-[10px] font-bold text-slate-700">Select</span>
+                                      <span className="text-[10px] font-semibold text-slate-700">Select</span>
                                     </div>
                                     <img
                                       src={
@@ -5099,77 +4988,45 @@ export default function AdminPortalPage() {
                                       }}
                                       className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                                     />
-                                    {/* Floating Circular Badge Overlapping Bottom Right */}
-                                    <div className="absolute -bottom-5 right-5 w-12 h-12 rounded-full bg-white shadow-md border border-slate-100 flex items-center justify-center p-1 z-10">
-                                      <div className="w-full h-full rounded-full bg-slate-50 flex items-center justify-center text-[10px] font-black text-[#131313] tracking-tighter">
-                                        {course.code.slice(0, 5)}
-                                      </div>
-                                    </div>
-                                    {/* Top Right Tags (avoids overlapping multi-select checkbox at top-left) */}
-                                    <div className="absolute top-3 right-3 z-10 flex items-center space-x-1.5">
-                                      <span className="px-2.5 py-1 rounded-full bg-white/95 border border-slate-200 text-[#131313] text-[10px] font-bold shadow-xs">
-                                        {(course.folder || 'ENGINEERING').toUpperCase()}
+                                  </div>
+
+                                  <div className="p-5 space-y-2.5">
+                                    <div className="flex items-center justify-between text-xs">
+                                      <span className="font-medium text-slate-500 uppercase tracking-wide truncate">
+                                        {course.domain || course.folder || 'Engineering CAD'}
                                       </span>
-                                      <span className="px-2.5 py-1 rounded-full bg-[#EE2C3C] text-white text-[10px] font-bold shadow-xs">
+                                      <span className="font-bold text-[#EE2C3C] shrink-0">
                                         ₹{(course.fee || 25000).toLocaleString('en-IN')}
                                       </span>
                                     </div>
-                                  </div>
 
-                                  {/* Card Content Body */}
-                                  <div className="p-6 pt-5 space-y-3.5">
-                                    {/* Sub-heading / Domain */}
-                                    <div className="text-xs font-semibold text-slate-500 uppercase tracking-wide">
-                                      {course.domain || 'Certified Engineering Program'}
-                                    </div>
-
-                                    {/* Program Title */}
-                                    <h4 className="text-lg font-bold text-[#131313] leading-snug group-hover:text-[#EE2C3C] transition-colors line-clamp-2">
+                                    <h4 className="text-base font-bold text-slate-900 leading-snug group-hover:text-[#EE2C3C] transition-colors line-clamp-2">
                                       {course.title}
                                     </h4>
 
-                                    {/* Light Cyan Pill Badge */}
-                                    <div>
-                                      <span className="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-[#E6F7F8] text-[#00838F]">
-                                        360° Career Support
-                                      </span>
-                                    </div>
-
-                                    {/* Key Specs with Clean Outlines */}
-                                    <div className="space-y-2 pt-1 text-xs text-slate-600 font-medium">
-                                      <div className="flex items-center space-x-2">
-                                        <svg className="w-4 h-4 text-slate-400 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.75} d="M12 14l9-5-9-5-9 5 9 5z" />
-                                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.75} d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z" />
-                                        </svg>
-                                        <span className="text-[#131313] font-semibold">{course.level || 'Executive Diploma'}</span>
-                                        <span className="text-slate-400">&bull;</span>
-                                        <span className="text-slate-500 font-medium">{classCount} Classes</span>
-                                      </div>
-                                      <div className="flex items-center space-x-2">
-                                        <svg className="w-4 h-4 text-slate-400 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.75} d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
-                                        </svg>
-                                        <span>{course.duration || '60 Days (120 Hours)'}</span>
-                                      </div>
+                                    <div className="flex items-center gap-3 pt-1 text-xs text-slate-500">
+                                      <span className="font-medium text-slate-700">{course.level || 'Executive Diploma'}</span>
+                                      <span>&bull;</span>
+                                      <span>{classCount} Classes</span>
+                                      <span>&bull;</span>
+                                      <span>{course.duration || '60 Days'}</span>
                                     </div>
                                   </div>
                                 </div>
 
-                                {/* Card Bottom Buttons Row */}
-                                <div className="p-6 pt-0 space-y-3">
-                                  <div className="flex items-center gap-2.5">
+                                <div className="p-5 pt-0 space-y-3">
+                                  <div className="flex items-center gap-2">
                                     <button
                                       type="button"
                                       onClick={() => handleOpenClassesManager(course)}
-                                      className="flex-1 py-2.5 px-3 rounded-full border border-slate-300 hover:border-slate-400 bg-white text-slate-800 text-xs font-semibold text-center transition-colors shadow-2xs hover:bg-slate-50 cursor-pointer"
+                                      className="flex-1 py-2 px-3 rounded-lg border border-slate-200 hover:bg-slate-50 bg-white text-slate-700 text-xs font-semibold text-center transition-colors cursor-pointer"
                                     >
                                       Classes ({classCount})
                                     </button>
                                     <button
                                       type="button"
                                       onClick={() => handleStartEditCourse(course)}
-                                      className="flex-1 py-2.5 px-3 rounded-full bg-[#131313] hover:bg-[#262626] text-white text-xs font-bold text-center transition-colors shadow-2xs cursor-pointer"
+                                      className="flex-1 py-2 px-3 rounded-lg bg-[#EE2C3C] hover:bg-[#D71E2E] text-white text-xs font-semibold text-center transition-colors cursor-pointer"
                                     >
                                       Edit Course
                                     </button>
@@ -5178,7 +5035,7 @@ export default function AdminPortalPage() {
                                     <button
                                       type="button"
                                       onClick={() => setSelectedCourseForStudents(course)}
-                                      className="text-slate-600 hover:text-[#EE2C3C] font-semibold cursor-pointer"
+                                      className="text-slate-600 hover:text-[#EE2C3C] font-medium cursor-pointer"
                                     >
                                       Enrolled ({enrolledCount}) &rarr;
                                     </button>
@@ -5189,7 +5046,7 @@ export default function AdminPortalPage() {
                                           setMovingCourse(course);
                                           setTargetMoveFolder(course.folder);
                                         }}
-                                        className="text-blue-600 hover:text-blue-800 font-semibold cursor-pointer"
+                                        className="text-slate-600 hover:text-slate-900 font-medium cursor-pointer"
                                       >
                                         Move
                                       </button>
@@ -5197,7 +5054,7 @@ export default function AdminPortalPage() {
                                       <button
                                         type="button"
                                         onClick={() => handleDeleteCourse(course)}
-                                        className="text-rose-600 hover:text-rose-800 font-semibold cursor-pointer"
+                                        className="text-rose-600 hover:text-rose-800 font-medium cursor-pointer"
                                       >
                                         Delete
                                       </button>
@@ -5219,49 +5076,42 @@ export default function AdminPortalPage() {
           {/* TAB 3: STUDENT-WISE CERTIFICATE PDF UPLOADER */}
           {activeTab === 'Certificate' && (
             <div className="space-y-6">
-              {/* Stat Counters Row */}
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-                <div className="bg-white p-5 rounded-xl border border-slate-200 shadow-sm">
-                  <span className="text-xs sm:text-sm font-bold text-[#666666] uppercase tracking-wider block">
-                    Total Students
-                  </span>
-                  <span className="text-2xl sm:text-3xl font-extrabold text-[#131313] block mt-1">
+              {/* Single Unified Summary Strip (Replaces 3 separate boxes) */}
+              <div className="bg-white rounded-xl border border-slate-200 grid grid-cols-1 sm:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x divide-slate-100">
+                <div className="p-4 sm:p-5">
+                  <span className="text-xs font-medium text-slate-500 block">Total Students</span>
+                  <span className="text-2xl sm:text-3xl font-bold text-slate-900 block mt-1">
                     {certStudentRows.length}
                   </span>
                 </div>
-                <div className="bg-white p-5 rounded-xl border border-slate-200 shadow-sm">
-                  <span className="text-xs sm:text-sm font-bold text-[#666666] uppercase tracking-wider block">
-                    PDF Uploaded
-                  </span>
-                  <span className="text-2xl sm:text-3xl font-extrabold text-emerald-600 block mt-1">
+                <div className="p-4 sm:p-5">
+                  <span className="text-xs font-medium text-slate-500 block">PDF Uploaded</span>
+                  <span className="text-2xl sm:text-3xl font-bold text-emerald-600 block mt-1">
                     {certStudentRows.filter((r) => !!r.certificate).length}
                   </span>
                 </div>
-                <div className="bg-white p-5 rounded-xl border border-slate-200 shadow-sm">
-                  <span className="text-xs sm:text-sm font-bold text-[#666666] uppercase tracking-wider block">
-                    Pending Upload
-                  </span>
-                  <span className="text-2xl sm:text-3xl font-extrabold text-amber-600 block mt-1">
+                <div className="p-4 sm:p-5">
+                  <span className="text-xs font-medium text-slate-500 block">Pending Upload</span>
+                  <span className="text-2xl sm:text-3xl font-bold text-amber-600 block mt-1">
                     {certStudentRows.filter((r) => !r.certificate).length}
                   </span>
                 </div>
               </div>
 
-              {/* Certificate Directory Table / List */}
-              <div className="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
-                {/* Search & Fast Controls Toolbar */}
+              {/* Certificate Directory List */}
+              <div className="bg-white rounded-xl border border-slate-200 overflow-hidden">
                 <div className="p-4 sm:p-5 border-b border-slate-200 bg-white flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                  <h3 className="text-lg font-bold text-[#131313]">
+                  <h3 className="text-base sm:text-lg font-bold text-slate-900">
                     Certificates ({certStudentRows.length})
                   </h3>
 
-                  <div className="flex flex-wrap items-center gap-2 sm:gap-3 w-full sm:w-auto">
+                  <div className="flex flex-wrap items-center gap-2 w-full sm:w-auto">
                     <input
                       type="text"
                       value={certSearchQuery}
                       onChange={(e) => setCertSearchQuery(e.target.value)}
                       placeholder="Search student by name, ID, or course..."
-                      className="px-3.5 py-2 rounded-lg border border-slate-300 text-sm font-medium bg-white w-full sm:w-64 focus:outline-none focus:ring-1 focus:ring-slate-500 text-[#131313]"
+                      className="px-3.5 py-2 rounded-lg border border-slate-200 text-xs sm:text-sm bg-white w-full sm:w-64 focus:outline-none focus:border-[#EE2C3C]"
                     />
 
                     <button
@@ -5271,7 +5121,7 @@ export default function AdminPortalPage() {
                         fetchCertificates();
                         showToast('Refreshed student registry & certificates.');
                       }}
-                      className="px-3.5 py-2 border border-slate-300 rounded-lg text-xs sm:text-sm font-medium text-[#2B2B2B] hover:bg-slate-50 transition-colors shadow-2xs cursor-pointer shrink-0"
+                      className="px-3.5 py-2 border border-slate-200 rounded-lg text-xs font-medium text-slate-700 hover:bg-slate-50 cursor-pointer shrink-0"
                     >
                       Refresh
                     </button>
@@ -5335,27 +5185,29 @@ export default function AdminPortalPage() {
                                 ) : (
                                   <div className="w-4 h-4 flex-shrink-0 opacity-20" />
                                 )}
-                                <div className="w-10 h-10 rounded-full bg-[#131313] text-white font-bold flex items-center justify-center text-sm flex-shrink-0">
+                                <div className="w-9 h-9 rounded-full bg-slate-100 border border-slate-200 text-slate-700 font-semibold flex items-center justify-center text-xs flex-shrink-0">
                                   {item.name.charAt(0).toUpperCase()}
                                 </div>
                                 <div className="min-w-0">
-                                  <div className="flex items-center space-x-2">
-                                    <h4 className="text-base sm:text-lg font-bold text-[#131313] truncate">
-                                    {item.name}
-                                  </h4>
-                                  <span className="px-2 py-0.5 rounded text-xs sm:text-sm font-mono font-medium bg-slate-100 text-[#2B2B2B]">
-                                    {item.studentId}
-                                  </span>
-                                  {item.certificate ? (
-                                    <span className="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">
-                                      PDF Attached
+                                  <div className="flex items-center space-x-2.5 flex-wrap">
+                                    <h4 className="text-sm sm:text-base font-bold text-slate-900 truncate">
+                                      {item.name}
+                                    </h4>
+                                    <span className="text-xs font-mono text-slate-500">
+                                      {item.studentId}
                                     </span>
-                                  ) : (
-                                    <span className="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-amber-50 text-amber-700 border border-amber-200">
-                                      Pending PDF
-                                    </span>
-                                  )}
-                                </div>
+                                    {item.certificate ? (
+                                      <span className="inline-flex items-center gap-1 text-xs font-medium text-emerald-700">
+                                        <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
+                                        PDF Attached
+                                      </span>
+                                    ) : (
+                                      <span className="inline-flex items-center gap-1 text-xs font-medium text-amber-600">
+                                        <span className="w-1.5 h-1.5 rounded-full bg-amber-500" />
+                                        Pending PDF
+                                      </span>
+                                    )}
+                                  </div>
                                 <p className="text-xs sm:text-sm text-[#666666] truncate mt-0.5">
                                   {item.course} {item.email ? `• ${item.email}` : ''}
                                 </p>
@@ -5465,22 +5317,18 @@ export default function AdminPortalPage() {
             </div>
           )}
 
-          {/* TAB 5: EBOOK (Clean & Professional Enterprise Data Table & Simple Form) */}
+          {/* TAB 5: EBOOK (Clean & Simple UI) */}
           {activeTab === 'Ebook' && (
             <div className="space-y-6">
-              {/* Header */}
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-[#FFFFFF] p-6 rounded-xl border border-slate-200 shadow-sm">
-                <h3 className="text-xl font-bold text-[#131313]">E-Books</h3>
-                <div className="flex items-center space-x-2 text-sm">
-                  <span className="px-3 py-1 bg-slate-100 text-[#2B2B2B] rounded-lg font-medium">
-                    Total: {ebooks.length}
-                  </span>
-                  <span className="px-3 py-1 bg-emerald-50 text-emerald-700 border border-emerald-200 rounded-lg font-medium">
-                    Free: {ebooks.filter((b) => b.accessType === 'free').length}
-                  </span>
-                  <span className="px-3 py-1 bg-amber-50 text-amber-700 border border-amber-200 rounded-lg font-medium">
-                    Locked: {ebooks.filter((b) => b.accessType === 'locked').length}
-                  </span>
+              {/* Simple Summary Strip */}
+              <div className="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-slate-200">
+                <h3 className="text-lg font-bold text-slate-900">E-Books Library</h3>
+                <div className="flex items-center space-x-4 text-xs font-medium text-slate-600">
+                  <span>Total: <strong className="text-slate-900">{ebooks.length}</strong></span>
+                  <span className="text-slate-300">|</span>
+                  <span className="text-emerald-700">Free: <strong>{ebooks.filter((b) => b.accessType === 'free').length}</strong></span>
+                  <span className="text-slate-300">|</span>
+                  <span className="text-amber-700">Locked: <strong>{ebooks.filter((b) => b.accessType === 'locked').length}</strong></span>
                 </div>
               </div>
 
@@ -5643,14 +5491,14 @@ export default function AdminPortalPage() {
                       className="px-3 py-1.5 text-sm border border-slate-300 rounded-lg bg-white focus:outline-none focus:ring-1 focus:ring-slate-500 w-44 sm:w-60 text-[#131313]"
                     />
 
-                    <div className="inline-flex border border-slate-200 rounded-lg overflow-hidden text-xs font-medium bg-slate-50">
+                    <div className="flex items-center gap-1.5 text-xs font-semibold">
                       <button
                         type="button"
                         onClick={() => setEbookFilterAccess('all')}
-                        className={`px-3 py-1.5 transition-colors cursor-pointer ${
+                        className={`px-3 py-1.5 rounded-lg transition-colors cursor-pointer ${
                           ebookFilterAccess === 'all'
-                            ? 'bg-[#131313] text-white font-semibold'
-                            : 'text-slate-600 hover:bg-slate-100'
+                            ? 'bg-rose-50 text-[#EE2C3C] border border-rose-200'
+                            : 'bg-white border border-slate-200 text-slate-600 hover:bg-slate-50'
                         }`}
                       >
                         All
@@ -5658,10 +5506,10 @@ export default function AdminPortalPage() {
                       <button
                         type="button"
                         onClick={() => setEbookFilterAccess('free')}
-                        className={`px-3 py-1.5 transition-colors cursor-pointer border-l border-slate-200 ${
+                        className={`px-3 py-1.5 rounded-lg transition-colors cursor-pointer ${
                           ebookFilterAccess === 'free'
-                            ? 'bg-[#131313] text-white font-semibold'
-                            : 'text-slate-600 hover:bg-slate-100'
+                            ? 'bg-rose-50 text-[#EE2C3C] border border-rose-200'
+                            : 'bg-white border border-slate-200 text-slate-600 hover:bg-slate-50'
                         }`}
                       >
                         Free
@@ -5669,10 +5517,10 @@ export default function AdminPortalPage() {
                       <button
                         type="button"
                         onClick={() => setEbookFilterAccess('locked')}
-                        className={`px-3 py-1.5 transition-colors cursor-pointer border-l border-slate-200 ${
+                        className={`px-3 py-1.5 rounded-lg transition-colors cursor-pointer ${
                           ebookFilterAccess === 'locked'
-                            ? 'bg-[#131313] text-white font-semibold'
-                            : 'text-slate-600 hover:bg-slate-100'
+                            ? 'bg-rose-50 text-[#EE2C3C] border border-rose-200'
+                            : 'bg-white border border-slate-200 text-slate-600 hover:bg-slate-50'
                         }`}
                       >
                         Locked
@@ -5814,210 +5662,134 @@ export default function AdminPortalPage() {
             </div>
           )}
 
-          {/* TAB 6: JOBS & PLACEMENT BOARD (Full real-time management synced to live website & student notifications) */}
+          {/* TAB 6: JOBS & PLACEMENT BOARD (Clean Simple UI) */}
           {activeTab === 'Jobs' && (
-            <div className="space-y-6">
-              {/* Clean Actions Toolbar */}
-              <div className="bg-white rounded-xl sm:rounded-2xl border border-slate-200 shadow-2xs p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                <div className="flex items-center gap-2">
-                  <span className="px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 text-xs font-bold flex items-center gap-1.5 shadow-2xs">
-                    <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
-                    <span>{adminJobs.filter((j) => j.status === 'Active').length} Active Vacancies</span>
-                  </span>
+            <div className="space-y-5">
+              {/* Simple Header & Actions (No Wrapper Box) */}
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-slate-200">
+                <div className="flex items-center gap-2 text-xs font-semibold text-slate-700">
+                  <span className="w-2 h-2 rounded-full bg-emerald-500"></span>
+                  <span>{adminJobs.filter((j) => j.status === 'Active').length} Active Vacancies</span>
                 </div>
 
-                <div className="flex items-center gap-2.5 flex-wrap">
+                <div className="flex items-center gap-2 flex-wrap">
                   <button
                     onClick={() => fetchJobs()}
                     disabled={isLoadingJobs}
-                    className="px-3.5 py-2 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-xs sm:text-sm font-semibold transition-colors cursor-pointer flex items-center gap-2 shadow-2xs"
-                    title="Refresh Job Vacancies"
+                    className="px-3.5 py-2 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-xs font-medium transition-colors cursor-pointer"
                   >
-                    <svg
-                      className={`w-4 h-4 text-slate-500 ${isLoadingJobs ? 'animate-spin' : ''}`}
-                      fill="none"
-                      viewBox="0 0 24 24"
-                      stroke="currentColor"
-                    >
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
-                    </svg>
-                    <span>{isLoadingJobs ? 'Syncing...' : 'Refresh'}</span>
+                    {isLoadingJobs ? 'Syncing...' : 'Refresh'}
                   </button>
 
                   <a
                     href="/#jobs-portal"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="px-3.5 py-2 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-700 text-xs sm:text-sm font-semibold transition-colors flex items-center gap-2"
+                    className="px-3.5 py-2 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-xs font-medium transition-colors"
                   >
-                    <span>View Live Site</span>
-                    <svg className="w-3.5 h-3.5 text-slate-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
-                    </svg>
+                    View Live Site &rarr;
                   </a>
 
                   <button
                     onClick={() => setShowAddJobModal(true)}
-                    className="px-4 py-2 rounded-xl bg-[#EE2C3C] hover:bg-[#D71E2E] text-white text-xs sm:text-sm font-bold shadow-xs transition-all cursor-pointer flex items-center gap-1.5"
+                    className="px-4 py-2 rounded-lg bg-[#EE2C3C] hover:bg-[#D71E2E] text-white text-xs font-semibold transition-colors cursor-pointer"
                   >
-                    <span>+ Post Opening</span>
+                    + Post Opening
                   </button>
                 </div>
               </div>
 
-              {/* 4 Metric Summary Cards */}
-              <div className="grid grid-cols-1 xs:grid-cols-2 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
-                <div className="bg-white p-5 rounded-2xl border border-slate-200 shadow-2xs">
-                  <span className="text-xs font-bold text-slate-500 uppercase tracking-wider block mb-1">
-                    Active Openings
-                  </span>
-                  <div className="flex items-baseline space-x-2">
-                    <span className="text-3xl font-black text-slate-900 font-mono">
-                      {adminJobs.filter((j) => j.status === 'Active').length}
-                    </span>
-                    <span className="text-xs font-semibold text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded-md">
-                      Live on Site
-                    </span>
-                  </div>
-                  <span className="text-xs text-slate-500 mt-2 block font-medium">
-                    Total positions currently accepting applications
+              {/* Single Unified Summary Strip (Replaces 4 colored boxes) */}
+              <div className="bg-white rounded-xl border border-slate-200 grid grid-cols-2 lg:grid-cols-4 divide-y lg:divide-y-0 lg:divide-x divide-slate-100">
+                <div className="p-4 sm:p-5">
+                  <span className="text-xs font-medium text-slate-500 block mb-1">Active Openings</span>
+                  <span className="text-2xl sm:text-3xl font-bold text-slate-900">
+                    {adminJobs.filter((j) => j.status === 'Active').length}
                   </span>
                 </div>
 
-                <div className="bg-white p-5 rounded-2xl border border-slate-200 shadow-2xs">
-                  <span className="text-xs font-bold text-slate-500 uppercase tracking-wider block mb-1">
-                    Total Applications
-                  </span>
-                  <div className="flex items-baseline space-x-2">
-                    <span className="text-3xl font-black text-indigo-700 font-mono">
-                      {adminJobs.reduce((sum, j) => sum + (j.applicants?.length || 0), 0)}
-                    </span>
-                    <span className="text-xs font-semibold text-indigo-600 bg-indigo-50 px-2 py-0.5 rounded-md">
-                      Candidates
-                    </span>
-                  </div>
-                  <span className="text-xs text-slate-500 mt-2 block font-medium">
-                    Applied students &amp; engineers with CAD portfolios
+                <div className="p-4 sm:p-5">
+                  <span className="text-xs font-medium text-slate-500 block mb-1">Total Applications</span>
+                  <span className="text-2xl sm:text-3xl font-bold text-[#EE2C3C]">
+                    {adminJobs.reduce((sum, j) => sum + (j.applicants?.length || 0), 0)}
                   </span>
                 </div>
 
-                <div className="bg-white p-5 rounded-2xl border border-slate-200 shadow-2xs">
-                  <span className="text-xs font-bold text-slate-500 uppercase tracking-wider block mb-1">
-                    Hiring EPC Partners
-                  </span>
-                  <div className="flex items-baseline space-x-2">
-                    <span className="text-3xl font-black text-slate-900 font-mono">
-                      {new Set(adminJobs.map((j) => j.company)).size}
-                    </span>
-                    <span className="text-xs font-semibold text-amber-600 bg-amber-50 px-2 py-0.5 rounded-md">
-                      Verified
-                    </span>
-                  </div>
-                  <span className="text-xs text-slate-500 mt-2 block font-medium">
-                    L&amp;T, Tata Tech, Worley, Siemens Energy, Jacobs
+                <div className="p-4 sm:p-5">
+                  <span className="text-xs font-medium text-slate-500 block mb-1">Hiring Partners</span>
+                  <span className="text-2xl sm:text-3xl font-bold text-slate-900">
+                    {new Set(adminJobs.map((j) => j.company)).size}
                   </span>
                 </div>
 
-                <div className="bg-white p-5 rounded-2xl border border-slate-200 shadow-2xs">
-                  <span className="text-xs font-bold text-slate-500 uppercase tracking-wider block mb-1">
-                    Fresher / Drives
-                  </span>
-                  <div className="flex items-baseline space-x-2">
-                    <span className="text-3xl font-black text-slate-900 font-mono">
-                      {adminJobs.filter((j) => j.jobType === 'Fresher Drive' || j.jobType === 'Internship').length}
-                    </span>
-                    <span className="text-xs font-semibold text-sky-600 bg-sky-50 px-2 py-0.5 rounded-md">
-                      Fresh Talent
-                    </span>
-                  </div>
-                  <span className="text-xs text-slate-500 mt-2 block font-medium">
-                    Entry level roles for newly certified CADD batches
+                <div className="p-4 sm:p-5">
+                  <span className="text-xs font-medium text-slate-500 block mb-1">Fresher / Drives</span>
+                  <span className="text-2xl sm:text-3xl font-bold text-slate-900">
+                    {adminJobs.filter((j) => j.jobType === 'Fresher Drive' || j.jobType === 'Internship').length}
                   </span>
                 </div>
               </div>
 
-              {/* Filters & Search Toolbar */}
-              <div className="bg-white rounded-2xl border border-slate-200 shadow-2xs p-4 flex flex-col md:flex-row md:items-center justify-between gap-3">
-                {/* Search */}
+              {/* Clean Inline Search & Filter Controls */}
+              <div className="flex flex-col md:flex-row md:items-center justify-between gap-3">
                 <div className="relative flex-1 max-w-md">
                   <input
                     type="text"
                     value={jobSearchQuery}
                     onChange={(e) => setJobSearchQuery(e.target.value)}
                     placeholder="Search by job title, company, skills, or city..."
-                    className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-[#15304C] bg-slate-50/50"
+                    className="w-full pl-9 pr-4 py-2 rounded-lg border border-slate-200 text-xs sm:text-sm focus:outline-none focus:border-[#EE2C3C] bg-white"
                   />
                   <svg
-                    className="w-4 h-4 text-slate-400 absolute left-3.5 top-3.5"
+                    className="w-4 h-4 text-slate-400 absolute left-3 top-2.5"
                     fill="none"
                     viewBox="0 0 24 24"
                     stroke="currentColor"
                   >
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
                   </svg>
-                  {jobSearchQuery && (
-                    <button
-                      onClick={() => setJobSearchQuery('')}
-                      className="absolute right-3 top-3 text-xs text-slate-400 hover:text-slate-600 font-bold"
-                    >
-                      &times;
-                    </button>
-                  )}
                 </div>
 
-                {/* Status Tabs & Stream filter */}
-                <div className="flex items-center gap-2 flex-wrap">
-                  <div className="inline-flex rounded-xl border border-slate-200 bg-slate-50 p-1">
-                    {(
-                      [
-                        { id: 'all', label: 'All Openings', count: adminJobs.length },
-                        {
-                          id: 'Active',
-                          label: 'Active',
-                          count: adminJobs.filter((j) => j.status === 'Active').length,
-                        },
-                        {
-                          id: 'WithApplicants',
-                          label: 'With Applicants',
-                          count: adminJobs.filter((j) => (j.applicants?.length || 0) > 0).length,
-                        },
-                        {
-                          id: 'Closed',
-                          label: 'Closed',
-                          count: adminJobs.filter((j) => j.status === 'Closed').length,
-                        },
-                      ] as const
-                    ).map((tab) => (
-                      <button
-                        key={tab.id}
-                        onClick={() => setJobFilterStatus(tab.id)}
-                        className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer flex items-center gap-1.5 ${
-                          jobFilterStatus === tab.id
-                            ? 'bg-white text-slate-900 shadow-2xs'
-                            : 'text-slate-600 hover:text-slate-900'
-                        }`}
-                      >
-                        <span>{tab.label}</span>
-                        <span
-                          className={`px-1.5 py-0.2 rounded-md text-[10px] font-mono ${
-                            jobFilterStatus === tab.id
-                              ? 'bg-slate-100 text-slate-900 font-bold'
-                              : 'bg-slate-200/60 text-slate-600'
-                          }`}
-                        >
-                          {tab.count}
-                        </span>
-                      </button>
-                    ))}
-                  </div>
+                <div className="flex items-center gap-1.5 flex-wrap">
+                  {(
+                    [
+                      { id: 'all', label: 'All', count: adminJobs.length },
+                      {
+                        id: 'Active',
+                        label: 'Active',
+                        count: adminJobs.filter((j) => j.status === 'Active').length,
+                      },
+                      {
+                        id: 'WithApplicants',
+                        label: 'With Applicants',
+                        count: adminJobs.filter((j) => (j.applicants?.length || 0) > 0).length,
+                      },
+                      {
+                        id: 'Closed',
+                        label: 'Closed',
+                        count: adminJobs.filter((j) => j.status === 'Closed').length,
+                      },
+                    ] as const
+                  ).map((tab) => (
+                    <button
+                      key={tab.id}
+                      onClick={() => setJobFilterStatus(tab.id)}
+                      className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors cursor-pointer ${
+                        jobFilterStatus === tab.id
+                          ? 'bg-rose-50 text-[#EE2C3C] border border-rose-200'
+                          : 'bg-white border border-slate-200 text-slate-600 hover:bg-slate-50'
+                      }`}
+                    >
+                      {tab.label} ({tab.count})
+                    </button>
+                  ))}
 
-                  {/* Stream Dropdown */}
                   <select
                     value={jobFilterStream}
                     onChange={(e) => setJobFilterStream(e.target.value)}
-                    className="px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs font-semibold text-slate-700 focus:outline-none focus:border-[#15304C]"
+                    className="px-3 py-1.5 rounded-lg border border-slate-200 bg-white text-xs font-medium text-slate-700 focus:outline-none focus:border-[#EE2C3C]"
                   >
-                    <option value="all">All Engineering Streams</option>
+                    <option value="all">All Streams</option>
                     <option value="Mechanical">Mechanical</option>
                     <option value="Civil">Civil / Structural</option>
                     <option value="Electrical">Electrical</option>
@@ -6061,13 +5833,10 @@ export default function AdminPortalPage() {
 
                 if (filtered.length === 0) {
                   return (
-                    <div className="bg-white rounded-2xl border-2 border-dashed border-slate-200 p-12 text-center space-y-3">
-                      <div className="w-14 h-14 mx-auto rounded-2xl bg-slate-50 border border-slate-200 flex items-center justify-center text-2xl text-slate-400">
-                        💼
-                      </div>
-                      <h4 className="text-lg font-bold text-slate-900">No Job Openings Found</h4>
-                      <p className="text-sm text-slate-500 max-w-md mx-auto">
-                        No vacancies match your current search or filter criteria. Try resetting the filters or post a new vacancy.
+                    <div className="bg-white rounded-xl border border-slate-200 p-10 text-center space-y-3">
+                      <h4 className="text-base font-bold text-slate-900">No Job Openings Found</h4>
+                      <p className="text-xs text-slate-500 max-w-md mx-auto">
+                        No vacancies match your current search or filter criteria.
                       </p>
                       <button
                         onClick={() => {
@@ -6076,7 +5845,7 @@ export default function AdminPortalPage() {
                           setJobFilterStream('all');
                           setShowAddJobModal(true);
                         }}
-                        className="px-5 py-2.5 rounded-xl bg-[#15304C] hover:bg-[#0F2038] text-white text-xs sm:text-sm font-bold shadow-sm transition-all"
+                        className="px-4 py-2 rounded-lg bg-[#EE2C3C] hover:bg-[#D71E2E] text-white text-xs font-semibold transition-colors cursor-pointer"
                       >
                         + Post a New Vacancy Now
                       </button>
@@ -6094,32 +5863,20 @@ export default function AdminPortalPage() {
                       const jobSkills = job.skills || job.tools || [];
                       const jobStream = job.stream || job.discipline || 'Mechanical';
 
-                      // Stream pill styling
-                      const streamColors: Record<string, string> = {
-                        Mechanical: 'bg-amber-50 text-amber-800 border-amber-200',
-                        Civil: 'bg-emerald-50 text-emerald-800 border-emerald-200',
-                        Electrical: 'bg-sky-50 text-sky-800 border-sky-200',
-                        Architectural: 'bg-violet-50 text-violet-800 border-violet-200',
-                        Piping: 'bg-rose-50 text-rose-800 border-rose-200',
-                      };
-                      const streamStyle =
-                        streamColors[jobStream] || 'bg-slate-50 text-slate-800 border-slate-200';
-
                       return (
                         <div
                           key={job.id}
-                          className={`bg-white rounded-2xl border transition-all p-5 sm:p-6 shadow-2xs hover:shadow-md ${
+                          className={`bg-white rounded-xl border transition-all p-5 ${
                             isJobSelected
-                              ? 'border-rose-400 ring-2 ring-rose-200 bg-rose-50/20'
+                              ? 'border-rose-400 ring-1 ring-rose-200'
                               : isClosed
-                              ? 'border-slate-200 bg-slate-50/60 opacity-80'
+                              ? 'border-slate-200 opacity-75'
                               : 'border-slate-200 hover:border-slate-300'
                           }`}
                         >
                           <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-                            {/* Left: Checkbox & Company & Title */}
-                            <div className="flex items-start gap-4">
-                              <div className="pt-3">
+                            <div className="flex items-start gap-3.5">
+                              <div className="pt-2.5">
                                 <input
                                   type="checkbox"
                                   checked={isJobSelected}
@@ -6128,14 +5885,13 @@ export default function AdminPortalPage() {
                                   title="Select job vacancy for bulk deletion"
                                 />
                               </div>
-                              <div className="w-12 h-12 rounded-xl bg-[#15304C] text-white flex items-center justify-center font-black text-lg flex-shrink-0 shadow-2xs">
+                              <div className="w-11 h-11 rounded-lg bg-white border border-slate-200 text-slate-800 flex items-center justify-center font-bold text-sm flex-shrink-0 overflow-hidden">
                                 {job.companyLogo ? (
                                   <img
                                     src={job.companyLogo}
                                     alt={job.company}
-                                    className="w-full h-full object-contain p-1 rounded-xl"
+                                    className="w-full h-full object-contain p-1"
                                     onError={(e) => {
-                                      // Fallback to text initials
                                       (e.target as HTMLElement).style.display = 'none';
                                     }}
                                   />
@@ -6145,107 +5901,66 @@ export default function AdminPortalPage() {
                               </div>
 
                               <div className="space-y-1.5">
-                                <div className="flex items-center gap-2 flex-wrap">
-                                  <h3 className="text-lg font-bold text-slate-900 tracking-tight">
+                                <div className="flex items-center gap-2.5 flex-wrap">
+                                  <h3 className="text-base sm:text-lg font-bold text-slate-900">
                                     {job.title}
                                   </h3>
                                   <span
-                                    className={`px-2.5 py-0.5 rounded-full text-xs font-bold border ${streamStyle}`}
-                                  >
-                                    {jobStream}
-                                  </span>
-                                  <span className="px-2 py-0.5 rounded-md text-[11px] font-semibold bg-slate-100 text-slate-700">
-                                    {job.workMode}
-                                  </span>
-                                  <span className="px-2 py-0.5 rounded-md text-[11px] font-semibold bg-blue-50 text-blue-700 border border-blue-200">
-                                    {job.jobType}
-                                  </span>
-                                  <span
-                                    className={`px-2 py-0.5 rounded-md text-[11px] font-bold ${
-                                      job.status === 'Active'
-                                        ? 'bg-emerald-50 text-emerald-700 border border-emerald-200'
-                                        : 'bg-slate-200 text-slate-700'
+                                    className={`inline-flex items-center gap-1.5 text-xs font-semibold ${
+                                      job.status === 'Active' ? 'text-emerald-700' : 'text-slate-500'
                                     }`}
                                   >
-                                    {job.status === 'Active' ? '● Active' : '✕ Closed'}
+                                    <span className={`w-1.5 h-1.5 rounded-full ${job.status === 'Active' ? 'bg-emerald-500' : 'bg-slate-400'}`} />
+                                    {job.status === 'Active' ? 'Active' : 'Closed'}
                                   </span>
                                 </div>
 
-                                <div className="flex items-center gap-4 text-xs text-slate-600 flex-wrap">
-                                  <span className="font-bold text-slate-800 flex items-center gap-1">
-                                    <span>🏢</span> {job.company}
-                                  </span>
-                                  <span className="flex items-center gap-1">
-                                    <span>📍</span> {job.location}
-                                  </span>
-                                  <span className="font-semibold text-slate-700 flex items-center gap-1 font-mono">
-                                    <span>💰</span> {job.salary}
-                                  </span>
-                                  <span className="flex items-center gap-1">
-                                    <span>🎯</span> {job.vacancies} {job.vacancies === 1 ? 'Opening' : 'Openings'}
-                                  </span>
-                                  <span className="flex items-center gap-1">
-                                    <span>🎓</span> {job.experience}
-                                  </span>
+                                <div className="flex items-center gap-2.5 text-xs text-slate-600 flex-wrap">
+                                  <span className="font-semibold text-slate-900">{job.company}</span>
+                                  <span className="text-slate-300">|</span>
+                                  <span>{job.location}</span>
+                                  <span className="text-slate-300">|</span>
+                                  <span className="font-medium text-slate-800">{job.salary}</span>
+                                  <span className="text-slate-300">|</span>
+                                  <span>{jobStream} &bull; {job.workMode} &bull; {job.jobType}</span>
+                                  <span className="text-slate-300">|</span>
+                                  <span>{job.vacancies} {job.vacancies === 1 ? 'Opening' : 'Openings'}</span>
                                 </div>
 
-                                {/* Skills Pills */}
-                                <div className="flex items-center gap-1.5 flex-wrap pt-1">
-                                  {jobSkills.map((skill: string, sIdx: number) => (
-                                    <span
-                                      key={sIdx}
-                                      className="px-2 py-0.5 rounded-md bg-slate-100 text-slate-700 text-[11px] font-medium"
-                                    >
-                                      {skill}
-                                    </span>
-                                  ))}
-                                </div>
+                                {jobSkills.length > 0 && (
+                                  <div className="text-xs text-slate-500 pt-0.5">
+                                    Skills: {jobSkills.join(', ')}
+                                  </div>
+                                )}
                               </div>
                             </div>
 
-                            {/* Right: Actions & Applicants */}
                             <div className="flex items-center gap-2 flex-wrap lg:flex-nowrap border-t lg:border-t-0 pt-3 lg:pt-0 border-slate-100">
-                              {/* View Applicants button */}
                               <button
                                 onClick={() => setSelectedJobForApplicants(job)}
-                                className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all flex items-center gap-2 cursor-pointer shadow-2xs ${
+                                className={`px-3.5 py-2 rounded-lg text-xs font-semibold transition-colors cursor-pointer border ${
                                   applicantsCount > 0
-                                    ? 'bg-indigo-600 hover:bg-indigo-700 text-white'
-                                    : 'bg-slate-100 hover:bg-slate-200 text-slate-700'
+                                    ? 'border-rose-200 bg-rose-50 text-[#EE2C3C] hover:bg-rose-100'
+                                    : 'border-slate-200 bg-white hover:bg-slate-50 text-slate-700'
                                 }`}
                               >
-                                <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z" />
-                                </svg>
-                                <span>
-                                  {applicantsCount > 0
-                                    ? `${applicantsCount} Applied`
-                                    : '0 Candidates'}
-                                </span>
+                                {applicantsCount > 0 ? `${applicantsCount} Applied` : '0 Candidates'}
                               </button>
 
-                              {/* Toggle Active / Closed */}
                               <button
                                 onClick={() => handleToggleJobStatus(job)}
-                                className={`px-3 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer border ${
-                                  job.status === 'Active'
-                                    ? 'border-amber-200 bg-amber-50 text-amber-800 hover:bg-amber-100'
-                                    : 'border-emerald-200 bg-emerald-50 text-emerald-800 hover:bg-emerald-100'
-                                }`}
+                                className="px-3 py-2 rounded-lg text-xs font-medium transition-colors cursor-pointer border border-slate-200 bg-white hover:bg-slate-50 text-slate-700"
                                 title={job.status === 'Active' ? 'Close job' : 'Re-open job'}
                               >
                                 {job.status === 'Active' ? 'Close Vacancy' : 'Reactivate'}
                               </button>
 
-                              {/* Delete */}
                               <button
                                 onClick={() => handleDeleteJob(job.id, job.title)}
-                                className="p-2 rounded-xl border border-transparent hover:border-rose-200 hover:bg-rose-50 text-rose-600 transition-colors cursor-pointer"
+                                className="px-3 py-2 rounded-lg border border-transparent hover:border-rose-200 hover:bg-rose-50 text-rose-600 text-xs font-medium transition-colors cursor-pointer"
                                 title="Delete Vacancy"
                               >
-                                <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
-                                </svg>
+                                Delete
                               </button>
                             </div>
                           </div>
@@ -6727,75 +6442,60 @@ export default function AdminPortalPage() {
             </div>
           )}
 
-          {/* TAB 7: SUPPORT & HELPDESK TICKETS */}
+          {/* TAB 7: SUPPORT & HELPDESK TICKETS (Clean Simple UI) */}
           {(activeTab === 'Support' || activeTab === 'CADDESK Channel') && (
-            <div className="space-y-4 sm:space-y-6">
-              {/* Dynamic Stats Row */}
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-                <div className="bg-white p-5 rounded-xl border border-slate-200 shadow-2xs">
-                  <span className="text-xs font-bold text-slate-500 uppercase tracking-wider block">
-                    Total Raised Tickets
-                  </span>
-                  <div className="mt-2 flex items-baseline gap-2">
-                    <span className="text-3xl font-extrabold text-[#131313]">{adminTickets.length}</span>
-                    <span className="text-xs text-slate-500">All submissions</span>
-                  </div>
+            <div className="space-y-5">
+              {/* Unified Summary Strip */}
+              <div className="bg-white rounded-xl border border-slate-200 grid grid-cols-3 divide-x divide-slate-100">
+                <div className="p-4 sm:p-5">
+                  <span className="text-xs font-medium text-slate-500 block">Total Tickets</span>
+                  <span className="text-2xl sm:text-3xl font-bold text-slate-900 block mt-1">{adminTickets.length}</span>
                 </div>
 
-                <div className="bg-white p-5 rounded-xl border border-slate-200 shadow-2xs">
-                  <span className="text-xs font-bold text-amber-700 uppercase tracking-wider block">
-                    Pending / Under Review
+                <div className="p-4 sm:p-5">
+                  <span className="text-xs font-medium text-slate-500 block">Pending Review</span>
+                  <span className="text-2xl sm:text-3xl font-bold text-amber-600 block mt-1">
+                    {adminTickets.filter((t) => t.status !== 'Resolved').length}
                   </span>
-                  <div className="mt-2 flex items-baseline gap-2">
-                    <span className="text-3xl font-extrabold text-amber-600">
-                      {adminTickets.filter((t) => t.status !== 'Resolved').length}
-                    </span>
-                    <span className="text-xs text-amber-700">Requires attention</span>
-                  </div>
                 </div>
 
-                <div className="bg-white p-5 rounded-xl border border-slate-200 shadow-2xs">
-                  <span className="text-xs font-bold text-emerald-700 uppercase tracking-wider block">
-                    Solved &amp; Resolved
+                <div className="p-4 sm:p-5">
+                  <span className="text-xs font-medium text-slate-500 block">Resolved</span>
+                  <span className="text-2xl sm:text-3xl font-bold text-emerald-600 block mt-1">
+                    {adminTickets.filter((t) => t.status === 'Resolved').length}
                   </span>
-                  <div className="mt-2 flex items-baseline gap-2">
-                    <span className="text-3xl font-extrabold text-emerald-600">
-                      {adminTickets.filter((t) => t.status === 'Resolved').length}
-                    </span>
-                    <span className="text-xs text-emerald-700">Published to students</span>
-                  </div>
                 </div>
               </div>
 
-              {/* Search & Filter Bar */}
-              <div className="bg-white p-4 rounded-xl border border-slate-200 flex flex-col md:flex-row md:items-center justify-between gap-3 shadow-2xs">
+              {/* Clean Direct Filter Row */}
+              <div className="flex flex-col md:flex-row md:items-center justify-between gap-3">
                 <div className="flex items-center gap-1.5 overflow-x-auto pb-1 md:pb-0">
                   <button
                     onClick={() => setTicketStatusFilter('all')}
-                    className={`px-3.5 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer whitespace-nowrap ${
+                    className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap ${
                       ticketStatusFilter === 'all'
-                        ? 'bg-[#131313] text-white shadow-2xs'
-                        : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
+                        ? 'bg-rose-50 text-[#EE2C3C] border border-rose-200'
+                        : 'bg-white border border-slate-200 text-slate-600 hover:bg-slate-50'
                     }`}
                   >
-                    All Tickets ({adminTickets.length})
+                    All ({adminTickets.length})
                   </button>
                   <button
                     onClick={() => setTicketStatusFilter('open')}
-                    className={`px-3.5 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer whitespace-nowrap ${
+                    className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap ${
                       ticketStatusFilter === 'open'
-                        ? 'bg-amber-600 text-white shadow-2xs'
-                        : 'bg-amber-50 text-amber-800 hover:bg-amber-100'
+                        ? 'bg-rose-50 text-[#EE2C3C] border border-rose-200'
+                        : 'bg-white border border-slate-200 text-slate-600 hover:bg-slate-50'
                     }`}
                   >
                     Pending ({adminTickets.filter((t) => t.status !== 'Resolved').length})
                   </button>
                   <button
                     onClick={() => setTicketStatusFilter('resolved')}
-                    className={`px-3.5 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer whitespace-nowrap ${
+                    className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap ${
                       ticketStatusFilter === 'resolved'
-                        ? 'bg-emerald-700 text-white shadow-2xs'
-                        : 'bg-emerald-50 text-emerald-800 hover:bg-emerald-100'
+                        ? 'bg-rose-50 text-[#EE2C3C] border border-rose-200'
+                        : 'bg-white border border-slate-200 text-slate-600 hover:bg-slate-50'
                     }`}
                   >
                     Resolved ({adminTickets.filter((t) => t.status === 'Resolved').length})
@@ -6808,7 +6508,7 @@ export default function AdminPortalPage() {
                     value={ticketSearchQuery}
                     onChange={(e) => setTicketSearchQuery(e.target.value)}
                     placeholder="Search by ticket #, student name, ID, or subject..."
-                    className="w-full px-3.5 py-2 rounded-lg border border-slate-200 text-xs text-[#131313] focus:outline-none focus:border-[#EE2C3C] bg-white"
+                    className="w-full px-3.5 py-2 rounded-lg border border-slate-200 text-xs text-slate-900 focus:outline-none focus:border-[#EE2C3C] bg-white"
                   />
                 </div>
               </div>
@@ -6873,9 +6573,8 @@ export default function AdminPortalPage() {
                                 : 'border-slate-200 hover:border-slate-300'
                             }`}
                           >
-                            {/* Card Top Header */}
                             <div className="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-slate-100">
-                              <div className="flex flex-wrap items-center gap-2">
+                              <div className="flex flex-wrap items-center gap-2 text-xs text-slate-600">
                                 <input
                                   type="checkbox"
                                   checked={isTicketSelected}
@@ -6883,85 +6582,62 @@ export default function AdminPortalPage() {
                                   className="w-4 h-4 rounded border-slate-300 text-rose-600 focus:ring-rose-500 cursor-pointer mr-1"
                                   title="Select ticket for bulk deletion"
                                 />
-                                <span className="font-mono text-xs font-bold px-2.5 py-1 rounded-md bg-slate-100 text-slate-800 border border-slate-200">
-                                  {t.ticketNumber}
-                                </span>
-                                <span className="px-2.5 py-1 rounded-md text-xs font-semibold bg-slate-100 text-slate-700 border border-slate-200">
-                                  {t.category}
-                                </span>
-                                <span
-                                  className={`px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider ${
-                                    t.priority === 'Urgent'
-                                      ? 'bg-red-50 text-red-700 border border-red-200'
-                                      : t.priority === 'High'
-                                      ? 'bg-rose-50 text-rose-700 border border-rose-200'
-                                      : 'bg-slate-100 text-slate-700 border border-slate-200'
-                                  }`}
-                                >
+                                <span className="font-mono font-bold text-slate-900">#{t.ticketNumber}</span>
+                                <span className="text-slate-300">&bull;</span>
+                                <span>{t.category}</span>
+                                <span className="text-slate-300">&bull;</span>
+                                <span className={t.priority === 'Urgent' || t.priority === 'High' ? 'text-rose-600 font-semibold' : 'text-slate-500'}>
                                   {t.priority} Priority
                                 </span>
                               </div>
 
-                              <div className="flex items-center gap-2">
-                                <span className="text-xs text-slate-500 font-medium" suppressHydrationWarning>
-                                  Created: {t.createdAt ? new Date(t.createdAt).toLocaleDateString('en-GB') : 'Recently'}
+                              <div className="flex items-center gap-3 text-xs">
+                                <span className="text-slate-400" suppressHydrationWarning>
+                                  {t.createdAt ? new Date(t.createdAt).toLocaleDateString('en-GB') : 'Recently'}
                                 </span>
-                                {isResolved ? (
-                                  <span className="px-2.5 py-1 rounded-md text-xs font-bold bg-emerald-50 text-emerald-700 border border-emerald-200 flex items-center gap-1">
-                                    <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M5 13l4 4L19 7" />
-                                    </svg>
-                                    Resolved
-                                  </span>
-                                ) : isInProgress ? (
-                                  <span className="px-2.5 py-1 rounded-md text-xs font-bold bg-amber-50 text-amber-700 border border-amber-200">
-                                    In Progress
-                                  </span>
-                                ) : (
-                                  <span className="px-2.5 py-1 rounded-md text-xs font-bold bg-blue-50 text-blue-700 border border-blue-200">
-                                    Open
-                                  </span>
-                                )}
+                                <span className={`inline-flex items-center gap-1.5 font-semibold ${
+                                  isResolved ? 'text-emerald-700' : isInProgress ? 'text-amber-700' : 'text-slate-600'
+                                }`}>
+                                  <span className={`w-1.5 h-1.5 rounded-full ${
+                                    isResolved ? 'bg-emerald-500' : isInProgress ? 'bg-amber-500' : 'bg-slate-400'
+                                  }`} />
+                                  {isResolved ? 'Resolved' : isInProgress ? 'In Progress' : 'Open'}
+                                </span>
                               </div>
                             </div>
 
-                            {/* Student Metadata */}
-                            <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-slate-600 bg-slate-50/80 p-3 rounded-xl border border-slate-200/80">
-                              <div>
-                                <span className="font-bold text-[#131313]">{t.studentName}</span>{' '}
-                                <span className="font-mono text-slate-500">({t.studentId})</span>
-                              </div>
-                              <span className="text-slate-300">&bull;</span>
-                              <div className="font-medium text-slate-700">{t.course}</div>
-                              <span className="text-slate-300">&bull;</span>
-                              <div className="text-slate-500">{t.studentEmail}</div>
+                            {/* Student Metadata (Inline, No Box) */}
+                            <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-slate-500">
+                              <span className="font-semibold text-slate-900">{t.studentName}</span>
+                              <span>({t.studentId})</span>
+                              <span>&bull;</span>
+                              <span>{t.course}</span>
+                              <span>&bull;</span>
+                              <span>{t.studentEmail}</span>
                             </div>
 
-                            {/* Subject & Description */}
-                            <div className="space-y-1.5">
-                              <h4 className="text-base font-bold text-[#131313] leading-snug">{t.subject}</h4>
-                              <p className="text-sm text-slate-700 leading-relaxed whitespace-pre-line bg-white p-3 rounded-xl border border-slate-100">
+                            {/* Subject & Description (Direct Clean Text, No Box) */}
+                            <div className="space-y-1">
+                              <h4 className="text-base font-bold text-slate-900 leading-snug">{t.subject}</h4>
+                              <p className="text-sm text-slate-600 leading-relaxed whitespace-pre-line">
                                 {t.description}
                               </p>
                             </div>
 
-                            {/* Official Resolution Response Box (if exists) */}
+                            {/* Official Resolution (Clean Left Hairline, No Box) */}
                             {t.adminReply && (
-                              <div className="bg-emerald-50/70 border border-emerald-200 rounded-xl p-4 space-y-2">
+                              <div className="pl-3.5 border-l-2 border-emerald-500 space-y-1">
                                 <div className="flex items-center justify-between text-xs">
-                                  <span className="font-bold text-emerald-800 flex items-center gap-1.5">
-                                    <svg className="w-4 h-4 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M5 13l4 4L19 7" />
-                                    </svg>
-                                    Official Resolution from {t.resolvedBy || 'Faculty Mentor'}
+                                  <span className="font-semibold text-emerald-700">
+                                    Resolution from {t.resolvedBy || 'Faculty Mentor'}
                                   </span>
                                   {t.resolvedAt && (
-                                    <span className="text-emerald-700/80 font-medium">
+                                    <span className="text-slate-400">
                                       {new Date(t.resolvedAt).toLocaleString()}
                                     </span>
                                   )}
                                 </div>
-                                <p className="text-sm text-slate-800 whitespace-pre-line leading-relaxed font-normal">
+                                <p className="text-sm text-slate-700 whitespace-pre-line leading-relaxed">
                                   {t.adminReply}
                                 </p>
                               </div>
@@ -7009,41 +6685,26 @@ export default function AdminPortalPage() {
           {/* TAB 8: ASSIGNMENTS MANAGEMENT */}
           {activeTab === 'Assignments' && (
             <div className="space-y-6">
-              {/* Dynamic Stats Row */}
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-                <div className="bg-white p-5 rounded-xl border border-slate-200 shadow-sm">
-                  <span className="text-xs sm:text-sm font-bold text-[#666666] uppercase tracking-wider block">
-                    Total Assignments
-                  </span>
-                  <span className="text-3xl sm:text-4xl font-extrabold text-[#131313] block mt-1">
+              {/* Unified Stats Row */}
+              <div className="bg-white rounded-xl border border-slate-200 grid grid-cols-1 sm:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x divide-slate-100">
+                <div className="p-4 sm:p-5">
+                  <span className="text-xs font-medium text-slate-500 block">Total Assignments</span>
+                  <span className="text-2xl sm:text-3xl font-bold text-slate-900 block mt-1">
                     {adminAssignments.length}
                   </span>
-                  <span className="text-xs sm:text-sm text-slate-400 block mt-0.5 font-medium">
-                    Published PDF Tasks
-                  </span>
                 </div>
 
-                <div className="bg-white p-5 rounded-xl border border-slate-200 shadow-sm">
-                  <span className="text-xs sm:text-sm font-bold text-[#666666] uppercase tracking-wider block">
-                    Civil &amp; BIM Assignments
-                  </span>
-                  <span className="text-3xl sm:text-4xl font-extrabold text-[#131313] block mt-1">
+                <div className="p-4 sm:p-5">
+                  <span className="text-xs font-medium text-slate-500 block">Civil &amp; BIM</span>
+                  <span className="text-2xl sm:text-3xl font-bold text-slate-900 block mt-1">
                     {adminAssignments.filter((a) => a.course.toLowerCase().includes('civil')).length}
                   </span>
-                  <span className="text-xs sm:text-sm text-slate-400 block mt-0.5 font-medium">
-                    Drawing Projects
-                  </span>
                 </div>
 
-                <div className="bg-white p-5 rounded-xl border border-slate-200 shadow-sm">
-                  <span className="text-xs sm:text-sm font-bold text-[#666666] uppercase tracking-wider block">
-                    Mechanical / Other
-                  </span>
-                  <span className="text-3xl sm:text-4xl font-extrabold text-[#131313] block mt-1">
+                <div className="p-4 sm:p-5">
+                  <span className="text-xs font-medium text-slate-500 block">Mechanical &amp; Other</span>
+                  <span className="text-2xl sm:text-3xl font-bold text-slate-900 block mt-1">
                     {adminAssignments.filter((a) => !a.course.toLowerCase().includes('civil')).length}
-                  </span>
-                  <span className="text-xs sm:text-sm text-slate-400 block mt-0.5 font-medium">
-                    Discipline Modules
                   </span>
                 </div>
               </div>
@@ -7203,14 +6864,14 @@ export default function AdminPortalPage() {
                                           target="_blank"
                                           rel="noopener noreferrer"
                                           download
-                                          className="px-3 py-1.5 rounded-lg text-xs font-semibold text-[#131313] bg-slate-100 hover:bg-slate-200 border border-slate-200 transition-all cursor-pointer"
+                                          className="px-3 py-1.5 rounded-lg text-xs font-medium text-slate-700 bg-white hover:bg-slate-50 border border-slate-200 transition-colors cursor-pointer"
                                         >
                                           Download
                                         </a>
                                         <button
                                           type="button"
                                           onClick={() => handleOpenEditAssignment(a)}
-                                          className="px-3 py-1.5 rounded-lg text-xs font-semibold text-blue-700 bg-blue-50 hover:bg-blue-100 border border-blue-200 transition-all cursor-pointer"
+                                          className="px-3 py-1.5 rounded-lg text-xs font-medium text-slate-700 bg-white hover:bg-slate-50 border border-slate-200 transition-colors cursor-pointer"
                                           title="Edit Assignment"
                                         >
                                           Edit
@@ -7218,14 +6879,14 @@ export default function AdminPortalPage() {
                                         <button
                                           type="button"
                                           onClick={() => setSelectedAssignmentForView(a)}
-                                          className="px-3 py-1.5 rounded-lg text-xs font-semibold text-white bg-[#131313] hover:bg-slate-800 transition-all cursor-pointer"
+                                          className="px-3 py-1.5 rounded-lg text-xs font-medium text-white bg-[#EE2C3C] hover:bg-[#d62433] transition-colors cursor-pointer"
                                         >
                                           View
                                         </button>
                                         <button
                                           type="button"
                                           onClick={() => handleDeleteAssignment(a)}
-                                          className="px-3 py-1.5 rounded-lg text-xs font-semibold text-rose-600 hover:bg-rose-50 border border-slate-200 hover:border-rose-200 transition-all cursor-pointer"
+                                          className="px-3 py-1.5 rounded-lg text-xs font-medium text-rose-600 bg-white hover:bg-rose-50 border border-slate-200 hover:border-rose-200 transition-colors cursor-pointer"
                                         >
                                           Delete
                                         </button>
@@ -7257,76 +6918,60 @@ export default function AdminPortalPage() {
                 const positivePct = total > 0 ? Math.round((positiveCount / total) * 100) : 100;
 
                 return (
-                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-                    <div className="bg-white p-5 rounded-2xl border border-slate-200/90 shadow-2xs">
-                      <div className="flex items-center justify-between text-slate-500 mb-2">
-                        <span className="text-xs font-bold uppercase tracking-wider">Average Rating</span>
-                        <span className="text-amber-500 text-lg">★</span>
+                  <div className="bg-white rounded-xl border border-slate-200 grid grid-cols-2 lg:grid-cols-4 divide-y lg:divide-y-0 lg:divide-x divide-slate-200">
+                    <div className="px-5 py-4">
+                      <span className="text-[11px] font-medium text-slate-500">Average Rating</span>
+                      <div className="flex items-baseline gap-1.5 mt-1">
+                        <span className="text-xl font-semibold text-slate-900">{avgRating}</span>
+                        <span className="text-xs text-slate-400">/ 5.0 ★</span>
                       </div>
-                      <div className="flex items-baseline space-x-2">
-                        <span className="text-3xl font-black text-[#131313] tracking-tight">{avgRating}</span>
-                        <span className="text-sm font-semibold text-slate-400">/ 5.0</span>
-                      </div>
-                      <p className="text-xs text-slate-500 mt-1 font-medium">Aggregated across all courses</p>
                     </div>
 
-                    <div className="bg-white p-5 rounded-2xl border border-slate-200/90 shadow-2xs">
-                      <div className="flex items-center justify-between text-slate-500 mb-2">
-                        <span className="text-xs font-bold uppercase tracking-wider">Total Submissions</span>
-                        <span className="text-slate-400 text-sm font-mono font-bold">#</span>
+                    <div className="px-5 py-4">
+                      <span className="text-[11px] font-medium text-slate-500">Total Submissions</span>
+                      <div className="flex items-baseline gap-1.5 mt-1">
+                        <span className="text-xl font-semibold text-slate-900">{total}</span>
+                        <span className="text-xs text-slate-400">Reviews</span>
                       </div>
-                      <div className="flex items-baseline space-x-2">
-                        <span className="text-3xl font-black text-[#131313] tracking-tight">{total}</span>
-                        <span className="text-xs font-semibold text-slate-500">Reviews</span>
-                      </div>
-                      <p className="text-xs text-slate-500 mt-1 font-medium">Verified student feedback</p>
                     </div>
 
-                    <div className="bg-white p-5 rounded-2xl border border-slate-200/90 shadow-2xs">
-                      <div className="flex items-center justify-between text-slate-500 mb-2">
-                        <span className="text-xs font-bold uppercase tracking-wider">5-Star Excellence</span>
-                        <span className="text-amber-500 text-sm font-bold">★★★★★</span>
+                    <div className="px-5 py-4">
+                      <span className="text-[11px] font-medium text-slate-500">5-Star Excellence</span>
+                      <div className="flex items-baseline gap-1.5 mt-1">
+                        <span className="text-xl font-semibold text-slate-900">{fiveStars}</span>
+                        <span className="text-xs text-slate-400">Perfect scores</span>
                       </div>
-                      <div className="flex items-baseline space-x-2">
-                        <span className="text-3xl font-black text-amber-600 tracking-tight">{fiveStars}</span>
-                        <span className="text-xs font-semibold text-slate-500">Perfect scores</span>
-                      </div>
-                      <p className="text-xs text-slate-500 mt-1 font-medium">Top tier training satisfaction</p>
                     </div>
 
-                    <div className="bg-white p-5 rounded-2xl border border-slate-200/90 shadow-2xs">
-                      <div className="flex items-center justify-between text-slate-500 mb-2">
-                        <span className="text-xs font-bold uppercase tracking-wider">Positive Satisfaction</span>
-                        <span className="text-emerald-600 text-sm font-bold">✓</span>
+                    <div className="px-5 py-4">
+                      <span className="text-[11px] font-medium text-slate-500">Positive Satisfaction</span>
+                      <div className="flex items-baseline gap-1.5 mt-1">
+                        <span className="text-xl font-semibold text-emerald-600">{positivePct}%</span>
+                        <span className="text-xs text-slate-400">4★ &amp; 5★</span>
                       </div>
-                      <div className="flex items-baseline space-x-2">
-                        <span className="text-3xl font-black text-emerald-600 tracking-tight">{positivePct}%</span>
-                        <span className="text-xs font-semibold text-slate-500">Rate 4★ &amp; 5★</span>
-                      </div>
-                      <p className="text-xs text-slate-500 mt-1 font-medium">Curriculum &amp; mentor rating</p>
                     </div>
                   </div>
                 );
               })()}
 
               {/* CONTROLS: SEARCH & FILTERS */}
-              <div className="bg-white p-4 sm:p-5 rounded-2xl border border-slate-200/90 shadow-2xs flex flex-col md:flex-row md:items-center justify-between gap-4">
-                <div className="flex-1 flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+              <div className="flex flex-col md:flex-row md:items-center justify-between gap-3">
+                <div className="flex-1 flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
                   <div className="relative flex-1">
                     <input
                       type="text"
                       placeholder="Search reviews by student name, ID, or feedback..."
                       value={reviewSearchQuery}
                       onChange={(e) => setReviewSearchQuery(e.target.value)}
-                      className="w-full pl-9 pr-4 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-[#EE2C3C] transition-all bg-slate-50/50"
+                      className="w-full pl-9 pr-4 py-2 rounded-lg border border-slate-200 text-sm focus:outline-none focus:border-[#EE2C3C] transition-colors bg-white"
                     />
-                    <span className="absolute left-3 top-3 text-slate-400 text-xs">🔍</span>
+                    <span className="absolute left-3 top-2.5 text-slate-400 text-xs">🔍</span>
                   </div>
 
                   <select
                     value={reviewCourseFilter}
                     onChange={(e) => setReviewCourseFilter(e.target.value)}
-                    className="px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs font-semibold text-slate-700 bg-white focus:outline-none focus:border-[#EE2C3C]"
+                    className="px-3.5 py-2 rounded-lg border border-slate-200 text-xs font-medium text-slate-700 bg-white focus:outline-none focus:border-[#EE2C3C]"
                   >
                     <option value="all">All Courses</option>
                     {Array.from(new Set(adminReviews.map((r) => r.courseName))).map((cName) => (
@@ -7339,7 +6984,7 @@ export default function AdminPortalPage() {
                   <select
                     value={reviewRatingFilter}
                     onChange={(e) => setReviewRatingFilter(e.target.value)}
-                    className="px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs font-semibold text-slate-700 bg-white focus:outline-none focus:border-[#EE2C3C]"
+                    className="px-3.5 py-2 rounded-lg border border-slate-200 text-xs font-medium text-slate-700 bg-white focus:outline-none focus:border-[#EE2C3C]"
                   >
                     <option value="all">All Star Ratings</option>
                     <option value="5">5 Stars Only</option>
@@ -7353,7 +6998,7 @@ export default function AdminPortalPage() {
                 <div className="flex items-center space-x-2">
                   <button
                     onClick={() => fetchAdminReviews()}
-                    className="px-4 py-2 rounded-xl text-xs font-bold text-slate-700 bg-slate-100 hover:bg-slate-200 transition-all cursor-pointer flex items-center space-x-1.5"
+                    className="px-4 py-2 rounded-lg text-xs font-medium text-slate-700 bg-white border border-slate-200 hover:bg-slate-50 transition-colors cursor-pointer flex items-center space-x-1.5"
                   >
                     <span>↻</span>
                     <span>Refresh</span>
@@ -7425,32 +7070,33 @@ export default function AdminPortalPage() {
                                   <img
                                     src={rev.studentPhoto}
                                     alt={rev.studentName}
-                                    className="w-11 h-11 rounded-xl object-cover border border-slate-200 shadow-2xs"
+                                    className="w-10 h-10 rounded-full object-cover border border-slate-200"
                                   />
                                 ) : (
-                                  <div className="w-11 h-11 rounded-xl bg-[#131313] text-white flex items-center justify-center font-bold text-sm shadow-2xs">
+                                  <div className="w-10 h-10 rounded-full bg-slate-100 text-slate-700 border border-slate-200 flex items-center justify-center font-semibold text-sm">
                                     {rev.studentName.charAt(0).toUpperCase()}
                                   </div>
                                 )}
                                 <div>
                                   <div className="flex items-center space-x-2">
-                                    <h4 className="text-base font-bold text-[#131313]">{rev.studentName}</h4>
-                                    <span className="font-mono text-xs font-semibold px-2 py-0.5 rounded bg-slate-100 text-slate-600">
+                                    <h4 className="text-sm font-semibold text-slate-900">{rev.studentName}</h4>
+                                    <span className="font-mono text-xs text-slate-400">
                                       {rev.studentId}
                                     </span>
                                   </div>
-                                  <span className="text-xs text-slate-500 font-medium block">{rev.studentEmail}</span>
+                                  <span className="text-xs text-slate-500 block">{rev.studentEmail}</span>
                                 </div>
                               </div>
 
-                          <div className="flex flex-wrap items-center gap-2 self-start sm:self-auto">
-                            <span className="text-xs font-bold px-3 py-1 rounded-lg bg-[#131313] text-white font-mono">
+                          <div className="flex flex-wrap items-center gap-3 self-start sm:self-auto text-xs text-slate-500">
+                            <span className="font-medium text-slate-700">
                               {rev.courseName}
                             </span>
-                            <span className="text-xs font-bold px-2.5 py-1 rounded-lg bg-emerald-100 text-emerald-800">
+                            <span className="inline-flex items-center gap-1.5 font-medium text-emerald-700">
+                              <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
                               {rev.status || 'Verified'}
                             </span>
-                            <span className="text-xs text-slate-400 font-mono">
+                            <span className="text-slate-400 font-mono">
                               {new Date(rev.createdAt).toLocaleDateString(undefined, {
                                 year: 'numeric',
                                 month: 'short',
@@ -7466,7 +7112,7 @@ export default function AdminPortalPage() {
                             {[1, 2, 3, 4, 5].map((star) => (
                               <svg
                                 key={star}
-                                className={`w-5 h-5 ${
+                                className={`w-4 h-4 ${
                                   star <= rev.rating ? 'fill-amber-400 text-amber-400' : 'fill-slate-200 text-slate-200'
                                 }`}
                                 viewBox="0 0 20 20"
@@ -7475,21 +7121,21 @@ export default function AdminPortalPage() {
                               </svg>
                             ))}
                           </div>
-                          <span className="text-xs font-bold text-slate-800 font-mono">
+                          <span className="text-xs font-medium text-slate-600 font-mono">
                             {rev.rating}.0 / 5.0
                           </span>
                         </div>
 
                         {/* Written Review */}
-                        <div className="p-4 rounded-xl bg-slate-50/80 border border-slate-200/80 text-sm text-slate-700 leading-relaxed font-medium">
+                        <p className="text-sm text-slate-700 leading-relaxed pt-1">
                           {rev.review}
-                        </div>
+                        </p>
 
                         {/* Trainer Feedback (if provided) */}
                         {rev.trainerFeedback && (
-                          <div className="p-3 rounded-xl bg-amber-50/60 border border-amber-200/70 text-xs text-amber-900 flex items-start space-x-2">
-                            <span className="font-bold text-amber-800 flex-shrink-0">Mentor Guidance:</span>
-                            <span className="font-medium">{rev.trainerFeedback}</span>
+                          <div className="pl-3 border-l-2 border-amber-400 text-xs text-slate-600 flex items-start space-x-2">
+                            <span className="font-semibold text-slate-800 flex-shrink-0">Mentor Guidance:</span>
+                            <span>{rev.trainerFeedback}</span>
                           </div>
                         )}
 
@@ -7521,71 +7167,56 @@ export default function AdminPortalPage() {
           {/* TAB: OFFERS & DISCOUNTS MANAGEMENT (Enterprise Directory & Referral Generator) */}
           {activeTab === 'Offers' && (
             <div className="space-y-6">
-              {/* Dynamic Statistics Cards */}
-              <div className="grid grid-cols-1 xs:grid-cols-2 sm:grid-cols-2 lg:grid-cols-5 gap-3 sm:gap-4">
-                <div className="bg-white p-5 rounded-xl border border-slate-200 shadow-sm">
-                  <span className="text-xs sm:text-sm font-bold text-[#666666] uppercase tracking-wider block">
+              {/* Dynamic Statistics Strip */}
+              <div className="bg-white rounded-xl border border-slate-200 grid grid-cols-2 lg:grid-cols-5 divide-y lg:divide-y-0 lg:divide-x divide-slate-200">
+                <div className="px-5 py-4">
+                  <span className="text-[11px] font-medium text-slate-500 block">
                     Active Offers
                   </span>
                   <div className="flex items-center space-x-2 mt-1">
-                    <span className="w-3 h-3 rounded-full bg-emerald-500 animate-pulse" />
-                    <span className="text-2xl sm:text-3xl font-extrabold text-[#131313]">
+                    <span className="w-2 h-2 rounded-full bg-emerald-500" />
+                    <span className="text-xl font-semibold text-slate-900">
                       {adminOffers.filter((o) => o.status === 'Active').length}
                     </span>
                   </div>
-                  <span className="text-xs sm:text-sm text-slate-400 block mt-0.5 font-medium">
-                    Live Promos &amp; Referrals
-                  </span>
                 </div>
 
-                <div className="bg-white p-5 rounded-xl border border-slate-200 shadow-sm">
-                  <span className="text-xs sm:text-sm font-bold text-[#666666] uppercase tracking-wider block">
+                <div className="px-5 py-4">
+                  <span className="text-[11px] font-medium text-slate-500 block">
                     Course Discounts
                   </span>
-                  <span className="text-2xl sm:text-3xl font-extrabold text-[#131313] block mt-1">
+                  <span className="text-xl font-semibold text-slate-900 block mt-1">
                     {adminOffers.filter((o) => o.type === 'course_discount').length}
                   </span>
-                  <span className="text-xs sm:text-sm text-slate-400 block mt-0.5 font-medium">
-                    Tuition Fee Waivers
-                  </span>
                 </div>
 
-                <div className="bg-white p-5 rounded-xl border border-slate-200 shadow-sm">
-                  <span className="text-xs sm:text-sm font-bold text-[#666666] uppercase tracking-wider block">
+                <div className="px-5 py-4">
+                  <span className="text-[11px] font-medium text-slate-500 block">
                     Student Referrals
                   </span>
-                  <span className="text-2xl sm:text-3xl font-extrabold text-[#131313] block mt-1">
+                  <span className="text-xl font-semibold text-slate-900 block mt-1">
                     {adminOffers.filter((o) => o.type === 'referral').length}
-                  </span>
-                  <span className="text-xs sm:text-sm text-slate-400 block mt-0.5 font-medium">
-                    Peer Invite Links
                   </span>
                 </div>
 
-                <div className="bg-white p-5 rounded-xl border border-slate-200 shadow-sm">
-                  <span className="text-xs sm:text-sm font-bold text-[#666666] uppercase tracking-wider block">
+                <div className="px-5 py-4">
+                  <span className="text-[11px] font-medium text-slate-500 block">
                     Max Discount
                   </span>
-                  <span className="text-xl sm:text-2xl font-extrabold text-emerald-600 block mt-1">
+                  <span className="text-xl font-semibold text-emerald-600 block mt-1">
                     {(() => {
                       const maxPct = Math.max(0, ...adminOffers.filter((o) => o.discountType === 'percentage').map((o) => o.discountValue));
                       return maxPct > 0 ? `${maxPct}% OFF` : 'Flat Rs 1,500';
                     })()}
                   </span>
-                  <span className="text-xs sm:text-sm text-slate-400 block mt-0.5 font-medium">
-                    Best Active Value
-                  </span>
                 </div>
 
-                <div className="bg-white p-5 rounded-xl border border-slate-200 shadow-sm col-span-2 lg:col-span-1">
-                  <span className="text-xs sm:text-sm font-bold text-[#666666] uppercase tracking-wider block">
+                <div className="px-5 py-4 col-span-2 lg:col-span-1">
+                  <span className="text-[11px] font-medium text-slate-500 block">
                     Total Redemptions
                   </span>
-                  <span className="text-2xl sm:text-3xl font-extrabold text-[#131313] block mt-1">
+                  <span className="text-xl font-semibold text-slate-900 block mt-1">
                     {adminOffers.reduce((acc, o) => acc + (o.redemptionsCount || 0), 0)}
-                  </span>
-                  <span className="text-xs sm:text-sm text-slate-400 block mt-0.5 font-medium">
-                    Claimed by Trainees
                   </span>
                 </div>
               </div>
@@ -7603,10 +7234,10 @@ export default function AdminPortalPage() {
                     <button
                       key={filterTab.id}
                       onClick={() => setOffersTypeFilter(filterTab.id as any)}
-                      className={`px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer whitespace-nowrap ${
+                      className={`px-3.5 py-1.5 rounded-lg text-xs font-medium transition-colors cursor-pointer whitespace-nowrap border ${
                         offersTypeFilter === filterTab.id
-                          ? 'bg-[#131313] text-white shadow-xs'
-                          : 'bg-white border border-slate-200 text-slate-600 hover:bg-slate-50'
+                          ? 'bg-rose-50 text-[#EE2C3C] border-rose-200 font-semibold'
+                          : 'bg-white border-slate-200 text-slate-600 hover:bg-slate-50'
                       }`}
                     >
                       {filterTab.label} ({filterTab.count})
@@ -7703,17 +7334,17 @@ export default function AdminPortalPage() {
                                       />
                                     </td>
                                     <td className="py-4 px-4 sm:px-6">
-                                <div className="space-y-1">
-                                  <span className="font-bold text-[#131313] block leading-snug">
+                                <div className="space-y-0.5">
+                                  <span className="font-semibold text-slate-900 block leading-snug">
                                     {offer.title}
                                   </span>
-                                  <div className="flex items-center gap-2">
-                                    <span className="font-mono text-xs font-black tracking-wider text-[#EE2C3C] bg-rose-50 border border-rose-200 px-2 py-0.5 rounded-md">
+                                  <div className="flex items-center gap-2 text-xs">
+                                    <span className="font-mono font-semibold tracking-wider text-[#EE2C3C]">
                                       {offer.code}
                                     </span>
                                     {offer.expiryDate && (
-                                      <span className="text-[11px] text-slate-500 font-medium">
-                                        Valid till: {offer.expiryDate}
+                                      <span className="text-[11px] text-slate-400">
+                                        &middot; Valid till {offer.expiryDate}
                                       </span>
                                     )}
                                   </div>
@@ -7721,41 +7352,37 @@ export default function AdminPortalPage() {
                               </td>
 
                               <td className="py-4 px-4">
-                                <span className={`inline-block text-xs font-semibold px-2.5 py-1 rounded-md border ${
-                                  offer.type === 'referral'
-                                    ? 'bg-purple-50 text-purple-700 border-purple-200'
-                                    : 'bg-sky-50 text-sky-700 border-sky-200'
-                                }`}>
+                                <span className="text-xs font-medium text-slate-600">
                                   {offer.type === 'referral' ? 'Peer Referral' : 'Course Discount'}
                                 </span>
                               </td>
 
                               <td className="py-4 px-4">
-                                <span className="font-bold text-slate-900 block">
+                                <span className="font-semibold text-slate-900 block">
                                   {offer.discountType === 'percentage' ? `${offer.discountValue}% OFF` : `Rs ${offer.discountValue.toLocaleString()} Flat`}
                                 </span>
                                 {offer.type === 'referral' && offer.referrerReward && (
-                                  <span className="text-[11px] text-emerald-600 font-semibold block mt-0.5">
+                                  <span className="text-[11px] text-emerald-600 font-medium block mt-0.5">
                                     Referrer: {offer.referrerReward}
                                   </span>
                                 )}
                               </td>
 
                               <td className="py-4 px-4">
-                                <span className="inline-block text-xs font-semibold px-2.5 py-1 rounded-md bg-slate-100 text-slate-800 border border-slate-200 truncate max-w-[180px]">
+                                <span className="text-xs text-slate-700 truncate block max-w-[180px]">
                                   {offer.targetCourse}
                                 </span>
                               </td>
 
                               <td className="py-4 px-4">
                                 <div className="flex items-center space-x-2">
-                                  <span className="font-mono text-[11px] text-slate-600 truncate max-w-[200px]" title={offer.shareUrl}>
+                                  <span className="font-mono text-[11px] text-slate-500 truncate max-w-[200px]" title={offer.shareUrl}>
                                     {offer.shareUrl}
                                   </span>
                                   <button
                                     type="button"
                                     onClick={() => handleCopyOfferLink(offer.shareUrl, offer.id)}
-                                    className={`px-2.5 py-1 rounded-lg text-xs font-bold transition-all cursor-pointer whitespace-nowrap shadow-2xs ${
+                                    className={`px-2.5 py-1 rounded-lg text-xs font-medium transition-colors cursor-pointer whitespace-nowrap ${
                                       isCopied
                                         ? 'bg-emerald-600 text-white'
                                         : 'bg-[#EE2C3C] hover:bg-[#D71E2E] text-white'
@@ -7770,13 +7397,13 @@ export default function AdminPortalPage() {
                                 <button
                                   type="button"
                                   onClick={() => handleToggleOfferStatus(offer.id, offer.status)}
-                                  className={`inline-flex items-center gap-1.5 text-xs font-bold px-2.5 py-1 rounded-full border cursor-pointer transition-all ${
+                                  className={`inline-flex items-center gap-1.5 text-xs font-medium cursor-pointer transition-colors ${
                                     offer.status === 'Active'
-                                      ? 'text-emerald-700 bg-emerald-50 border-emerald-200 hover:bg-emerald-100'
-                                      : 'text-slate-500 bg-slate-100 border-slate-200 hover:bg-slate-200'
+                                      ? 'text-emerald-700 hover:text-emerald-800'
+                                      : 'text-slate-500 hover:text-slate-700'
                                   }`}
                                 >
-                                  <span className={`w-2 h-2 rounded-full ${offer.status === 'Active' ? 'bg-emerald-500 animate-pulse' : 'bg-slate-400'}`} />
+                                  <span className={`w-2 h-2 rounded-full ${offer.status === 'Active' ? 'bg-emerald-500' : 'bg-slate-400'}`} />
                                   <span>{offer.status}</span>
                                 </button>
                               </td>
@@ -7830,94 +7457,80 @@ export default function AdminPortalPage() {
           {/* TAB: LIVE CLASSES MANAGEMENT (Enterprise Directory & Broadcast Pattern) */}
           {activeTab === 'Live' && (
             <div className="space-y-6">
-              {/* Dynamic Live Statistics Cards */}
-              <div className="grid grid-cols-1 xs:grid-cols-2 sm:grid-cols-2 lg:grid-cols-5 gap-3 sm:gap-4">
-                <div className="bg-white p-5 rounded-xl border border-slate-200 shadow-sm">
-                  <span className="text-xs sm:text-sm font-bold text-[#666666] uppercase tracking-wider block">
+              {/* Dynamic Live Statistics Strip */}
+              <div className="bg-white rounded-xl border border-slate-200 grid grid-cols-2 lg:grid-cols-5 divide-y lg:divide-y-0 lg:divide-x divide-slate-200">
+                <div className="px-5 py-4">
+                  <span className="text-[11px] font-medium text-slate-500 block">
                     Active Broadcast
                   </span>
                   <div className="flex items-center space-x-2 mt-1">
-                    <span className={`w-3 h-3 rounded-full ${liveSession?.status === 'Live Now' && liveSession?.isLive ? 'bg-emerald-500 animate-pulse' : 'bg-slate-400'}`} />
-                    <span className={`text-xl sm:text-2xl font-extrabold ${liveSession?.status === 'Live Now' && liveSession?.isLive ? 'text-emerald-600' : 'text-slate-700'}`}>
+                    <span className={`w-2 h-2 rounded-full ${liveSession?.status === 'Live Now' && liveSession?.isLive ? 'bg-emerald-500' : 'bg-slate-400'}`} />
+                    <span className={`text-base font-semibold ${liveSession?.status === 'Live Now' && liveSession?.isLive ? 'text-emerald-600' : 'text-slate-700'}`}>
                       {liveSession?.status === 'Live Now' && liveSession?.isLive ? 'LIVE NOW' : 'OFFLINE'}
                     </span>
                   </div>
-                  <span className="text-xs sm:text-sm text-slate-400 block mt-0.5 font-medium">
-                    Real-time Workstation
-                  </span>
                 </div>
 
-                <div className="bg-white p-5 rounded-xl border border-slate-200 shadow-sm">
-                  <span className="text-xs sm:text-sm font-bold text-[#666666] uppercase tracking-wider block">
+                <div className="px-5 py-4">
+                  <span className="text-[11px] font-medium text-slate-500 block">
                     Total Broadcasts
                   </span>
-                  <span className="text-2xl sm:text-3xl font-extrabold text-[#131313] block mt-1">
+                  <span className="text-xl font-semibold text-slate-900 block mt-1">
                     {liveHistory.length}
                   </span>
-                  <span className="text-xs sm:text-sm text-slate-400 block mt-0.5 font-medium">
-                    Session Records
-                  </span>
                 </div>
 
-                <div className="bg-white p-5 rounded-xl border border-slate-200 shadow-sm">
-                  <span className="text-xs sm:text-sm font-bold text-[#666666] uppercase tracking-wider block">
+                <div className="px-5 py-4">
+                  <span className="text-[11px] font-medium text-slate-500 block">
                     Current / Next Topic
                   </span>
-                  <span className="text-sm font-bold text-[#131313] block mt-1 truncate" title={liveSession?.title || 'No Session'}>
+                  <span className="text-sm font-semibold text-slate-900 block mt-1 truncate" title={liveSession?.title || 'No Session'}>
                     {liveSession?.title || 'No Active Topic'}
                   </span>
-                  <span className="text-xs sm:text-sm text-slate-400 block mt-0.5 font-medium">
-                    Curriculum Unit
-                  </span>
                 </div>
 
-                <div className="bg-white p-5 rounded-xl border border-slate-200 shadow-sm">
-                  <span className="text-xs sm:text-sm font-bold text-[#666666] uppercase tracking-wider block">
+                <div className="px-5 py-4">
+                  <span className="text-[11px] font-medium text-slate-500 block">
                     Lead Trainer
                   </span>
-                  <span className="text-sm font-bold text-[#131313] block mt-1 truncate">
+                  <span className="text-sm font-semibold text-slate-900 block mt-1 truncate">
                     {liveSession?.trainer || 'Senior CAD Faculty'}
-                  </span>
-                  <span className="text-xs sm:text-sm text-slate-400 block mt-0.5 font-medium">
-                    Faculty Mentor
                   </span>
                 </div>
 
-                <div className="bg-white p-5 rounded-xl border border-slate-200 shadow-sm col-span-2 lg:col-span-1">
-                  <span className="text-xs sm:text-sm font-bold text-[#666666] uppercase tracking-wider block">
+                <div className="px-5 py-4 col-span-2 lg:col-span-1">
+                  <span className="text-[11px] font-medium text-slate-500 block">
                     Platform
                   </span>
-                  <span className="text-sm font-bold text-[#131313] block mt-1 truncate">
+                  <span className="text-sm font-semibold text-slate-900 block mt-1 truncate">
                     {liveSession?.platform || 'Virtual CAD Workstation'}
-                  </span>
-                  <span className="text-xs sm:text-sm text-slate-400 block mt-0.5 font-medium">
-                    CAD Lab Stream
                   </span>
                 </div>
               </div>
 
               {/* Active Emergency Broadcast Alert Banner (Shown when Live) */}
               {liveSession?.status === 'Live Now' && liveSession?.isLive && (
-                <div className="bg-emerald-50 border-2 border-emerald-300 rounded-2xl p-5 sm:p-6 flex flex-col md:flex-row md:items-center justify-between gap-4 shadow-sm animate-fadeIn">
-                  <div className="flex items-center space-x-4">
-                    <span className="relative flex h-4 w-4">
+                <div className="bg-white border border-emerald-200 rounded-xl p-5 flex flex-col md:flex-row md:items-center justify-between gap-4">
+                  <div className="flex items-center space-x-3.5">
+                    <span className="relative flex h-3 w-3">
                       <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
-                      <span className="relative inline-flex rounded-full h-4 w-4 bg-emerald-500" />
+                      <span className="relative inline-flex rounded-full h-3 w-3 bg-emerald-500" />
                     </span>
                     <div>
-                      <div className="flex items-center gap-2">
-                        <span className="text-xs font-black uppercase tracking-wider text-emerald-800 bg-emerald-200/60 px-2 py-0.5 rounded">
-                          BROADCAST CURRENTLY LIVE ON STUDENT PORTAL
+                      <div className="flex items-center gap-2 text-xs">
+                        <span className="font-semibold uppercase tracking-wider text-emerald-700">
+                          Broadcast Live on Student Portal
                         </span>
-                        <span className="text-xs font-mono font-bold text-slate-600">
+                        <span className="text-slate-400">&middot;</span>
+                        <span className="font-mono text-slate-500">
                           {liveSession.platform}
                         </span>
                       </div>
-                      <h3 className="text-lg font-bold text-slate-900 mt-1">
+                      <h3 className="text-base font-semibold text-slate-900 mt-0.5">
                         {liveSession.title}
                       </h3>
-                      <p className="text-xs text-slate-600 mt-0.5">
-                        Trainer: <span className="font-bold text-slate-900">{liveSession.trainer}</span> &bull; Audience: {liveSession.course}
+                      <p className="text-xs text-slate-500 mt-0.5">
+                        Trainer: <span className="font-medium text-slate-800">{liveSession.trainer}</span> &bull; Audience: {liveSession.course}
                       </p>
                     </div>
                   </div>
@@ -7927,7 +7540,7 @@ export default function AdminPortalPage() {
                       href={liveSession.streamUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="px-4 py-2.5 rounded-xl bg-white border border-slate-300 hover:bg-slate-50 text-slate-800 text-xs sm:text-sm font-bold transition-all shadow-2xs inline-flex items-center space-x-1.5"
+                      className="px-4 py-2 rounded-lg bg-white border border-slate-200 hover:bg-slate-50 text-slate-700 text-xs font-medium transition-colors inline-flex items-center space-x-1.5"
                     >
                       <span>Join Screen</span>
                       <span>↗</span>
@@ -7935,10 +7548,10 @@ export default function AdminPortalPage() {
                     <button
                       onClick={() => handleEndLiveSession(liveSession.id)}
                       disabled={isBroadcasting}
-                      className="px-5 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs sm:text-sm font-bold transition-all shadow-sm cursor-pointer flex items-center space-x-1.5"
+                      className="px-4 py-2 rounded-lg bg-rose-600 hover:bg-rose-700 text-white text-xs font-medium transition-colors cursor-pointer flex items-center space-x-1.5"
                     >
                       <span>⏹</span>
-                      <span>{isBroadcasting ? 'Ending...' : 'End Live Stream Immediately'}</span>
+                      <span>{isBroadcasting ? 'Ending...' : 'End Live Stream'}</span>
                     </button>
                   </div>
                 </div>
@@ -7956,10 +7569,10 @@ export default function AdminPortalPage() {
                     <button
                       key={filterTab.id}
                       onClick={() => setLiveStatusFilter(filterTab.id as any)}
-                      className={`px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer whitespace-nowrap ${
+                      className={`px-3.5 py-1.5 rounded-lg text-xs font-medium transition-colors cursor-pointer whitespace-nowrap border ${
                         liveStatusFilter === filterTab.id
-                          ? 'bg-[#131313] text-white shadow-xs'
-                          : 'bg-white border border-slate-200 text-slate-600 hover:bg-slate-50'
+                          ? 'bg-rose-50 text-[#EE2C3C] border-rose-200 font-semibold'
+                          : 'bg-white border-slate-200 text-slate-600 hover:bg-slate-50'
                       }`}
                     >
                       {filterTab.label} ({filterTab.count})
@@ -8054,14 +7667,15 @@ export default function AdminPortalPage() {
                                       />
                                     </td>
                                     <td className="py-4 px-4 sm:px-6">
-                                <div className="space-y-1">
-                                  <span className="font-bold text-[#131313] block leading-snug">
+                                <div className="space-y-0.5">
+                                  <span className="font-semibold text-slate-900 block leading-snug">
                                     {session.title}
                                   </span>
-                                  <div className="flex items-center gap-2">
-                                    <span className="text-[10px] font-mono font-bold text-slate-600 bg-slate-100 px-2 py-0.5 rounded">
+                                  <div className="flex items-center gap-2 text-xs">
+                                    <span className="text-[11px] font-mono text-slate-500">
                                       {session.platform}
                                     </span>
+                                    <span className="text-slate-300">&middot;</span>
                                     <a
                                       href={session.streamUrl}
                                       target="_blank"
@@ -8074,32 +7688,32 @@ export default function AdminPortalPage() {
                                 </div>
                               </td>
 
-                              <td className="py-4 px-4 font-semibold text-slate-800">
+                              <td className="py-4 px-4 font-medium text-slate-700">
                                 {session.trainer}
                               </td>
 
-                              <td className="py-4 px-4">
-                                <span className="inline-block text-xs font-semibold px-2.5 py-1 rounded-md bg-slate-100 text-slate-800 border border-slate-200">
-                                  {session.course}
-                                </span>
+                              <td className="py-4 px-4 text-xs text-slate-600">
+                                {session.course}
                               </td>
 
-                              <td className="py-4 px-4 font-mono text-xs text-slate-600">
+                              <td className="py-4 px-4 font-mono text-xs text-slate-500">
                                 {session.timing}
                               </td>
 
                               <td className="py-4 px-4">
                                 {isCurrentlyLive ? (
-                                  <span className="inline-flex items-center gap-1.5 text-xs font-bold text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-full border border-emerald-200">
-                                    <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
+                                  <span className="inline-flex items-center gap-1.5 text-xs font-medium text-emerald-700">
+                                    <span className="w-2 h-2 rounded-full bg-emerald-500" />
                                     <span>Live Now</span>
                                   </span>
                                 ) : session.status === 'Scheduled' ? (
-                                  <span className="inline-flex items-center gap-1.5 text-xs font-bold text-sky-700 bg-sky-50 px-2.5 py-1 rounded-full border border-sky-200">
+                                  <span className="inline-flex items-center gap-1.5 text-xs font-medium text-slate-700">
+                                    <span className="w-2 h-2 rounded-full bg-amber-500" />
                                     <span>Scheduled</span>
                                   </span>
                                 ) : (
-                                  <span className="inline-flex items-center gap-1.5 text-xs font-bold text-slate-500 bg-slate-100 px-2.5 py-1 rounded-full border border-slate-200">
+                                  <span className="inline-flex items-center gap-1.5 text-xs font-medium text-slate-400">
+                                    <span className="w-2 h-2 rounded-full bg-slate-300" />
                                     <span>Ended</span>
                                   </span>
                                 )}
@@ -8111,7 +7725,7 @@ export default function AdminPortalPage() {
                                     <button
                                       type="button"
                                       onClick={() => handleEndLiveSession(session.id)}
-                                      className="px-3 py-1.5 rounded-lg text-xs font-bold bg-rose-50 text-rose-600 border border-rose-200 hover:bg-rose-100 transition-all cursor-pointer"
+                                      className="px-3 py-1.5 rounded-lg text-xs font-medium bg-white text-rose-600 border border-rose-200 hover:bg-rose-50 transition-colors cursor-pointer"
                                     >
                                       End Stream
                                     </button>
@@ -8129,7 +7743,7 @@ export default function AdminPortalPage() {
                                         setLiveFormDescription(session.description);
                                         handleBroadcastLive('Live Now');
                                       }}
-                                      className="px-3 py-1.5 rounded-lg text-xs font-bold bg-emerald-50 text-emerald-700 border border-emerald-200 hover:bg-emerald-100 transition-all cursor-pointer"
+                                      className="px-3 py-1.5 rounded-lg text-xs font-medium bg-white text-emerald-700 border border-emerald-200 hover:bg-emerald-50 transition-colors cursor-pointer"
                                     >
                                       Go Live
                                     </button>
@@ -8181,8 +7795,8 @@ export default function AdminPortalPage() {
             <div className="space-y-5">
               
               {/* Horizontal Sub-Navigation Tabs across the 6 Website Sections */}
-              <div className="bg-white border-2 border-slate-200 rounded-2xl p-3 shadow-xs flex items-center justify-between gap-3 overflow-x-auto no-scrollbar whitespace-nowrap">
-                <div className="flex items-center gap-2">
+              <div className="bg-white border border-slate-200 rounded-xl p-2.5 flex items-center justify-between gap-2 overflow-x-auto no-scrollbar whitespace-nowrap">
+                <div className="flex items-center gap-1.5">
                   {[
                     { id: 'hero', label: '1. Hero Section', isHidden: siteContent.hero.hidden },
                     { id: 'programs', label: '2. Explore Programs By Domain', isHidden: siteContent.programs.hidden },
@@ -8200,18 +7814,16 @@ export default function AdminPortalPage() {
                           setCmsActiveSection(tab.id as any);
                           setCmsNotification(null);
                         }}
-                        className={`px-4 py-2.5 rounded-xl text-xs font-bold transition-all flex items-center gap-2 cursor-pointer ${
+                        className={`px-3.5 py-2 rounded-lg text-xs font-medium transition-colors flex items-center gap-2 cursor-pointer border ${
                           isActive
-                            ? 'bg-[#15304C] text-white shadow-xs'
-                            : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
+                            ? 'bg-rose-50 text-[#EE2C3C] border-rose-200 font-semibold'
+                            : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-50'
                         }`}
                       >
                         <span>{tab.label}</span>
                         {tab.isHidden && (
-                          <span className={`px-1.5 py-0.2 rounded text-[9px] font-black uppercase ${
-                            isActive ? 'bg-[#EE2C3C] text-white' : 'bg-rose-100 text-rose-700'
-                          }`}>
-                            HIDDEN
+                          <span className="text-[10px] font-semibold uppercase text-rose-600">
+                            (Hidden)
                           </span>
                         )}
                       </button>
@@ -8223,7 +7835,7 @@ export default function AdminPortalPage() {
                   href="/"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="px-4 py-2 rounded-xl text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-700 transition-colors shrink-0"
+                  className="px-3.5 py-2 rounded-lg text-xs font-medium bg-white border border-slate-200 hover:bg-slate-50 text-slate-700 transition-colors shrink-0"
                 >
                   View Live Site
                 </Link>
@@ -8251,11 +7863,11 @@ export default function AdminPortalPage() {
 
               {/* SECTION 1: HERO SECTION */}
               {cmsActiveSection === 'hero' && (
-                <div className="bg-white border-2 border-slate-200 rounded-2xl p-5 sm:p-7 space-y-6">
+                <div className="bg-white border border-slate-200 rounded-xl p-5 sm:p-6 space-y-6">
                   {/* Section Control Action Bar */}
-                  <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-5 border-b border-slate-200 gap-4">
+                  <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-4 border-b border-slate-200 gap-4">
                     <div>
-                      <h3 className="text-xl font-black text-[#15304C]">
+                      <h3 className="text-lg font-semibold text-slate-900">
                         Hero Section
                       </h3>
                     </div>
@@ -8265,10 +7877,10 @@ export default function AdminPortalPage() {
                         type="button"
                         onClick={() => handleToggleSectionVisibility('hero')}
                         disabled={cmsSaving}
-                        className={`px-3.5 py-2 rounded-xl text-xs font-bold transition-colors cursor-pointer ${
+                        className={`px-3.5 py-2 rounded-lg text-xs font-medium transition-colors cursor-pointer border ${
                           siteContent.hero.hidden
-                            ? 'bg-emerald-600 hover:bg-emerald-700 text-white'
-                            : 'bg-slate-800 hover:bg-slate-900 text-white'
+                            ? 'bg-emerald-600 hover:bg-emerald-700 text-white border-emerald-600'
+                            : 'bg-white hover:bg-slate-50 text-slate-700 border-slate-200'
                         }`}
                       >
                         {siteContent.hero.hidden ? 'Show on Website' : 'Hide from Website'}
@@ -8407,7 +8019,7 @@ export default function AdminPortalPage() {
                               />
                               <label
                                 htmlFor="hero-img-upload"
-                                className="inline-block px-3.5 py-1.5 rounded-lg text-xs font-bold bg-[#15304C] text-white hover:bg-[#0E2033] cursor-pointer"
+                                className="inline-block px-3.5 py-1.5 rounded-lg text-xs font-medium bg-white border border-slate-200 text-slate-700 hover:bg-slate-50 cursor-pointer"
                               >
                                 {isUploadingImage ? 'Uploading...' : 'Upload Image File'}
                               </label>
@@ -8507,11 +8119,11 @@ export default function AdminPortalPage() {
 
               {/* SECTION 2: PROGRAMS SHOWCASE */}
               {cmsActiveSection === 'programs' && (
-                <div className="bg-white border-2 border-slate-200 rounded-2xl p-5 sm:p-7 space-y-6">
+                <div className="bg-white border border-slate-200 rounded-xl p-5 sm:p-6 space-y-6">
                   {/* Action Bar */}
-                  <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-5 border-b border-slate-200 gap-4">
+                  <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-4 border-b border-slate-200 gap-4">
                     <div>
-                      <h3 className="text-xl font-black text-[#15304C]">
+                      <h3 className="text-lg font-semibold text-slate-900">
                         Explore Programs By Engineering Domain (Accordion Showcase)
                       </h3>
                     </div>
@@ -8521,10 +8133,10 @@ export default function AdminPortalPage() {
                         type="button"
                         onClick={() => handleToggleSectionVisibility('programs')}
                         disabled={cmsSaving}
-                        className={`px-3.5 py-2 rounded-xl text-xs font-bold transition-colors cursor-pointer ${
+                        className={`px-3.5 py-2 rounded-lg text-xs font-medium transition-colors cursor-pointer border ${
                           siteContent.programs.hidden
-                            ? 'bg-emerald-600 hover:bg-emerald-700 text-white'
-                            : 'bg-slate-800 hover:bg-slate-900 text-white'
+                            ? 'bg-emerald-600 hover:bg-emerald-700 text-white border-emerald-600'
+                            : 'bg-white hover:bg-slate-50 text-slate-700 border-slate-200'
                         }`}
                       >
                         {siteContent.programs.hidden ? 'Show on Website' : 'Hide from Website'}
@@ -8688,7 +8300,7 @@ export default function AdminPortalPage() {
                                   />
                                   <label
                                     htmlFor={`dom-img-${index}`}
-                                    className="inline-block px-2.5 py-1 rounded text-[11px] font-bold bg-[#15304C] text-white cursor-pointer"
+                                    className="inline-block px-2.5 py-1 rounded text-[11px] font-medium bg-white border border-slate-200 text-slate-700 hover:bg-slate-50 cursor-pointer"
                                   >
                                     Upload Image
                                   </label>
@@ -8738,7 +8350,7 @@ export default function AdminPortalPage() {
                                   />
                                   <label
                                     htmlFor={`dom-bg-${index}`}
-                                    className="inline-block px-2.5 py-1 rounded text-[11px] font-bold bg-[#15304C] text-white cursor-pointer"
+                                    className="inline-block px-2.5 py-1 rounded text-[11px] font-medium bg-white border border-slate-200 text-slate-700 hover:bg-slate-50 cursor-pointer"
                                   >
                                     Upload Background
                                   </label>
@@ -8768,11 +8380,11 @@ export default function AdminPortalPage() {
 
               {/* SECTION 3: COURSE CATALOG */}
               {cmsActiveSection === 'catalog' && (
-                <div className="bg-white border-2 border-slate-200 rounded-2xl p-5 sm:p-7 space-y-6">
+                <div className="bg-white border border-slate-200 rounded-xl p-5 sm:p-6 space-y-6">
                   {/* Action Bar */}
-                  <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-5 border-b border-slate-200 gap-4">
+                  <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-4 border-b border-slate-200 gap-4">
                     <div>
-                      <h3 className="text-xl font-black text-[#15304C]">
+                      <h3 className="text-lg font-semibold text-slate-900">
                         Course Catalog Section
                       </h3>
                     </div>
@@ -8782,10 +8394,10 @@ export default function AdminPortalPage() {
                         type="button"
                         onClick={() => handleToggleSectionVisibility('catalog')}
                         disabled={cmsSaving}
-                        className={`px-3.5 py-2 rounded-xl text-xs font-bold transition-colors cursor-pointer ${
+                        className={`px-3.5 py-2 rounded-lg text-xs font-medium transition-colors cursor-pointer border ${
                           siteContent.catalog.hidden
-                            ? 'bg-emerald-600 hover:bg-emerald-700 text-white'
-                            : 'bg-slate-800 hover:bg-slate-900 text-white'
+                            ? 'bg-emerald-600 hover:bg-emerald-700 text-white border-emerald-600'
+                            : 'bg-white hover:bg-slate-50 text-slate-700 border-slate-200'
                         }`}
                       >
                         {siteContent.catalog.hidden ? 'Show on Website' : 'Hide from Website'}
@@ -8865,19 +8477,19 @@ export default function AdminPortalPage() {
                   </div>
 
                   {/* Quick Shortcut to Courses Management */}
-                  <div className="p-4 rounded-xl bg-slate-100 border border-slate-300 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                  <div className="p-4 rounded-xl bg-white border border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                     <div>
-                      <span className="text-xs font-bold text-[#15304C] uppercase tracking-wider block">
+                      <span className="text-xs font-semibold text-slate-800 uppercase tracking-wider block">
                         Manage Individual Courses &amp; Modules
                       </span>
-                      <p className="text-xs text-slate-600 mt-0.5">
+                      <p className="text-xs text-slate-500 mt-0.5">
                         Course cards, syllabi, software lists, and pricing can be managed in the &quot;Courses&quot; tab of the Admin Console.
                       </p>
                     </div>
                     <button
                       type="button"
                       onClick={() => setActiveTab('Courses')}
-                      className="px-4 py-2 rounded-xl text-xs font-bold bg-[#15304C] text-white hover:bg-[#0E2033] shrink-0 cursor-pointer"
+                      className="px-4 py-2 rounded-lg text-xs font-medium bg-white border border-slate-200 text-slate-700 hover:bg-slate-50 shrink-0 cursor-pointer"
                     >
                       Open Courses Tab
                     </button>
@@ -8887,11 +8499,11 @@ export default function AdminPortalPage() {
 
               {/* SECTION 4: HIRING PARTNERS */}
               {cmsActiveSection === 'partners' && (
-                <div className="bg-white border-2 border-slate-200 rounded-2xl p-5 sm:p-7 space-y-6">
+                <div className="bg-white border border-slate-200 rounded-xl p-5 sm:p-6 space-y-6">
                   {/* Action Bar */}
-                  <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-5 border-b border-slate-200 gap-4">
+                  <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-4 border-b border-slate-200 gap-4">
                     <div>
-                      <h3 className="text-xl font-black text-[#15304C]">
+                      <h3 className="text-lg font-semibold text-slate-900">
                         Hiring Partners
                       </h3>
                     </div>
@@ -8901,10 +8513,10 @@ export default function AdminPortalPage() {
                         type="button"
                         onClick={() => handleToggleSectionVisibility('partners')}
                         disabled={cmsSaving}
-                        className={`px-3.5 py-2 rounded-xl text-xs font-bold transition-colors cursor-pointer ${
+                        className={`px-3.5 py-2 rounded-lg text-xs font-medium transition-colors cursor-pointer border ${
                           siteContent.partners.hidden
-                            ? 'bg-emerald-600 hover:bg-emerald-700 text-white'
-                            : 'bg-slate-800 hover:bg-slate-900 text-white'
+                            ? 'bg-emerald-600 hover:bg-emerald-700 text-white border-emerald-600'
+                            : 'bg-white hover:bg-slate-50 text-slate-700 border-slate-200'
                         }`}
                       >
                         {siteContent.partners.hidden ? 'Show on Website' : 'Hide from Website'}
@@ -9011,7 +8623,7 @@ export default function AdminPortalPage() {
                             setNewPartnerName('');
                           }
                         }}
-                        className="px-4 py-2 rounded-xl text-xs font-bold bg-[#15304C] text-white hover:bg-[#0E2033] cursor-pointer"
+                        className="px-4 py-2 rounded-lg text-xs font-semibold bg-[#EE2C3C] text-white hover:bg-[#d62433] cursor-pointer"
                       >
                         Add Partner
                       </button>
@@ -9021,7 +8633,7 @@ export default function AdminPortalPage() {
                       {siteContent.partners.partners.map((partner, pIdx) => (
                         <div
                           key={pIdx}
-                          className="px-3 py-1.5 rounded-lg bg-slate-100 border border-slate-300 text-xs font-bold text-slate-800 flex items-center gap-2"
+                          className="px-3 py-1.5 rounded-lg bg-white border border-slate-200 text-xs font-medium text-slate-800 flex items-center gap-2"
                         >
                           <span>{partner}</span>
                           <button
@@ -9047,11 +8659,11 @@ export default function AdminPortalPage() {
 
               {/* SECTION 5: ADMISSIONS & WORKSTATION RESERVATION */}
               {cmsActiveSection === 'enrollment' && (
-                <div className="bg-white border-2 border-slate-200 rounded-2xl p-5 sm:p-7 space-y-6">
+                <div className="bg-white border border-slate-200 rounded-xl p-5 sm:p-6 space-y-6">
                   {/* Action Bar */}
-                  <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-5 border-b border-slate-200 gap-4">
+                  <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-4 border-b border-slate-200 gap-4">
                     <div>
-                      <h3 className="text-xl font-black text-[#15304C]">
+                      <h3 className="text-lg font-semibold text-slate-900">
                         Admissions &amp; Workstation Booking
                       </h3>
                     </div>
@@ -9061,10 +8673,10 @@ export default function AdminPortalPage() {
                         type="button"
                         onClick={() => handleToggleSectionVisibility('enrollment')}
                         disabled={cmsSaving}
-                        className={`px-3.5 py-2 rounded-xl text-xs font-bold transition-colors cursor-pointer ${
+                        className={`px-3.5 py-2 rounded-lg text-xs font-medium transition-colors cursor-pointer border ${
                           siteContent.enrollment.hidden
-                            ? 'bg-emerald-600 hover:bg-emerald-700 text-white'
-                            : 'bg-slate-800 hover:bg-slate-900 text-white'
+                            ? 'bg-emerald-600 hover:bg-emerald-700 text-white border-emerald-600'
+                            : 'bg-white hover:bg-slate-50 text-slate-700 border-slate-200'
                         }`}
                       >
                         {siteContent.enrollment.hidden ? 'Show on Website' : 'Hide from Website'}
@@ -9198,11 +8810,11 @@ export default function AdminPortalPage() {
 
               {/* SECTION 6: FOOTER & ACCREDITATIONS */}
               {cmsActiveSection === 'footer' && (
-                <div className="bg-white border-2 border-slate-200 rounded-2xl p-5 sm:p-7 space-y-6">
+                <div className="bg-white border border-slate-200 rounded-xl p-5 sm:p-6 space-y-6">
                   {/* Action Bar */}
-                  <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-5 border-b border-slate-200 gap-4">
+                  <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-4 border-b border-slate-200 gap-4">
                     <div>
-                      <h3 className="text-xl font-black text-[#15304C]">
+                      <h3 className="text-lg font-semibold text-slate-900">
                         Footer &amp; Campus Contact
                       </h3>
                     </div>
@@ -9212,10 +8824,10 @@ export default function AdminPortalPage() {
                         type="button"
                         onClick={() => handleToggleSectionVisibility('footer')}
                         disabled={cmsSaving}
-                        className={`px-3.5 py-2 rounded-xl text-xs font-bold transition-colors cursor-pointer ${
+                        className={`px-3.5 py-2 rounded-lg text-xs font-medium transition-colors cursor-pointer border ${
                           siteContent.footer.hidden
-                            ? 'bg-emerald-600 hover:bg-emerald-700 text-white'
-                            : 'bg-slate-800 hover:bg-slate-900 text-white'
+                            ? 'bg-emerald-600 hover:bg-emerald-700 text-white border-emerald-600'
+                            : 'bg-white hover:bg-slate-50 text-slate-700 border-slate-200'
                         }`}
                       >
                         {siteContent.footer.hidden ? 'Show on Website' : 'Hide from Website'}
@@ -9431,7 +9043,7 @@ export default function AdminPortalPage() {
                             setNewAccreditationName('');
                           }
                         }}
-                        className="px-4 py-2 rounded-xl text-xs font-bold bg-[#15304C] text-white hover:bg-[#0E2033] cursor-pointer"
+                        className="px-4 py-2 rounded-lg text-xs font-semibold bg-[#EE2C3C] text-white hover:bg-[#d62433] cursor-pointer"
                       >
                         Add Badge
                       </button>
@@ -9441,7 +9053,7 @@ export default function AdminPortalPage() {
                       {siteContent.footer.accreditations.map((acc, aIdx) => (
                         <div
                           key={aIdx}
-                          className="px-3 py-1.5 rounded-lg bg-slate-100 border border-slate-300 text-xs font-bold text-slate-800 flex items-center gap-2"
+                          className="px-3 py-1.5 rounded-lg bg-white border border-slate-200 text-xs font-medium text-slate-800 flex items-center gap-2"
                         >
                           <span>{acc}</span>
                           <button
@@ -9824,19 +9436,19 @@ export default function AdminPortalPage() {
         </div>
       )}
 
-      {/* MODAL 2: VIEW ENROLLED STUDENTS IN A COURSE */}
+              {/* MODAL 2: VIEW ENROLLED STUDENTS IN A COURSE */}
       {selectedCourseForStudents && (
         <div className="fixed inset-0 z-50 bg-[#0F172A]/70 flex items-center justify-center p-3 sm:p-4 overflow-y-auto">
-          <div className="bg-[#FFFFFF] rounded-2xl max-w-2xl w-full p-4 sm:p-6 lg:p-8 space-y-5 sm:space-y-6 shadow-2xl border-2 border-[#131313] max-h-[90vh] overflow-y-auto my-auto">
-            <div className="flex justify-between items-start pb-4 border-b-2 border-[#E2E8F0]">
+          <div className="bg-white rounded-xl max-w-2xl w-full p-5 sm:p-6 space-y-5 shadow-2xl border border-slate-200 max-h-[90vh] overflow-y-auto my-auto">
+            <div className="flex justify-between items-start pb-4 border-b border-slate-200">
               <div>
-                <span className="text-xs font-black text-[#EE2C3C] uppercase tracking-wider block">
+                <span className="text-xs font-semibold text-[#EE2C3C] uppercase tracking-wider block">
                   COURSE ENROLLMENT LIST
                 </span>
-                <h3 className="text-xl font-black text-[#131313]">
+                <h3 className="text-lg font-semibold text-slate-900">
                   {selectedCourseForStudents.title}
                 </h3>
-                <span className="text-xs font-mono font-bold text-[#64748B]">
+                <span className="text-xs font-mono text-slate-500">
                   {selectedCourseForStudents.code} &bull; {selectedCourseForStudents.domain}
                 </span>
               </div>
@@ -9844,7 +9456,7 @@ export default function AdminPortalPage() {
             </div>
 
             {/* Students taking this course */}
-            <div className="space-y-2.5 max-h-80 overflow-y-auto">
+            <div className="space-y-2 max-h-80 overflow-y-auto">
               {(() => {
                 const enrolled = students.filter((s) =>
                   s.assignedCourses?.some(
@@ -9854,7 +9466,7 @@ export default function AdminPortalPage() {
 
                 if (enrolled.length === 0) {
                   return (
-                    <div className="py-8 text-center text-sm font-bold text-[#64748B]">
+                    <div className="py-8 text-center text-sm text-slate-500">
                       No students currently assigned to this course track.
                     </div>
                   );
@@ -9863,34 +9475,35 @@ export default function AdminPortalPage() {
                 return enrolled.map((stu) => (
                   <div
                     key={stu.id}
-                    className="p-4 rounded-xl border-2 border-[#E2E8F0] bg-[#F8FAFC] flex justify-between items-center"
+                    className="p-3.5 rounded-lg border border-slate-200 bg-white flex justify-between items-center"
                   >
                     <div>
-                      <span className="text-sm font-black text-[#131313] block">{stu.name}</span>
-                      <span className="text-xs text-[#64748B] font-semibold">
+                      <span className="text-sm font-semibold text-slate-900 block">{stu.name}</span>
+                      <span className="text-xs text-slate-500">
                         {stu.studentId} &bull; {stu.college} &bull; {stu.officialMobile}
                       </span>
                     </div>
                     <span
-                      className={`text-xs font-black px-3 py-1 rounded-full ${
+                      className={`inline-flex items-center gap-1.5 text-xs font-medium ${
                         stu.accessStatus === 'active'
-                          ? 'bg-[#DCFCE7] text-[#166534]'
-                          : 'bg-[#FEE2E2] text-[#991B1B]'
+                          ? 'text-emerald-700'
+                          : 'text-rose-700'
                       }`}
                     >
-                      {stu.accessStatus === 'active' ? '[ACTIVE]' : '[REVOKED]'}
+                      <span className={`w-1.5 h-1.5 rounded-full ${stu.accessStatus === 'active' ? 'bg-emerald-500' : 'bg-rose-500'}`} />
+                      {stu.accessStatus === 'active' ? 'Active' : 'Revoked'}
                     </span>
                   </div>
                 ));
               })()}
             </div>
 
-            <div className="pt-2 flex justify-end border-t-2 border-[#E2E8F0]">
+            <div className="pt-3 flex justify-end border-t border-slate-200">
               <button
                 onClick={() => setSelectedCourseForStudents(null)}
-                className="px-6 py-2.5 rounded-xl bg-[#131313] text-[#FFFFFF] text-sm sm:text-base font-bold"
+                className="px-5 py-2 rounded-lg bg-[#EE2C3C] hover:bg-[#d62433] text-white text-sm font-medium cursor-pointer"
               >
-                DONE
+                Done
               </button>
             </div>
           </div>
@@ -9900,13 +9513,13 @@ export default function AdminPortalPage() {
       {/* MODAL 3: VIEW STUDENT DESIGNS */}
       {selectedStudentForDesign && (
         <div className="fixed inset-0 z-50 bg-[#0F172A]/70 flex items-center justify-center p-3 sm:p-4 overflow-y-auto">
-          <div className="bg-[#FFFFFF] rounded-2xl max-w-lg w-full p-4 sm:p-6 space-y-4 shadow-2xl border-2 border-[#131313] max-h-[90vh] overflow-y-auto my-auto">
-            <div className="flex justify-between items-center pb-3 border-b-2 border-[#E2E8F0]">
+          <div className="bg-white rounded-xl max-w-lg w-full p-5 sm:p-6 space-y-4 shadow-2xl border border-slate-200 max-h-[90vh] overflow-y-auto my-auto">
+            <div className="flex justify-between items-center pb-3 border-b border-slate-200">
               <div>
-                <h3 className="text-lg font-black text-[#131313]">
+                <h3 className="text-base font-semibold text-slate-900">
                   {selectedStudentForDesign.name}'s CAD Designs
                 </h3>
-                <span className="text-xs text-[#64748B] font-semibold">{selectedStudentForDesign.courseName}</span>
+                <span className="text-xs text-slate-500">{selectedStudentForDesign.courseName}</span>
               </div>
               <RedCrossCloseButton onClick={() => setSelectedStudentForDesign(null)} />
             </div>
@@ -9914,27 +9527,27 @@ export default function AdminPortalPage() {
             <div className="space-y-2">
               {selectedStudentForDesign.designs && selectedStudentForDesign.designs.length > 0 ? (
                 selectedStudentForDesign.designs.map((des, idx) => (
-                  <div key={idx} className="p-3.5 bg-[#F8FAFC] rounded-xl border border-[#E2E8F0] flex justify-between items-center">
-                    <span className="text-sm sm:text-base font-semibold text-[#131313]">{des}</span>
+                  <div key={idx} className="p-3 bg-white rounded-lg border border-slate-200 flex justify-between items-center">
+                    <span className="text-sm font-medium text-slate-900">{des}</span>
                     <button
                       onClick={() => showToast(`Inspecting CAD 3D layers for ${des}...`)}
-                      className="px-3 py-1.5 rounded bg-[#2563EB] text-[#FFFFFF] text-xs font-bold"
+                      className="px-3 py-1.5 rounded-lg bg-white border border-slate-200 hover:bg-slate-50 text-slate-700 text-xs font-medium cursor-pointer"
                     >
-                      INSPECT 3D
+                      Inspect 3D
                     </button>
                   </div>
                 ))
               ) : (
-                <div className="py-6 text-center text-xs text-[#64748B]">No CAD files submitted yet.</div>
+                <div className="py-6 text-center text-xs text-slate-500">No CAD files submitted yet.</div>
               )}
             </div>
 
             <div className="pt-2 flex justify-end">
               <button
                 onClick={() => setSelectedStudentForDesign(null)}
-                className="px-5 py-2.5 rounded-xl bg-[#131313] text-[#FFFFFF] text-sm sm:text-base font-bold"
+                className="px-5 py-2 rounded-lg bg-[#EE2C3C] hover:bg-[#d62433] text-white text-sm font-medium cursor-pointer"
               >
-                DONE
+                Done
               </button>
             </div>
           </div>
@@ -13717,37 +13330,32 @@ export default function AdminPortalPage() {
       {/* MODAL 8: MOVE COURSE TO RELATED FOLDER (Visual 6-Folder Selection) */}
       {movingCourse && (
         <div className="fixed inset-0 z-50 bg-[#0F172A]/70 flex items-center justify-center p-3 sm:p-4 overflow-y-auto">
-          <div className="bg-[#FFFFFF] rounded-2xl max-w-2xl w-full p-4 sm:p-6 lg:p-8 space-y-4 sm:space-y-5 shadow-2xl border-2 border-[#131313] max-h-[90vh] overflow-y-auto my-auto">
-            <div className="flex justify-between items-center pb-3 border-b-2 border-[#E2E8F0]">
-              <div className="flex items-center space-x-3">
-                <div className="w-10 h-10 rounded-xl bg-[#2563EB] text-[#FFFFFF] flex items-center justify-center shadow-md">
-                  
-                </div>
-                <div>
-                  <span className="text-sm font-semibold font-black text-[#2563EB] uppercase tracking-wider block">
-                    RELOCATE DISCIPLINE FOLDER
-                  </span>
-                  <h3 className="text-lg sm:text-xl font-black text-[#131313]">
-                    Move Course to Engineering Folder
-                  </h3>
-                </div>
+          <div className="bg-white rounded-xl max-w-2xl w-full p-5 sm:p-6 space-y-4 shadow-2xl border border-slate-200 max-h-[90vh] overflow-y-auto my-auto">
+            <div className="flex justify-between items-center pb-3 border-b border-slate-200">
+              <div>
+                <span className="text-xs font-semibold text-[#EE2C3C] uppercase tracking-wider block">
+                  RELOCATE DISCIPLINE FOLDER
+                </span>
+                <h3 className="text-lg font-semibold text-slate-900">
+                  Move Course to Engineering Folder
+                </h3>
               </div>
               <RedCrossCloseButton onClick={() => setMovingCourse(null)} />
             </div>
 
-            <div className="p-4 bg-[#F8FAFC] rounded-xl border-2 border-[#E2E8F0] space-y-1">
-              <span className="text-xs font-mono font-bold text-[#EE2C3C] block">{movingCourse.code}</span>
-              <h4 className="text-base font-black text-[#131313]">{movingCourse.title}</h4>
-              <p className="text-xs text-[#64748B] font-semibold">
+            <div className="pb-3 border-b border-slate-100 space-y-0.5">
+              <span className="text-xs font-mono font-semibold text-[#EE2C3C] block">{movingCourse.code}</span>
+              <h4 className="text-sm font-semibold text-slate-900">{movingCourse.title}</h4>
+              <p className="text-xs text-slate-500">
                 Current Folder:{' '}
-                <span className="text-[#131313] font-bold">
+                <span className="text-slate-800 font-medium">
                   {foldersList.find((f) => f.id === movingCourse.folder)?.name || MAIN_FOLDERS.find((f) => f.id === movingCourse.folder)?.name || movingCourse.domain}
                 </span>
               </p>
             </div>
 
             <div>
-              <label className="block text-xs font-black text-[#334155] mb-2 uppercase tracking-wide">
+              <label className="block text-xs font-semibold text-slate-700 mb-2 uppercase tracking-wide">
                 Select Destination Folder:
               </label>
               <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-2.5">
@@ -13758,21 +13366,21 @@ export default function AdminPortalPage() {
                       key={folder.id}
                       type="button"
                       onClick={() => setTargetMoveFolder(folder.id)}
-                      className={`p-3 rounded-xl border-2 text-left transition-all flex flex-col justify-between ${
+                      className={`p-3 rounded-lg border text-left transition-colors flex flex-col justify-between cursor-pointer ${
                         isSelected
-                          ? 'border-[#2563EB] bg-[#EFF6FF] shadow-sm'
-                          : 'border-[#CBD5E1] bg-[#FFFFFF] hover:border-[#131313]'
+                          ? 'border-[#EE2C3C] bg-rose-50/70'
+                          : 'border-slate-200 bg-white hover:bg-slate-50'
                       }`}
                     >
                       <div className="flex items-center justify-between">
-                        <span className="text-xs font-bold font-mono font-bold text-[#64748B]">
+                        <span className="text-xs font-mono text-slate-500">
                           {folder.code}
                         </span>
                         {isSelected && (
-                          <span className="text-xs font-bold text-[#2563EB]">&check;</span>
+                          <span className="text-xs font-bold text-[#EE2C3C]">&check;</span>
                         )}
                       </div>
-                      <span className="text-xs font-black text-[#131313] mt-1 block">
+                      <span className="text-xs font-semibold text-slate-900 mt-1 block">
                         {folder.shortName}
                       </span>
                     </button>
@@ -13781,11 +13389,11 @@ export default function AdminPortalPage() {
               </div>
             </div>
 
-            <div className="pt-3 flex justify-end space-x-3 border-t-2 border-[#E2E8F0]">
+            <div className="pt-3 flex justify-end space-x-3 border-t border-slate-200">
               <button
                 type="button"
                 onClick={() => setMovingCourse(null)}
-                className="px-5 py-2.5 rounded-xl border-2 border-[#CBD5E1] text-sm sm:text-base font-bold hover:bg-[#F8FAFC] transition-all"
+                className="px-4 py-2 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-sm font-medium transition-colors cursor-pointer"
               >
                 Cancel
               </button>
@@ -13793,10 +13401,9 @@ export default function AdminPortalPage() {
                 type="button"
                 disabled={isMovingCourse}
                 onClick={handleConfirmMoveCourse}
-                className="px-7 py-2.5 rounded-xl bg-[#2563EB] hover:bg-[#1D4ED8] text-[#FFFFFF] text-sm sm:text-base font-black uppercase tracking-wider shadow-md transition-all flex items-center space-x-2"
+                className="px-5 py-2 rounded-lg bg-[#EE2C3C] hover:bg-[#d62433] text-white text-sm font-semibold transition-colors cursor-pointer"
               >
-                
-                <span>{isMovingCourse ? 'MOVING...' : 'CONFIRM MOVE'}</span>
+                {isMovingCourse ? 'Moving...' : 'Confirm Move'}
               </button>
             </div>
           </div>
@@ -13806,18 +13413,18 @@ export default function AdminPortalPage() {
       {/* MODAL 9: PREVIEW ISSUED CERTIFICATE (PDF / IMAGE / TEMPLATE) */}
       {viewingCertificate && (
         <div className="fixed inset-0 z-50 bg-[#0F172A]/85 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6 overflow-y-auto">
-          <div className="bg-[#FFFFFF] w-full max-w-4xl rounded-2xl border-2 border-[#131313] shadow-2xl flex flex-col max-h-[92vh] overflow-hidden my-auto animate-in fade-in duration-200">
+          <div className="bg-white w-full max-w-4xl rounded-xl border border-slate-200 shadow-2xl flex flex-col max-h-[92vh] overflow-hidden my-auto animate-in fade-in duration-200">
             {/* Modal Header */}
-            <div className="px-6 py-4 bg-[#131313] text-[#FFFFFF] flex items-center justify-between border-b-2 border-[#262626] flex-shrink-0">
+            <div className="px-6 py-4 bg-white text-slate-900 flex items-center justify-between border-b border-slate-200 flex-shrink-0">
               <div className="flex items-center space-x-3">
-                <span className="px-2.5 py-1 rounded bg-[#EE2C3C] text-[#FFFFFF] font-mono text-xs font-black">
+                <span className="text-xs font-mono font-semibold text-[#EE2C3C]">
                   {viewingCertificate.certId}
                 </span>
                 <div>
-                  <h3 className="text-base sm:text-lg font-black text-[#FFFFFF]">
+                  <h3 className="text-base font-semibold text-slate-900">
                     {viewingCertificate.studentName} &bull; Verified CAD Certificate
                   </h3>
-                  <span className="text-xs text-[#CBD5E1] font-semibold">
+                  <span className="text-xs text-slate-500">
                     {viewingCertificate.course} &bull; {viewingCertificate.grade} &bull; Issued {viewingCertificate.issueDate}
                   </span>
                 </div>
@@ -13826,8 +13433,8 @@ export default function AdminPortalPage() {
             </div>
 
             {/* Modal Body - Pure PDF Reader */}
-            <div className="p-6 overflow-y-auto flex-1 bg-[#F8FAFC]">
-              <div className="w-full h-[620px] rounded-xl overflow-hidden border-2 border-[#CBD5E1] bg-[#1E293B] shadow-inner">
+            <div className="p-6 overflow-y-auto flex-1 bg-slate-50">
+              <div className="w-full h-[620px] rounded-lg overflow-hidden border border-slate-200 bg-white">
                 <iframe
                   src={viewingCertificate.fileUrl || ''}
                   title="Certificate PDF"
@@ -13837,10 +13444,10 @@ export default function AdminPortalPage() {
             </div>
 
             {/* Modal Footer */}
-            <div className="px-6 py-4 bg-[#FFFFFF] border-t-2 border-[#E2E8F0] flex items-center justify-between flex-shrink-0">
-              <span className="text-xs font-bold text-[#64748B]">
-                Student ID: <span className="text-[#131313] font-black">{viewingCertificate.studentId}</span>
-                {viewingCertificate.fileSize ? ` &bull; ${viewingCertificate.fileSize}` : ''}
+            <div className="px-6 py-4 bg-white border-t border-slate-200 flex items-center justify-between flex-shrink-0">
+              <span className="text-xs text-slate-500">
+                Student ID: <span className="text-slate-900 font-semibold font-mono">{viewingCertificate.studentId}</span>
+                {viewingCertificate.fileSize ? ` • ${viewingCertificate.fileSize}` : ''}
               </span>
               <div className="flex items-center space-x-3">
                 <a
@@ -13848,14 +13455,14 @@ export default function AdminPortalPage() {
                   target="_blank"
                   rel="noopener noreferrer"
                   download
-                  className="px-6 py-2.5 rounded-xl bg-[#EE2C3C] hover:bg-[#D71E2E] text-[#FFFFFF] text-sm sm:text-base font-black uppercase tracking-wider shadow-md transition-all inline-flex items-center space-x-2"
+                  className="px-5 py-2 rounded-lg bg-[#EE2C3C] hover:bg-[#D71E2E] text-white text-sm font-semibold transition-colors inline-flex items-center space-x-2"
                 >
                   <span>Download Certificate PDF</span>
                 </a>
                 <button
                   type="button"
                   onClick={() => setViewingCertificate(null)}
-                  className="px-6 py-2.5 rounded-xl bg-[#131313] text-[#FFFFFF] text-sm sm:text-base font-bold"
+                  className="px-5 py-2 rounded-lg bg-white border border-slate-200 hover:bg-slate-50 text-slate-700 text-sm font-medium cursor-pointer"
                 >
                   Done
                 </button>
@@ -13868,29 +13475,24 @@ export default function AdminPortalPage() {
       {/* MODAL 10: IN-BROWSER E-BOOK READER MODAL */}
       {viewingEbook && (
         <div className="fixed inset-0 z-50 bg-[#0F172A]/85 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6 overflow-y-auto">
-          <div className="bg-[#FFFFFF] w-full max-w-5xl rounded-2xl border-2 border-[#131313] shadow-2xl flex flex-col max-h-[94vh] overflow-hidden my-auto animate-in fade-in duration-200">
+          <div className="bg-white w-full max-w-5xl rounded-xl border border-slate-200 shadow-2xl flex flex-col max-h-[94vh] overflow-hidden my-auto animate-in fade-in duration-200">
             {/* Modal Header */}
-            <div className="px-6 py-4 bg-[#131313] text-[#FFFFFF] flex items-center justify-between border-b-2 border-[#262626] flex-shrink-0">
+            <div className="px-6 py-4 bg-white text-slate-900 flex items-center justify-between border-b border-slate-200 flex-shrink-0">
               <div className="flex items-center space-x-3 min-w-0">
-                <span className="w-10 h-10 rounded-xl bg-[#DC2626] text-[#FFFFFF] font-black flex items-center justify-center text-sm shadow flex-shrink-0">
+                <span className="text-xs font-mono font-semibold text-[#EE2C3C] flex-shrink-0">
                   PDF
                 </span>
                 <div className="min-w-0">
-                  <div className="flex items-center space-x-2">
-                    {viewingEbook.accessType === 'free' ? (
-                      <span className="px-2 py-0.5 rounded text-xs font-bold font-black bg-[#DCFCE7] text-[#166534]">
-                        FREE ACCESS
-                      </span>
-                    ) : (
-                      <span className="px-2 py-0.5 rounded text-xs font-bold font-black bg-[#FEF2F2] text-[#991B1B]">
-                        LOCKED REFERENCE
-                      </span>
-                    )}
-                    <span className="text-xs text-[#CBD5E1] font-semibold truncate">
+                  <div className="flex items-center space-x-2 text-xs">
+                    <span className={viewingEbook.accessType === 'free' ? 'font-medium text-emerald-700' : 'font-medium text-slate-500'}>
+                      {viewingEbook.accessType === 'free' ? 'Free Access' : 'Locked Reference'}
+                    </span>
+                    <span className="text-slate-300">&middot;</span>
+                    <span className="text-slate-500 truncate">
                       {viewingEbook.course} &bull; {viewingEbook.pages || 'Handbook'}
                     </span>
                   </div>
-                  <h3 className="text-base sm:text-lg font-black text-[#FFFFFF] truncate mt-0.5">
+                  <h3 className="text-base font-semibold text-slate-900 truncate mt-0.5">
                     {viewingEbook.title}
                   </h3>
                 </div>
@@ -13899,8 +13501,8 @@ export default function AdminPortalPage() {
             </div>
 
             {/* Modal Body: Embedded In-Browser PDF Reader */}
-            <div className="p-4 sm:p-6 overflow-y-auto flex-1 bg-[#F8FAFC]">
-              <div className="w-full h-[680px] rounded-xl overflow-hidden border-2 border-[#CBD5E1] bg-[#1E293B] shadow-inner">
+            <div className="p-4 sm:p-6 overflow-y-auto flex-1 bg-slate-50">
+              <div className="w-full h-[680px] rounded-lg overflow-hidden border border-slate-200 bg-white">
                 <iframe
                   src={viewingEbook.pdfUrl}
                   title={viewingEbook.title}
@@ -13910,9 +13512,9 @@ export default function AdminPortalPage() {
             </div>
 
             {/* Modal Footer */}
-            <div className="px-6 py-4 bg-[#FFFFFF] border-t-2 border-[#E2E8F0] flex items-center justify-between flex-shrink-0">
-              <span className="text-xs font-bold text-[#64748B]">
-                File: <span className="text-[#131313] font-black">{viewingEbook.pdfName}</span> ({viewingEbook.pdfSize || 'Document'})
+            <div className="px-6 py-4 bg-white border-t border-slate-200 flex items-center justify-between flex-shrink-0">
+              <span className="text-xs text-slate-500">
+                File: <span className="text-slate-900 font-medium">{viewingEbook.pdfName}</span> ({viewingEbook.pdfSize || 'Document'})
               </span>
               <div className="flex items-center space-x-3">
                 <a
@@ -13920,14 +13522,14 @@ export default function AdminPortalPage() {
                   target="_blank"
                   rel="noopener noreferrer"
                   download
-                  className="px-6 py-2.5 rounded-xl bg-[#EE2C3C] hover:bg-[#D71E2E] text-[#FFFFFF] text-sm sm:text-base font-black uppercase tracking-wider shadow-md transition-all inline-flex items-center space-x-2 cursor-pointer"
+                  className="px-5 py-2 rounded-lg bg-[#EE2C3C] hover:bg-[#D71E2E] text-white text-sm font-semibold transition-colors inline-flex items-center space-x-2 cursor-pointer"
                 >
                   <span>Download PDF</span>
                 </a>
                 <button
                   type="button"
                   onClick={() => setViewingEbook(null)}
-                  className="px-6 py-2.5 rounded-xl bg-[#131313] text-[#FFFFFF] text-sm sm:text-base font-bold cursor-pointer hover:bg-[#262626]"
+                  className="px-5 py-2 rounded-lg bg-white border border-slate-200 hover:bg-slate-50 text-slate-700 text-sm font-medium cursor-pointer"
                 >
                   Done Reading
                 </button>
@@ -14480,9 +14082,9 @@ export default function AdminPortalPage() {
                       <button
                         type="button"
                         onClick={() => setOfferFormDiscountType('percentage')}
-                        className={`flex-1 py-2 text-xs font-bold transition-all ${
+                        className={`flex-1 py-2 text-xs font-medium transition-colors cursor-pointer ${
                           offerFormDiscountType === 'percentage'
-                            ? 'bg-[#131313] text-white'
+                            ? 'bg-rose-50 text-[#EE2C3C] font-semibold'
                             : 'bg-white text-slate-600 hover:bg-slate-50'
                         }`}
                       >
@@ -14491,9 +14093,9 @@ export default function AdminPortalPage() {
                       <button
                         type="button"
                         onClick={() => setOfferFormDiscountType('flat')}
-                        className={`flex-1 py-2 text-xs font-bold transition-all ${
+                        className={`flex-1 py-2 text-xs font-medium transition-colors cursor-pointer ${
                           offerFormDiscountType === 'flat'
-                            ? 'bg-[#131313] text-white'
+                            ? 'bg-rose-50 text-[#EE2C3C] font-semibold'
                             : 'bg-white text-slate-600 hover:bg-slate-50'
                         }`}
                       >
@@ -14526,9 +14128,9 @@ export default function AdminPortalPage() {
 
                 {/* Referral Specific Inputs */}
                 {offerFormType === 'referral' && (
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 p-4 rounded-xl bg-purple-50/50 border border-purple-200">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-3 border-t border-slate-100">
                     <div>
-                      <label className="text-xs font-bold text-purple-900 block mb-1">
+                      <label className="text-xs font-semibold text-slate-700 block mb-1">
                         Existing Student Reward (Referrer)
                       </label>
                       <input
@@ -14536,11 +14138,11 @@ export default function AdminPortalPage() {
                         value={offerFormReferrerReward}
                         onChange={(e) => setOfferFormReferrerReward(e.target.value)}
                         placeholder="e.g. Rs 1,500 Voucher"
-                        className="w-full px-3 py-2 rounded-xl border border-purple-200 text-xs sm:text-sm bg-white focus:outline-none focus:border-purple-600"
+                        className="w-full px-3 py-2 rounded-lg border border-slate-200 text-xs sm:text-sm bg-white focus:outline-none focus:border-[#EE2C3C]"
                       />
                     </div>
                     <div>
-                      <label className="text-xs font-bold text-purple-900 block mb-1">
+                      <label className="text-xs font-semibold text-slate-700 block mb-1">
                         New Trainee Benefit (Referee)
                       </label>
                       <input
@@ -14548,7 +14150,7 @@ export default function AdminPortalPage() {
                         value={offerFormRefereeReward}
                         onChange={(e) => setOfferFormRefereeReward(e.target.value)}
                         placeholder="e.g. Rs 1,500 Enrollment Discount"
-                        className="w-full px-3 py-2 rounded-xl border border-purple-200 text-xs sm:text-sm bg-white focus:outline-none focus:border-purple-600"
+                        className="w-full px-3 py-2 rounded-lg border border-slate-200 text-xs sm:text-sm bg-white focus:outline-none focus:border-[#EE2C3C]"
                       />
                     </div>
                   </div>
