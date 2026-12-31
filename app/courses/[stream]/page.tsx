@@ -224,9 +224,9 @@ export default function StreamCoursesPage() {
       />
 
       <main className="flex-1 pt-28 sm:pt-32 pb-14 px-4 sm:px-6 lg:px-8 max-w-[1560px] mx-auto w-full space-y-6">
-        {/* Clean Back & Domain Header */}
-        <div className="bg-white rounded-2xl border border-slate-200 p-4 sm:p-6 space-y-4">
-          <div className="flex flex-wrap items-center justify-between gap-3">
+        {/* Clean Box-Free Page Header & Advanced Search Bar */}
+        <div className="space-y-4 pb-5 border-b border-slate-200">
+          <div className="flex items-center justify-between gap-3">
             <Link
               href="/#upgrad-showcase"
               className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-600 hover:text-[#EE2C3C] transition-colors"
@@ -235,8 +235,8 @@ export default function StreamCoursesPage() {
               <span>Back to Domains</span>
             </Link>
 
-            <span className="text-xs font-semibold text-[#EE2C3C] bg-rose-50 border border-rose-100 px-3 py-1 rounded-full">
-              {activeCourses.length} {activeCourses.length === 1 ? 'Course' : 'Courses'}
+            <span className="text-xs font-medium text-slate-500">
+              {activeCourses.length} {activeCourses.length === 1 ? 'Program' : 'Programs'}
             </span>
           </div>
 
@@ -245,55 +245,41 @@ export default function StreamCoursesPage() {
               {currentDomainMeta.title}
             </h1>
 
-            <div className="w-full md:w-80 relative">
-              <input
-                type="text"
-                value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder="Search software or course..."
-                className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-900 placeholder-slate-400 focus:border-[#EE2C3C] focus:bg-white focus:outline-none transition-colors"
-              />
-              {searchQuery && (
-                <button
-                  type="button"
-                  onClick={() => setSearchQuery('')}
-                  className="absolute right-2.5 top-1/2 -translate-y-1/2 text-[10px] font-semibold text-slate-500 hover:text-slate-900 cursor-pointer"
+            {/* Advanced Pleasant Search Bar */}
+            <div className="w-full md:w-96 group">
+              <div className="flex items-center gap-2.5 px-4 py-2.5 bg-white rounded-2xl border border-slate-200/90 shadow-[0_4px_16px_-4px_rgba(15,23,42,0.08)] group-focus-within:border-[#EE2C3C] group-focus-within:ring-4 group-focus-within:ring-rose-500/10 transition-all">
+                <svg
+                  className="w-4 h-4 text-slate-400 group-focus-within:text-[#EE2C3C] shrink-0 transition-colors"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                  stroke="currentColor"
+                  strokeWidth={2.2}
                 >
-                  Clear
-                </button>
-              )}
-            </div>
-          </div>
-
-          {/* Horizontal Domain Switcher */}
-          <div className="flex items-center gap-2 overflow-x-auto no-scrollbar pt-1 pb-0.5">
-            {DOMAIN_TABS.map((tab) => {
-              const count = coursesList.filter(
-                (c) => (c as any).status !== 'Inactive' && matchesCourseStream(c, tab.id)
-              ).length;
-              const isSelected = activeStream === tab.id;
-              return (
-                <button
-                  key={tab.id}
-                  type="button"
-                  onClick={() => router.push(`/courses/${tab.id}`)}
-                  className={`shrink-0 px-3.5 py-1.5 rounded-full text-xs font-semibold transition-colors flex items-center gap-1.5 cursor-pointer border ${
-                    isSelected
-                      ? 'bg-[#EE2C3C] text-white border-[#EE2C3C]'
-                      : 'bg-white text-slate-600 border-slate-200 hover:border-slate-300'
-                  }`}
-                >
-                  <span>{tab.label}</span>
-                  <span
-                    className={`text-[10px] px-1.5 py-0.2 rounded-full ${
-                      isSelected ? 'bg-white/20 text-white' : 'bg-slate-100 text-slate-500'
-                    }`}
+                  <path strokeLinecap="round" strokeLinejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z" />
+                </svg>
+                <input
+                  type="text"
+                  value={searchQuery}
+                  onChange={(e) => setSearchQuery(e.target.value)}
+                  placeholder="Search courses, AutoCAD, Revit, EPLAN..."
+                  className="flex-1 min-w-0 bg-transparent text-xs sm:text-sm text-slate-900 placeholder-slate-400 focus:outline-none"
+                />
+                {searchQuery ? (
+                  <button
+                    type="button"
+                    onClick={() => setSearchQuery('')}
+                    aria-label="Clear search"
+                    className="w-5 h-5 rounded-full bg-slate-100 hover:bg-rose-50 text-slate-500 hover:text-[#EE2C3C] flex items-center justify-center text-xs font-bold transition-colors cursor-pointer shrink-0"
                   >
-                    {count}
+                    &times;
+                  </button>
+                ) : (
+                  <span className="text-[11px] font-medium text-slate-400 shrink-0 hidden xs:inline">
+                    {activeCourses.length} found
                   </span>
-                </button>
-              );
-            })}
+                )}
+              </div>
+            </div>
           </div>
         </div>
 

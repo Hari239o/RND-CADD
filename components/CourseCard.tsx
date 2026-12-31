@@ -107,8 +107,8 @@ export const CourseCard: React.FC<CourseCardProps> = ({ course, onOpenDetails, o
             loading="lazy"
           />
 
-          {/* Floating Circular Badge Overlapping Bottom Right */}
-          <div className="absolute -bottom-4 right-4 w-10 h-10 rounded-full bg-white shadow-md border border-slate-100 flex items-center justify-center p-0.5 z-10">
+          {/* Floating Circular Badge */}
+          <div className="absolute bottom-3 right-3 w-10 h-10 rounded-full bg-white shadow-md border border-slate-100 flex items-center justify-center p-0.5 z-10">
             <div className="w-full h-full rounded-full bg-slate-50 flex items-center justify-center text-[10px] font-black text-[#131313] tracking-tighter">
               {partnerInfo.logoText}
             </div>
