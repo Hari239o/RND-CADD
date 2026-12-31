@@ -154,10 +154,7 @@ export const SoftwarePartnersMarquee: React.FC = () => {
   return (
     <section className="w-full py-16 sm:py-24 my-4 sm:my-6 bg-[#FAFCFF] border-y border-slate-200/80 overflow-hidden">
       <div className="cad-container">
-        <div className="text-center mb-10 sm:mb-14 space-y-3">
-          <span className="inline-block text-[11px] font-bold text-[#D20A0B] tracking-wider uppercase bg-red-50 px-3.5 py-1.5 rounded-full border border-red-100">
-            Authorized Industry Software Ecosystem
-          </span>
+        <div className="text-center mb-10 sm:mb-14">
           <h3 className="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight">
             Master 25+ Global CAD, BIM &amp; EPC Platforms
           </h3>
