@@ -120,14 +120,14 @@ export const DEFAULT_SITE_CONTENT: SiteContent = {
         id: 'interior',
         name: 'INTERIOR',
         headline: 'Chaos Group & 3ds Max Architectural Studio',
-        image: 'https://images.unsplash.com/photo-1556911220-e15b29be8c8f?auto=format&fit=crop&w=800&q=80',
+        image: 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=800&q=80',
         bgImage: 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1600&q=80',
       },
       {
         id: 'piping',
         name: 'PIPING',
         headline: 'Process Plant Engineering & SP3D Simulation Lab',
-        image: 'https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=800&q=80',
+        image: 'https://images.unsplash.com/photo-1581094794329-c8112a89af12?auto=format&fit=crop&w=800&q=80',
         bgImage: 'https://images.unsplash.com/photo-1581094794329-c8112a89af12?auto=format&fit=crop&w=1600&q=80',
       },
       {

@@ -2661,14 +2661,14 @@ export default function AdminPortalPage() {
   const handleSectionDelete = (secCoreId: string, isEditing: boolean) => {
     const secLabels: Record<string, string> = {
       'sec-1': '1. Hero & Basics',
-      'sec-2': '2. Academic Facts',
-      'sec-3': '3. Overview',
+      'sec-2': '2. Skills Gain',
+      'sec-3': '3. Course Objectives',
       'sec-4': '4. Training Highlights',
-      'sec-5': '5. Lab & Guarantees',
+      'sec-5': '5. Lab & Highlights',
       'sec-6': '6. Syllabus Units',
       'sec-7': '7. Career Path',
       'sec-8': '8. Certificate',
-      'sec-9': '9. Capstone Project',
+      'sec-9': '9. Academic Facts',
       'sec-10': '10. FAQs',
     };
     const label = secLabels[secCoreId] || secCoreId;
@@ -10133,14 +10133,14 @@ export default function AdminPortalPage() {
               </span>
               {[
                 { id: 'add-sec-1', coreId: 'sec-1', label: '1. Hero & Basics' },
-                { id: 'add-sec-2', coreId: 'sec-2', label: '2. Academic Facts' },
-                { id: 'add-sec-3', coreId: 'sec-3', label: '3. Overview' },
+                { id: 'add-sec-2', coreId: 'sec-2', label: '2. Skills Gain' },
+                { id: 'add-sec-3', coreId: 'sec-3', label: '3. Course Objectives' },
                 { id: 'add-sec-4', coreId: 'sec-4', label: '4. Training Highlights' },
-                { id: 'add-sec-5', coreId: 'sec-5', label: '5. Lab & Guarantees' },
+                { id: 'add-sec-5', coreId: 'sec-5', label: '5. Lab & Highlights' },
                 { id: 'add-sec-6', coreId: 'sec-6', label: '6. Syllabus Units' },
                 { id: 'add-sec-7', coreId: 'sec-7', label: '7. Career Path' },
                 { id: 'add-sec-8', coreId: 'sec-8', label: '8. Certificate' },
-                { id: 'add-sec-9', coreId: 'sec-9', label: '9. Capstone Project' },
+                { id: 'add-sec-9', coreId: 'sec-9', label: '9. Academic Facts' },
                 { id: 'add-sec-10', coreId: 'sec-10', label: '10. FAQs' },
               ].map((sec) => {
                 const isHidden = (newCourse.hiddenSections || []).includes(sec.coreId);
@@ -10403,10 +10403,10 @@ export default function AdminPortalPage() {
                       </span>
                       <div>
                         <h4 className="text-xl sm:text-2xl font-black text-slate-900 tracking-tight">
-                          Academic Facts &amp; Eligibility (4 Live Pillars)
+                          Skills Gain &amp; Software Competencies
                         </h4>
                         <p className="text-xs sm:text-sm text-slate-500 font-medium">
-                          Matches Section A &ldquo;Course Academic Facts &amp; Eligibility&rdquo; 4-pillar cards on the live website.
+                          Matches the &ldquo;Skills Gain&rdquo; point-wise section on the live course page. Academic Facts display below the Certificate.
                         </p>
                       </div>
                     </div>
@@ -10491,10 +10491,10 @@ export default function AdminPortalPage() {
                       </span>
                       <div>
                         <h4 className="text-xl sm:text-2xl font-black text-slate-900 tracking-tight">
-                          Course Overview &amp; Learning Objectives
+                          Course Objectives (Point-Wise)
                         </h4>
                         <p className="text-xs sm:text-sm text-slate-500 font-medium">
-                          Matches the dedicated narrative card with the red indicator pill on the live website.
+                          Enter one objective per line — displayed as clean bullet points under &ldquo;Course Objectives&rdquo; on the live website.
                         </p>
                       </div>
                     </div>
@@ -10517,7 +10517,7 @@ export default function AdminPortalPage() {
 
                   <div>
                     <label className="block text-sm sm:text-base font-bold text-slate-800 mb-1.5">
-                      Comprehensive Syllabus Overview &amp; Project Description
+                      Course Objectives (One objective per line — renders as bullet points)
                     </label>
                     <textarea
                       rows={4}
@@ -10628,10 +10628,10 @@ export default function AdminPortalPage() {
                       </span>
                       <div>
                         <h4 className="text-xl sm:text-2xl font-black text-slate-900 tracking-tight">
-                          Workstation Lab Photo, Lab Guarantees &amp; Core Competencies
+                          Workstation Lab Photo &amp; Core Competencies
                         </h4>
                         <p className="text-xs sm:text-sm text-slate-500 font-medium">
-                          Matches Section C split card (Ameerpet Lab Workstation Photo &amp; Core Competencies) and the &ldquo;Lab &amp; Workstation Guarantee&rdquo; sidebar card.
+                          Matches the Course Highlights split section (Workstation Lab Photo &amp; Core Competencies) on the live website.
                         </p>
                       </div>
                     </div>
@@ -11117,10 +11117,10 @@ export default function AdminPortalPage() {
                       </span>
                       <div>
                         <h4 className="text-xl sm:text-2xl font-black text-slate-900 tracking-tight">
-                          Dual Certification &amp; Industry Capstone Project (Mandatory Portfolio)
+                          Course Academic Facts &amp; Eligibility (4 Live Pillars)
                         </h4>
                         <p className="text-xs sm:text-sm text-slate-500 font-medium">
-                          Matches Section G &ldquo;Dual Certification &amp; Industry Capstone Project&rdquo; on the live website.
+                          Displayed in Section G below the Certificate on the live website (Eligibility, Credential, Mode, Software Tools).
                         </p>
                       </div>
                     </div>
@@ -11320,14 +11320,14 @@ export default function AdminPortalPage() {
               </span>
               {[
                 { id: 'edit-sec-1', coreId: 'sec-1', label: '1. Hero & Basics' },
-                { id: 'edit-sec-2', coreId: 'sec-2', label: '2. Academic Facts' },
-                { id: 'edit-sec-3', coreId: 'sec-3', label: '3. Overview' },
+                { id: 'edit-sec-2', coreId: 'sec-2', label: '2. Skills Gain' },
+                { id: 'edit-sec-3', coreId: 'sec-3', label: '3. Course Objectives' },
                 { id: 'edit-sec-4', coreId: 'sec-4', label: '4. Training Highlights' },
-                { id: 'edit-sec-5', coreId: 'sec-5', label: '5. Lab & Guarantees' },
+                { id: 'edit-sec-5', coreId: 'sec-5', label: '5. Lab & Highlights' },
                 { id: 'edit-sec-6', coreId: 'sec-6', label: '6. Syllabus Units' },
                 { id: 'edit-sec-7', coreId: 'sec-7', label: '7. Career Path' },
                 { id: 'edit-sec-8', coreId: 'sec-8', label: '8. Certificate' },
-                { id: 'edit-sec-9', coreId: 'sec-9', label: '9. Capstone Project' },
+                { id: 'edit-sec-9', coreId: 'sec-9', label: '9. Academic Facts' },
                 { id: 'edit-sec-10', coreId: 'sec-10', label: '10. FAQs' },
               ].map((sec) => {
                 const isHidden = (editingCourse?.hiddenSections || []).includes(sec.coreId);
@@ -11595,10 +11595,10 @@ export default function AdminPortalPage() {
                       </span>
                       <div>
                         <h4 className="text-xl sm:text-2xl font-black text-slate-900 tracking-tight">
-                          Academic Facts &amp; Eligibility (4 Live Pillars)
+                          Skills Gain &amp; Software Competencies
                         </h4>
                         <p className="text-xs sm:text-sm text-slate-500 font-medium">
-                          Matches Section A &ldquo;Course Academic Facts &amp; Eligibility&rdquo; 4-pillar cards on the live website.
+                          Matches the &ldquo;Skills Gain&rdquo; point-wise section on the live course page. Academic Facts display below the Certificate.
                         </p>
                       </div>
                     </div>
@@ -11683,10 +11683,10 @@ export default function AdminPortalPage() {
                       </span>
                       <div>
                         <h4 className="text-xl sm:text-2xl font-black text-slate-900 tracking-tight">
-                          Course Overview &amp; Learning Objectives
+                          Course Objectives (Point-Wise)
                         </h4>
                         <p className="text-xs sm:text-sm text-slate-500 font-medium">
-                          Matches the dedicated narrative card with the red indicator pill on the live website.
+                          Enter one objective per line — displayed as clean bullet points under &ldquo;Course Objectives&rdquo; on the live website.
                         </p>
                       </div>
                     </div>
@@ -11709,7 +11709,7 @@ export default function AdminPortalPage() {
 
                   <div>
                     <label className="block text-sm sm:text-base font-bold text-slate-800 mb-1.5">
-                      Comprehensive Syllabus Overview &amp; Project Description
+                      Course Objectives (One objective per line — renders as bullet points)
                     </label>
                     <textarea
                       rows={4}
@@ -11820,10 +11820,10 @@ export default function AdminPortalPage() {
                       </span>
                       <div>
                         <h4 className="text-xl sm:text-2xl font-black text-slate-900 tracking-tight">
-                          Workstation Lab Photo, Lab Guarantees &amp; Core Competencies
+                          Workstation Lab Photo &amp; Core Competencies
                         </h4>
                         <p className="text-xs sm:text-sm text-slate-500 font-medium">
-                          Matches Section C split card (Ameerpet Lab Workstation Photo &amp; Core Competencies) and the &ldquo;Lab &amp; Workstation Guarantee&rdquo; sidebar card.
+                          Matches the Course Highlights split section (Workstation Lab Photo &amp; Core Competencies) on the live website.
                         </p>
                       </div>
                     </div>
@@ -12309,10 +12309,10 @@ export default function AdminPortalPage() {
                       </span>
                       <div>
                         <h4 className="text-xl sm:text-2xl font-black text-slate-900 tracking-tight">
-                          Dual Certification &amp; Industry Capstone Project (Mandatory Portfolio)
+                          Course Academic Facts &amp; Eligibility (4 Live Pillars)
                         </h4>
                         <p className="text-xs sm:text-sm text-slate-500 font-medium">
-                          Matches Section G &ldquo;Dual Certification &amp; Industry Capstone Project&rdquo; on the live website.
+                          Displayed in Section G below the Certificate on the live website (Eligibility, Credential, Mode, Software Tools).
                         </p>
                       </div>
                     </div>

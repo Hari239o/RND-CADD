@@ -54,6 +54,8 @@ interface StoredCourse {
   labImage?: string;
   certificateImage?: string;
   overview: string;
+  objectives?: string[];
+  skills?: string[];
   tagline?: string;
   prerequisites?: string;
   certification?: string;
@@ -1052,6 +1054,8 @@ function normalizeCourse(raw: any): StoredCourse {
     labImage,
     certificateImage,
     overview: raw.overview || raw.tagline || 'Comprehensive engineering CAD curriculum with live lab exercises and capstone verification.',
+    objectives: Array.isArray(raw.objectives) ? raw.objectives : undefined,
+    skills: Array.isArray(raw.skills) ? raw.skills : undefined,
     tagline: raw.tagline || raw.overview || 'Industry Certified Curriculum',
     prerequisites: raw.prerequisites || 'Diploma / B.Tech / Working Professional',
     certification: raw.certification || 'Autodesk & Dassault Certificate',
