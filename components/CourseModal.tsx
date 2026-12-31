@@ -444,88 +444,82 @@ export const CourseModal: React.FC<CourseModalProps> = ({ course, onClose, onEnr
             {/* LEFT COLUMN (8 COLS): Full Detailed Course Walkthrough */}
             <div className="lg:col-span-8 space-y-10">
               
-              {/* SECTION 0: COURSE OVERVIEW & OBJECTIVE FROM ADMIN */}
-              {!hiddenSections.includes("sec-3") && course.overview && (
+              {/* SECTION 0: COURSE OBJECTIVES (POINT-WISE) */}
+              {!hiddenSections.includes("sec-3") && (
                 <motion.section
                   initial={{ opacity: 0, y: 16 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.3 }}
-                  className="pb-8 border-b border-slate-200/80 space-y-3"
+                  className="pb-8 border-b border-slate-200/80 space-y-4"
                 >
                   <div className="flex items-center gap-3 pb-1">
                     <span className="w-1.5 h-5 bg-[#EE2C3C] rounded-full inline-block"></span>
                     <h3 className="text-xl sm:text-2xl font-bold text-slate-900 tracking-normal">
-                      Course Overview &amp; Learning Objectives
+                      Course Objectives
                     </h3>
                   </div>
-                  <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
-                    {course.overview}
-                  </p>
+                  <ul className="space-y-2.5 text-sm sm:text-base text-slate-700">
+                    {(() => {
+                      const rawObj = (course as any).objectives;
+                      const list: string[] = Array.isArray(rawObj) && rawObj.length > 0
+                        ? rawObj
+                        : course.overview && course.overview.includes('\n')
+                        ? course.overview.split('\n').map((s) => s.replace(/^[-•*\d.)\s]+/, '').trim()).filter(Boolean)
+                        : course.overview && course.overview.split(/[.;]+/).map((s) => s.trim()).filter((s) => s.length > 8).length > 1
+                        ? course.overview.split(/[.;]+/).map((s) => s.trim()).filter((s) => s.length > 8)
+                        : [
+                            `Build strong fundamentals and practical workflow mastery in ${course.title}`,
+                            `Execute industry-standard drafting, modeling, and validation tasks on live workstations`,
+                            `Complete hands-on project documentation and review-ready engineering deliverables`,
+                            `Prepare a job-ready portfolio aligned with current MNC & EPC project standards`,
+                          ];
+                      return list.map((obj, idx) => (
+                        <li key={idx} className="flex items-start gap-2.5">
+                          <span className="w-1.5 h-1.5 rounded-full bg-[#EE2C3C] mt-2 flex-shrink-0" />
+                          <span className="leading-relaxed">{obj}</span>
+                        </li>
+                      ));
+                    })()}
+                  </ul>
                 </motion.section>
               )}
 
-              {/* SECTION A: Key Course Metrics (Open Seamless 4-Pillar Layout) */}
+              {/* SECTION A: SKILLS GAIN (POINT-WISE) */}
               {!hiddenSections.includes("sec-2") && (
               <motion.section
                 initial={{ opacity: 0, y: 16 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.4 }}
-                className="pb-8 border-b border-slate-200/80"
+                className="pb-8 border-b border-slate-200/80 space-y-4"
               >
-                <div className="pb-5 flex items-center justify-between">
-                  <div className="flex items-center gap-3">
-                    <span className="w-1.5 h-5 bg-[#EE2C3C] rounded-full inline-block"></span>
-                    <h3 className="text-xl sm:text-2xl font-bold text-slate-900 tracking-normal">
-                      Course Academic Facts &amp; Eligibility
-                    </h3>
-                  </div>
-                  <span className="hidden sm:inline-flex items-center gap-2 text-emerald-700 text-xs font-semibold">
-                    <span className="w-2 h-2 rounded-full bg-emerald-500"></span>
-                    <span>Admissions Open</span>
-                  </span>
+                <div className="flex items-center gap-3 pb-1">
+                  <span className="w-1.5 h-5 bg-[#EE2C3C] rounded-full inline-block"></span>
+                  <h3 className="text-xl sm:text-2xl font-bold text-slate-900 tracking-normal">
+                    Skills Gain
+                  </h3>
                 </div>
 
-                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-0 lg:divide-x lg:divide-slate-100">
-                  {/* Pillar 1 */}
-                  <div className="space-y-2 lg:pr-6">
-                    <span className="text-xs sm:text-sm font-bold text-slate-400 uppercase tracking-wider block">
-                      Eligibility / Prerequisite
-                    </span>
-                    <p className="text-base sm:text-lg font-bold text-slate-900 leading-snug">
-                      {prerequisitesText}
-                    </p>
-                  </div>
-
-                  {/* Pillar 2 */}
-                  <div className="space-y-2 lg:px-6">
-                    <span className="text-xs sm:text-sm font-bold text-slate-400 uppercase tracking-wider block">
-                      Awarded Credential
-                    </span>
-                    <p className="text-base sm:text-lg font-bold text-slate-900 leading-snug">
-                      {(course as any).awardedCredential || certificationText}
-                    </p>
-                  </div>
-
-                  {/* Pillar 3 */}
-                  <div className="space-y-2 lg:px-6">
-                    <span className="text-xs sm:text-sm font-bold text-slate-400 uppercase tracking-wider block">
-                      Training Mode
-                    </span>
-                    <p className="text-base sm:text-lg font-bold text-slate-900 leading-snug">
-                      {trainingMode}
-                    </p>
-                  </div>
-
-                  {/* Pillar 4 */}
-                  <div className="space-y-2 lg:pl-6">
-                    <span className="text-xs sm:text-sm font-bold text-slate-400 uppercase tracking-wider block">
-                      Software Tools
-                    </span>
-                    <p className="text-base sm:text-lg font-bold text-slate-900 leading-snug">
-                      {toolsList.join(', ')}
-                    </p>
-                  </div>
-                </div>
+                <ul className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm sm:text-base text-slate-700">
+                  {(() => {
+                    const rawSkills = (course as any).skills;
+                    const derivedSkills: string[] = Array.isArray(rawSkills) && rawSkills.length > 0
+                      ? rawSkills
+                      : Array.from(
+                          new Set([
+                            ...toolsList.map((tool) => `Hands-on proficiency in ${tool}`),
+                            ...modulesList.slice(0, 4).map((mod) => mod.title),
+                            'Industry drafting, standards & quality checks',
+                            'Real-world project documentation & portfolio creation',
+                          ])
+                        ).slice(0, 6);
+                    return derivedSkills.map((skill, sIdx) => (
+                      <li key={sIdx} className="flex items-start gap-2.5">
+                        <span className="text-emerald-600 font-bold text-sm mt-0.5 flex-shrink-0">✓</span>
+                        <span className="leading-snug">{skill}</span>
+                      </li>
+                    ));
+                  })()}
+                </ul>
               </motion.section>
               )}
 
@@ -681,58 +675,61 @@ export const CourseModal: React.FC<CourseModalProps> = ({ course, onClose, onEnr
               {/* SECTION F: OFFICIAL CERTIFICATE OF COMPLETION SHOWCASE (MATCHING USER IMAGE 1 EXACTLY) */}
               {!hiddenSections.includes("sec-8") && <CourseCertificateShowcase course={course} />}
 
-              {/* SECTION G: DUAL CERTIFICATION & CAPSTONE PROJECT */}
+              {/* SECTION G: COURSE ACADEMIC FACTS & ELIGIBILITY (MOVED HERE) */}
               {!hiddenSections.includes("sec-9") && (
               <section className="pb-8 border-b border-slate-200/80 space-y-5">
-                <div className="flex items-center gap-3">
-                  <span className="w-1.5 h-5 bg-[#EE2C3C] rounded-full inline-block"></span>
-                  <h2 className="text-xl sm:text-2xl font-bold text-slate-900 tracking-normal">
-                    Dual Certification &amp; Industry Capstone Project
-                  </h2>
+                <div className="flex items-center justify-between gap-3">
+                  <div className="flex items-center gap-3">
+                    <span className="w-1.5 h-5 bg-[#EE2C3C] rounded-full inline-block"></span>
+                    <h2 className="text-xl sm:text-2xl font-bold text-slate-900 tracking-normal">
+                      Course Academic Facts &amp; Eligibility
+                    </h2>
+                  </div>
+                  <span className="hidden sm:inline-flex items-center gap-2 text-emerald-700 text-xs font-semibold">
+                    <span className="w-2 h-2 rounded-full bg-emerald-500"></span>
+                    <span>Admissions Open</span>
+                  </span>
                 </div>
 
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 pt-2">
-                  <div className="space-y-2">
-                    <span className="text-xs font-bold text-[#EE2C3C] uppercase tracking-wider block">
-                      1. Course Completion Certificate
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-0 lg:divide-x lg:divide-slate-100">
+                  {/* Pillar 1 */}
+                  <div className="space-y-1.5 lg:pr-6">
+                    <span className="text-xs font-bold text-slate-400 uppercase tracking-wider block">
+                      Eligibility / Prerequisite
                     </span>
-                    <h4 className="text-base sm:text-lg font-bold text-slate-900">
-                      Certified {course.title} Associate
-                    </h4>
-                    <p className="text-sm text-slate-600 leading-relaxed">
-                      Accredited by {certificationText} with lifetime online QR code verification.
+                    <p className="text-sm sm:text-base font-bold text-slate-900 leading-snug">
+                      {prerequisitesText}
                     </p>
                   </div>
 
-                  <div className="space-y-2 sm:border-l sm:border-slate-100 sm:pl-6">
-                    <span className="text-xs font-bold text-[#15304C] uppercase tracking-wider block">
-                      2. Project Verification Certificate
+                  {/* Pillar 2 */}
+                  <div className="space-y-1.5 lg:px-6">
+                    <span className="text-xs font-bold text-slate-400 uppercase tracking-wider block">
+                      Awarded Credential
                     </span>
-                    <h4 className="text-base sm:text-lg font-bold text-slate-900">
-                      Live Industrial Capstone Project Dossier
-                    </h4>
-                    <p className="text-sm text-slate-600 leading-relaxed">
-                      Proof of hands-on model creation, drafting, and tolerance audits verified by senior mentors.
+                    <p className="text-sm sm:text-base font-bold text-slate-900 leading-snug">
+                      {(course as any).awardedCredential || certificationText}
                     </p>
                   </div>
-                </div>
 
-                <div className="pt-4 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3 text-xs text-slate-600">
-                  <div className="flex items-center gap-2">
-                    <span className="w-2 h-2 rounded-full bg-emerald-500" />
-                    <span className="font-bold text-slate-800">100% Industry Mentor Evaluated</span>
+                  {/* Pillar 3 */}
+                  <div className="space-y-1.5 lg:px-6">
+                    <span className="text-xs font-bold text-slate-400 uppercase tracking-wider block">
+                      Training Mode
+                    </span>
+                    <p className="text-sm sm:text-base font-bold text-slate-900 leading-snug">
+                      {trainingMode}
+                    </p>
                   </div>
-                  <div className="flex items-center gap-2">
-                    <span className="w-2 h-2 rounded-full bg-blue-500" />
-                    <span className="font-bold text-slate-800">Instant Online QR Verification</span>
-                  </div>
-                  <div className="flex items-center gap-2">
-                    <span className="w-2 h-2 rounded-full bg-amber-500" />
-                    <span className="font-bold text-slate-800">ISO 9001:2015 Accredited</span>
-                  </div>
-                  <div className="flex items-center gap-2">
-                    <span className="w-2 h-2 rounded-full bg-purple-500" />
-                    <span className="font-bold text-slate-800">Shareable Digital Portfolio</span>
+
+                  {/* Pillar 4 */}
+                  <div className="space-y-1.5 lg:pl-6">
+                    <span className="text-xs font-bold text-slate-400 uppercase tracking-wider block">
+                      Software Tools
+                    </span>
+                    <p className="text-sm sm:text-base font-bold text-slate-900 leading-snug">
+                      {toolsList.join(', ')}
+                    </p>
                   </div>
                 </div>
               </section>
